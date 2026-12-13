@@ -1,0 +1,364 @@
+% Compile with pdfLaTeX twice. This file contains its full bibliography.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=24mm,top=25mm,bottom=24mm,headheight=22pt,headsep=11pt,footskip=27pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,amsthm,booktabs,array,microtype}
+\usepackage{xcolor,fancyhdr,titlesec}
+\definecolor{ink}{HTML}{152E46}
+\definecolor{accent}{HTML}{00695F}
+\definecolor{quiet}{HTML}{455C6C}
+\definecolor{pale}{HTML}{A3BDBE}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent,
+  bookmarksnumbered=true,pdfdisplaydoctitle=true]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={Chow III by sphere degree},pdfsubject={Ramanujan-type series and the degree of maps to the five-sphere}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\DeclareMathOperator{\CT}{CT}
+\DeclareMathOperator{\sgn}{sgn}
+\newcommand{\avg}[1]{\left\langle #1\right\rangle}
+\newcommand{\fall}[2]{(#1)_{\underline{#2}}}
+\newcommand{\displaytitle}[1]{%
+  \par\noindent{\LARGE\sffamily\bfseries\color{ink}#1\par}
+  \vspace{4pt}{\color{accent}\hrule height 1pt}\vspace{9pt}}
+\titleformat{\section}{\Large\sffamily\bfseries\color{ink}}{\color{accent}\thesection}{.65em}{}
+\titleformat{\subsection}{\large\sffamily\bfseries\color{ink}}{\color{accent}\thesubsection}{.6em}{}
+\titleformat{\paragraph}[runin]{\normalfont\bfseries\color{accent}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{2.3ex plus .5ex}{1.2ex}
+\titlespacing*{\subsection}{0pt}{2ex}{.9ex}
+\titlespacing*{\paragraph}{0pt}{1.4ex plus .25ex}{.6em}
+\newtheoremstyle{paper}{6pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{accent}}{.}{.55em}{}
+\theoremstyle{paper}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{quiet}Sphere degrees and series for $1/\pi^2$}
+\fancyhead[R]{\sffamily\footnotesize\color{accent}\nouppercase{\leftmark}}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{pale}\leaders\hrule height .4pt\hfill}}
+\fancyfoot[L]{\sffamily\footnotesize\color{quiet}Research note / c360}
+\fancyfoot[R]{\sffamily\small\bfseries\color{accent}\thepage}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt plus .5pt}
+\setlength{\emergencystretch}{1.6em}
+\renewcommand{\arraystretch}{1.14}
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=7000
+\allowdisplaybreaks[1]
+\raggedbottom
+\begin{document}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{4pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 1pt}
+
+\displaytitle{A sphere-degree proof of Chow's formula III}
+
+\noindent For formula III of Chow~\cite{Chow}, a map of degree $16$ gives the sum $360/\pi^2$.
+
+\section{A determinant for the degree}\label{sec:sphere}
+Orient $\T^d=(\R/2\pi\Z)^d$ by the indicated order of its angles and write
+\[
+ \avg{f}=(2\pi)^{-d}\int_{\T^d}f(\theta)\,\dd^d\theta .
+\]
+For a Laurent series converging absolutely and uniformly on the chosen circles,
+this average selects its constant term $\CT$. Identify $\C^3$ with $\R^6$
+in the order $(\Re z_1,\Im z_1,\Re z_2,\Im z_2,\Re z_3,\Im z_3)$.
+Give the unit sphere $S^5$ the boundary orientation. Its volume form
+$\omega_5$ satisfies $\int_{S^5}\omega_5=\pi^3$. For a smooth map $\Phi$
+to $S^5$ the degree formula therefore reads
+\begin{equation}\label{eq:degree}
+ (2\pi)^{-5}\int_{\T^5}\Phi^*\omega_5
+   =\frac{\deg\Phi}{32\pi^2}.
+\end{equation}
+This explains the power of $\pi$. We now give a form of the left side
+whose denominator is convenient for coefficient extraction.
+
+\begin{theorem}[Sphere formula]\label{thm:sphere}
+Let $F,G\colon\T^5\to\C^3$ be smooth and let $L=\sum_{j=1}^3 F_jG_j$
+have positive real part. The product is bilinear. For fixed real $\rho_j$
+define the rows
+\[
+ \begin{aligned}
+ Z&=(F_1,F_2,F_3,G_1,G_2,G_3),\\
+ W&=(\rho_1F_1,\rho_2F_2,\rho_3F_3,
+ (2-\rho_1)G_1,(2-\rho_2)G_2,(2-\rho_3)G_3).
+ \end{aligned}
+\]
+Then $F$ is nowhere zero, and with rows in the displayed order we have
+\begin{equation}\label{eq:weighted}
+ J=\frac{\ii}{8}\det(W,Z_{\theta_1},\ldots,Z_{\theta_5}),
+ \qquad
+ \boxed{\displaystyle\avg{\frac{J}{L^3}}=
+       \frac{\deg(F/\|F\|)}{32\pi^2}.}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Take $Z$ as coordinates on $\C^6$, $W$ as a vector field and
+$\Omega=\dd Z_1\wedge\cdots\wedge\dd Z_6$. Write $\iota_W$ for insertion
+in the first slot. Since $\operatorname{div}W=6$ and $W(L)=2L$, the form
+\[
+ \eta=\frac{\ii\,\iota_W\Omega}{8L^3}
+ \quad\text{satisfies}\quad
+ \dd\eta=\frac{\ii}{8}\left(\frac{6}{L^3}-\frac{3W(L)}{L^4}\right)\Omega=0
+\]
+off $L=0$. Its pullback is $J\,\dd^5\theta/L^3$. Keep $F$ fixed and
+move $G$ linearly to $\overline F$. The scalar $L$ moves along a segment
+in the right half-plane to $\|F\|^2$. Then normalize $F$ radially,
+preserving the conjugacy. Stokes' theorem makes the integral invariant
+under both homotopies.
+
+On the graph $G=\overline F$ the pullback of $\Omega$ is
+$-(-2\ii)^3\dd\operatorname{vol}_{\R^6}=-8\ii\,\dd\operatorname{vol}_{\R^6}$.
+The minus sign comes from three interchanges of differentials. Since
+$\dd L\wedge\eta=\ii\Omega/(4L^2)$ and $L=\|F\|^2$ on the graph,
+the restriction of $\eta$ at radius one is the positively oriented
+sphere form. Apply \eqref{eq:degree}.
+\end{proof}
+
+\paragraph{Two conventions for computation.}
+If $F_3=U+\ii V$, $G_3=U-\ii V$ and $\rho_3=1$, move these columns
+to the end and replace them by $U,V$. The move is even and the discarded
+factor is $-2\ii$. Thus in the order $(F_1,F_2,G_1,G_2,U,V)$ the new
+determinant is $4J$, with last two entries $U,V$ in the first row.
+
+At the point $(0,0,1)$ on $S^5$ a positive chart consists of the real
+and imaginary parts of the first two complex coordinates followed by
+the argument of the last one. Normalization multiplies the first four
+differentials at a preimage by a positive scalar. When the first two
+components are independent of the fifth angle, each local degree is the
+sign of their real Jacobian times the direction in which the last
+component crosses the positive real axis. A nonzero complex factor on
+either of the vanishing components preserves this local orientation.
+
+\clearpage
+
+\section{Chow's series with constant 360}\label{sec:c360}
+
+\begin{theorem}\label{c360:theorem}
+We have
+\[
+ \sum_{n=0}^{\infty}
+ \frac{(4n)!(5n)!}{12^{5n}(2n)!^2(n!)^5}
+ \frac{2924n^3+2247n^2+445n+30}{2n+1}
+ =\frac{360}{\pi^2}.
+\]
+\end{theorem}
+
+\begin{proof}
+The two factorial quotients suggest two successive averages. We use
+four angles to force five exponents to coincide, producing the
+multinomial coefficient $(5n)!/(n!)^5$. The fifth angle supplies
+$\binom{4n}{2n}$.
+
+\paragraph{The triple-angle identity.}
+Orient the torus by $(\alpha,\xi,\beta,\eta,\theta)$ and put
+\[
+ \begin{gathered}
+ x=e^{\ii\xi},\quad y=e^{\ii\eta},\quad a=x^2,\quad b=y^2,
+ \qquad p=2\cos\alpha,\quad q=2\cos\beta,\quad P=p^2,\quad Q=q^2,\\
+ A=4\cos^2\theta,\qquad B=4\sin^2\theta,\qquad C=AB=2-2\cos4\theta.
+ \end{gathered}
+\]
+Use the five terms
+\[
+ t_{1,2}=-Ae^{\pm3\ii\alpha}/x,\qquad
+ t_{3,4}=-Be^{\pm3\ii\beta}/y,\qquad t_5=ab,
+ \qquad L=12-\sum_{j=1}^5t_j.
+\]
+Their product is $C^2$ and $\sum_j|t_j|=9$, so $\Re L\ge3$.
+Write $r=p/x$ and $s=q/y$. Since $2\cos3\alpha=p(P-3)$ and
+$3(A+B)=12$, we have
+\[
+ L=(r-1)A(P-3)+(s-1)B(Q-3)+AP+BQ-ab.
+\]
+To split the last three terms into products, set
+\[
+ U=2x\cos\theta\sin\beta,\quad V=2y\sin\theta\sin\alpha,
+ \quad M=x(p+x)Q,\quad N=ay(q+y).
+\]
+Then $U^2=Aa(4-Q)/4$ and $V^2=Bb(4-P)/4$. In particular,
+\[
+ AP+BQ-ab=r^2U^2+s^2V^2+(P-a)Q+a(Q-b).
+\]
+Factoring the differences of squares gives $L=F\cdot G$ with
+\begin{equation}\label{c360:split}
+ \begin{aligned}
+ F&=(r-1,s-1,U+\ii V),\qquad G=(G_1,G_2,U-\ii V),\\
+ G_1&=A(P-3)+M+(1+r)U^2,\\
+ G_2&=B(Q-3)+N+(1+s)V^2 .
+ \end{aligned}
+\end{equation}
+
+\paragraph{The sixteen preimages.}
+At a preimage of $(0,0,1)$ under $F/\|F\|$, we must have
+$p=x=\pm1$ and $q=y=\pm1$. Each pair of angles has four choices.
+For each of the sixteen combinations the last coordinate of $F$ is
+\[
+ (2x\sin\beta)\cos\theta+\ii(2y\sin\alpha)\sin\theta.
+\]
+Both coefficients have absolute value $\sqrt3$, so this circle
+meets the positive real axis exactly once. Before normalization,
+the two real Jacobian blocks for the first two coordinates are
+$\operatorname{diag}(-2\sin\alpha/x,-1)$ and
+$\operatorname{diag}(-2\sin\beta/y,-1)$. Their differentials
+have no $\dd\theta$ term. Normalizing those four real coordinates
+and differentiating the final argument with respect to $\theta$ gives
+the signed Jacobian
+\[
+ \frac{1}{(\sqrt3)^4}
+ \frac{2\sin\alpha}{x}\frac{2\sin\beta}{y}
+ \frac{4xy\sin\alpha\sin\beta}{3}=\frac13.
+\]
+Every preimage is regular with local degree $+1$. By
+Theorem~\ref{thm:sphere}, taking weights $(0,0,1)$ gives
+\begin{equation}\label{c360:period}
+ \avg{\frac{J}{L^3}}=\frac{16}{32\pi^2}=\frac{1}{2\pi^2}.
+\end{equation}
+
+\newpage
+\paragraph{Reducing the determinant.}
+In the column order $(F_1,F_2,G_1,G_2,U,V)$ the first row for
+$4J$ is $(0,0,2G_1,2G_2,U,V)$. Replacing $U,V$ by $U^2,V^2$
+multiplies the determinant by $4UV$. With $\dd^5\theta$ denoting
+the ordered angular volume element, direct differentiation gives
+\[
+ \dd r\wedge\dd s\wedge\dd A\wedge\dd a\wedge\dd b
+ =-32UV\,\dd^5\theta .
+\]
+For the sign, write $\dd r=(-2\sin\alpha/x)\dd\alpha-\ii r\dd\xi$
+and $\dd s=(-2\sin\beta/y)\dd\beta-\ii s\dd\eta$. Since
+$\dd a=2\ii a\,\dd\xi$ and $\dd b=2\ii b\,\dd\eta$, only the sine
+terms survive. Inserting $\dd A=-8\sin\theta\cos\theta\,\dd\theta$
+and reordering the five differentials gives the stated identity.
+
+Expand in the first two columns. The remaining derivatives hold
+$r,s$ fixed, with $P=ar^2$, $Q=bs^2$, $M=a(r+1)Q$ and
+$N=ab(s+1)$. Thus column subtraction removes the terms in
+$U^2,V^2$ from $G_1,G_2$. For the row vector
+\[
+ Y=\big(A(P-3)+M,\ B(Q-3)+N,\ Aa(4-Q)/4,\ Bb(4-P)/4\big)
+\]
+the first row is now $2Y$. Combining all factors yields
+\[
+ J=\frac{-32UV}{4\cdot4UV}\det(2Y,Y_A,Y_a,Y_b)
+   =-4\det(Y,Y_A,Y_a,Y_b),
+\]
+with vectors listed as rows. The $4$ in the first denominator comes
+from the last pair of complex columns. The $4UV$ comes from squaring
+the two variables.
+
+As $Y$ is affine in each of $A,a,b$ separately, replace the four
+rows by its values at $A=0$, $A=4$, $b=0$, $a=0$, respectively.
+The first two new rows are $Y-AY_A,Y+BY_A$ and the last two
+are $Y-bY_b,Y-aY_a$. The determinant acquires a factor $-4ab$.
+Dividing the final two columns by $a,b$ gives
+\[
+ J=\begin{vmatrix}
+ M&4(Q-3)+N&0&4-P\\
+ 4(P-3)+M&N&4-Q&0\\
+ A(P-3)&-3B&A&0\\
+ -3A&B(Q-3)&0&B
+ \end{vmatrix}.
+\]
+Apply $R_1\gets BR_1-(4-P)R_4$ and $R_2\gets AR_2-(4-Q)R_3$.
+The lower right block has determinant $AB$, cancelling the
+factor from these row operations. Hence
+\begin{equation}\label{c360:jac}
+ J=\begin{vmatrix}
+ 3A(4-P)+BM & B[P(Q-3)+N]\\
+ A[Q(P-3)+M] & 3B(4-Q)+AN
+ \end{vmatrix}.
+\end{equation}
+All the identities extend by continuity across $ABUV=0$.
+
+\newpage
+\paragraph{Projection and coefficient extraction.}
+Let $\Pi$ average independently over shifts of $\alpha$ and $\beta$
+by multiples of $2\pi/3$. This fixes $L$ and gives
+\[
+ \Pi(1,p,p^2,p^3,p^4)=(1,0,2,2\cos3\alpha,6),
+\]
+with the corresponding rule for $q$. In particular,
+$\Pi(P(P-3))=\Pi(Q(Q-3))=0$. The two $MN$ terms
+in~\eqref{c360:jac} cancel. The terms independent of $M,N$, linear
+in $M$, and linear in $N$ give, respectively,
+\[
+ \begin{aligned}
+ \Pi J
+ &=36C+6B^2a+\big[4A(A+2)ab+2Cay\cos3\beta\big]\\
+ &=36C+6t_3t_4t_5+4A(A+2)t_5-A(t_3+t_4)t_5.
+ \end{aligned}
+\]
+
+Since $9<12$, the expansion of $L^{-3}$ is uniformly absolutely
+convergent. In each term of $(\Pi J)L^{-3}$ the averages in
+$\alpha,\beta$ force the exponents of $t_1,t_2$ to agree and
+those of $t_3,t_4$ to agree. The $x,y$ averages then force all
+five exponents to equal a common $n$. This condition is invariant
+under permutations of the five terms, and the surviving product
+$C^{2n}$ is invariant under $\theta\mapsto\theta+\pi/2$, which
+exchanges $A,B$. Thus we replace $4A(A+2)$ and $-2A$ by their
+symmetric averages
+\[
+  2[A(A+2)+B(B+2)]=48-4C,\qquad -(A+B)=-4 .
+\]
+Writing $T_j=t_1\cdots t_j$ and $T_0=1$,
+we obtain
+\begin{equation}\label{c360:projection}
+ \avg{\frac{J}{L^3}}
+ =\avg{\frac{36C+(48-4C)T_1-4T_2+6T_3}{L^3}} .
+\end{equation}
+
+\paragraph{The factor \texorpdfstring{$2n+1$}{2n+1}.}
+For $T_j/L^3$,  the denominator must supply $j$ exponents $n-1$
+and $5-j$ exponents $n$. Also $C=|1-e^{4\ii\theta}|^2$, so
+$\avg{C^k}=\binom{2k}{k}$. The contribution at $n\ge1$ to
+$720\avg{T_j/L^3}$ is therefore
+\[
+ \frac{(4n)!(5n)!}{12^{5n}(2n)!^2(n!)^5}\,
+ \frac5{24}m_j,\qquad
+ m_j=(12n)^j\frac{(5n+2-j)!}{(5n)!},
+\]
+where $5/24=720/(2\cdot12^3)$. Indeed, for fixed $\theta$ the
+multinomial expansion gives
+\[
+ \frac{(5n+2-j)!\,C^{2n}}
+      {2\cdot12^{5n+3-j}((n-1)!)^j(n!)^{5-j}} .
+\]
+The extra $C$ in the first two terms replaces the moment of $C^{2n}$
+by that of $C^{2n+1}$, giving the ratio
+\[
+ \nu_n=\frac{\binom{4n+2}{2n+1}}{\binom{4n}{2n}}
+      =\frac{(4n+2)(4n+1)}{(2n+1)^2}=4-\frac2{2n+1}.
+\]
+Using~\eqref{c360:projection}, the combined weight is
+\[
+ \frac5{24}\big[36\nu_n m_0+(48-4\nu_n)m_1-4m_2+6m_3\big]
+ =\frac{2924n^3+2247n^2+445n+30}{2n+1}.
+\]
+For $n=0$, only $36C$ contributes, giving
+$720\cdot36\cdot2/12^3=30$. Thus the series equals
+$720\avg{J/L^3}=360/\pi^2$ by~\eqref{c360:period}.
+\end{proof}
+
+\paragraph{Exact checks.} The accompanying script \texttt{checks/c360.py} checks the finite algebra in this proof. This is an AI-assisted research draft.
+
+\begin{thebibliography}{9}
+\bibitem{Chow}
+Timothy Chow,
+\href{https://mathoverflow.net/q/514194}{\emph{Are these Ramanujan-like formulas for $1/\pi^2$ new?}}
+MathOverflow, question 514194, factorial formulas 2--4.
+\end{thebibliography}
+
+\end{document}

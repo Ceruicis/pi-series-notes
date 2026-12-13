@@ -1,0 +1,415 @@
+% Compile with pdfLaTeX twice. This file contains its full bibliography.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=24mm,top=25mm,bottom=24mm,headheight=22pt,headsep=11pt,footskip=27pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,amsthm,booktabs,array,microtype}
+\usepackage{xcolor,fancyhdr,titlesec}
+\definecolor{ink}{HTML}{152E46}
+\definecolor{accent}{HTML}{00695F}
+\definecolor{quiet}{HTML}{455C6C}
+\definecolor{pale}{HTML}{A3BDBE}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent,
+  bookmarksnumbered=true,pdfdisplaydoctitle=true]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={Almkvist and Guillera by sphere degree},pdfsubject={Ramanujan-type series and the degree of maps to the five-sphere}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\DeclareMathOperator{\CT}{CT}
+\DeclareMathOperator{\sgn}{sgn}
+\newcommand{\avg}[1]{\left\langle #1\right\rangle}
+\newcommand{\fall}[2]{(#1)_{\underline{#2}}}
+\newcommand{\displaytitle}[1]{%
+  \par\noindent{\LARGE\sffamily\bfseries\color{ink}#1\par}
+  \vspace{4pt}{\color{accent}\hrule height 1pt}\vspace{9pt}}
+\titleformat{\section}{\Large\sffamily\bfseries\color{ink}}{\color{accent}\thesection}{.65em}{}
+\titleformat{\subsection}{\large\sffamily\bfseries\color{ink}}{\color{accent}\thesubsection}{.6em}{}
+\titleformat{\paragraph}[runin]{\normalfont\bfseries\color{accent}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{2.3ex plus .5ex}{1.2ex}
+\titlespacing*{\subsection}{0pt}{2ex}{.9ex}
+\titlespacing*{\paragraph}{0pt}{1.4ex plus .25ex}{.6em}
+\newtheoremstyle{paper}{6pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{accent}}{.}{.55em}{}
+\theoremstyle{paper}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{quiet}Sphere degrees and series for $1/\pi^2$}
+\fancyhead[R]{\sffamily\footnotesize\color{accent}\nouppercase{\leftmark}}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{pale}\leaders\hrule height .4pt\hfill}}
+\fancyfoot[L]{\sffamily\footnotesize\color{quiet}Research note / ag}
+\fancyfoot[R]{\sffamily\small\bfseries\color{accent}\thepage}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt plus .5pt}
+\setlength{\emergencystretch}{1.6em}
+\renewcommand{\arraystretch}{1.14}
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=7000
+\allowdisplaybreaks[1]
+\raggedbottom
+\begin{document}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{4pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 1pt}
+
+\displaytitle{The positive sextic series by sphere degree}
+
+\noindent We evaluate the sum in \cite{AG} using a map of degree $4$ from $\T^5$ to $S^5$.
+
+\section{A determinant for the degree}\label{sec:sphere}
+Orient $\T^d=(\R/2\pi\Z)^d$ by the indicated order of its angles and write
+\[
+ \avg{f}=(2\pi)^{-d}\int_{\T^d}f(\theta)\,\dd^d\theta .
+\]
+For a Laurent series converging absolutely and uniformly on the chosen circles,
+this average selects its constant term $\CT$. Identify $\C^3$ with $\R^6$
+in the order $(\Re z_1,\Im z_1,\Re z_2,\Im z_2,\Re z_3,\Im z_3)$.
+Give the unit sphere $S^5$ the boundary orientation. Its volume form
+$\omega_5$ satisfies $\int_{S^5}\omega_5=\pi^3$. For a smooth map $\Phi$
+to $S^5$ the degree formula therefore reads
+\begin{equation}\label{eq:degree}
+ (2\pi)^{-5}\int_{\T^5}\Phi^*\omega_5
+   =\frac{\deg\Phi}{32\pi^2}.
+\end{equation}
+This explains the power of $\pi$. We now give a form of the left side
+whose denominator is convenient for coefficient extraction.
+
+\begin{theorem}[Sphere formula]\label{thm:sphere}
+Let $F,G\colon\T^5\to\C^3$ be smooth and let $L=\sum_{j=1}^3 F_jG_j$
+have positive real part. The product is bilinear. For fixed real $\rho_j$
+define the rows
+\[
+ \begin{aligned}
+ Z&=(F_1,F_2,F_3,G_1,G_2,G_3),\\
+ W&=(\rho_1F_1,\rho_2F_2,\rho_3F_3,
+ (2-\rho_1)G_1,(2-\rho_2)G_2,(2-\rho_3)G_3).
+ \end{aligned}
+\]
+Then $F$ is nowhere zero, and with rows in the displayed order we have
+\begin{equation}\label{eq:weighted}
+ J=\frac{\ii}{8}\det(W,Z_{\theta_1},\ldots,Z_{\theta_5}),
+ \qquad
+ \boxed{\displaystyle\avg{\frac{J}{L^3}}=
+       \frac{\deg(F/\|F\|)}{32\pi^2}.}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Take $Z$ as coordinates on $\C^6$, $W$ as a vector field and
+$\Omega=\dd Z_1\wedge\cdots\wedge\dd Z_6$. Write $\iota_W$ for insertion
+in the first slot. Since $\operatorname{div}W=6$ and $W(L)=2L$, the form
+\[
+ \eta=\frac{\ii\,\iota_W\Omega}{8L^3}
+ \quad\text{satisfies}\quad
+ \dd\eta=\frac{\ii}{8}\left(\frac{6}{L^3}-\frac{3W(L)}{L^4}\right)\Omega=0
+\]
+off $L=0$. Its pullback is $J\,\dd^5\theta/L^3$. Keep $F$ fixed and
+move $G$ linearly to $\overline F$. The scalar $L$ moves along a segment
+in the right half-plane to $\|F\|^2$. Then normalize $F$ radially,
+preserving the conjugacy. Stokes' theorem makes the integral invariant
+under both homotopies.
+
+On the graph $G=\overline F$ the pullback of $\Omega$ is
+$-(-2\ii)^3\dd\operatorname{vol}_{\R^6}=-8\ii\,\dd\operatorname{vol}_{\R^6}$.
+The minus sign comes from three interchanges of differentials. Since
+$\dd L\wedge\eta=\ii\Omega/(4L^2)$ and $L=\|F\|^2$ on the graph,
+the restriction of $\eta$ at radius one is the positively oriented
+sphere form. Apply \eqref{eq:degree}.
+\end{proof}
+
+\paragraph{Two conventions for computation.}
+If $F_3=U+\ii V$, $G_3=U-\ii V$ and $\rho_3=1$, move these columns
+to the end and replace them by $U,V$. The move is even and the discarded
+factor is $-2\ii$. Thus in the order $(F_1,F_2,G_1,G_2,U,V)$ the new
+determinant is $4J$, with last two entries $U,V$ in the first row.
+
+At the point $(0,0,1)$ on $S^5$ a positive chart consists of the real
+and imaginary parts of the first two complex coordinates followed by
+the argument of the last one. Normalization multiplies the first four
+differentials at a preimage by a positive scalar. When the first two
+components are independent of the fifth angle, each local degree is the
+sign of their real Jacobian times the direction in which the last
+component crosses the positive real axis. A nonzero complex factor on
+either of the vanishing components preserves this local orientation.
+
+\clearpage
+\subsection{Adding a fifth angle}\label{sec:suspend}
+A square identity in four angles also gives a map to $S^5$.
+The following version allows $Y$ to wind around zero.
+
+\begin{corollary}\label{cor:suspend}
+Suppose smooth complex functions on $\T^4$ satisfy
+\[
+ Y^2=Q^2+FM+GN,\qquad Y\ne0.
+\]
+Let $\mathcal L$ have first row $(Q,2M,2N,0,0)$ followed by
+the four angular derivatives of $(Q,M,N,F,G)$. Append the angle $\phi$,
+write $c=\cos\phi$, $s=\sin\phi$, and put
+\[
+ \mathcal F=(Fc,Gc,(Q/Y)c+\ii s),\qquad \Phi=\mathcal F/\|\mathcal F\|.
+\]
+If the common zeros of $F,G$ are transverse, then
+\begin{equation}\label{eq:suspension}
+ 3\pi^2\avg{\frac{\mathcal L}{Y^5}}_{\T^4}
+ =\deg\Phi
+ =\sum_{F=G=0}\frac QY\,
+ \sgn\det\frac{\partial(\Re F,\Im F,\Re G,\Im G)}
+                  {\partial(\theta_1,\theta_2,\theta_3,\theta_4)} .
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Set $q=Q/Y$, $m=M/Y^2$, $n=N/Y^2$. Pair $\mathcal F$ with
+$(mc,nc,qc-\ii s)$. Their bilinear product is $1$. With all weights one,
+expansion in the last column of the reduced determinant gives $4J=c^4D$,
+where $D$ has first row $(q,m,n,F,G)$ and its four angular derivatives
+below it. The column permutation is even. The first row can be replaced
+by $(q,2m,2n,0,0)$ because their difference and the four derivative
+rows are tangent to the smooth quadric $q^2+Fm+Gn=1$. Differentiating
+the powers of $Y$ in the denominators now adds multiples of the new
+first row. Factoring the five column scalars gives $D=\mathcal L/Y^5$.
+As $\avg{c^4}_\phi=3/8$, \eqref{eq:weighted} proves the first equality.
+
+If $c=0$ the last component is $\pm\ii$. Otherwise a preimage of
+$(0,0,1)$ requires $F=G=0$. There $q=\pm1$, so $qc+\ii s$ traverses
+the circle once with sign $q$. The first four real components acquire
+a factor $c^4>0$ in their Jacobian, proving the second equality.
+\end{proof}
+
+\paragraph{Averaging conventions.} For the application below, the four-angle average $I$ and the normalized five-angle integral $\mathcal A$ of the sphere form satisfy $\mathcal A=3I/32$. Thus the multiplier $1125/16$ on $I$ is equivalently the multiplier $750$ on $\mathcal A$. We write $(a)_n=\prod_{j=0}^{n-1}(a+j)$, with $(a)_0=1$.
+
+\begin{thebibliography}{9}
+\bibitem{AG}
+Gert Almkvist and Jes\'us Guillera,
+\href{https://arxiv.org/abs/1009.5202}{\emph{Ramanujan-like series for $1/\pi^2$ and String Theory}}.
+Experimental Mathematics \textbf{21} (2012), 223--234, equation (1).
+\end{thebibliography}
+
+\clearpage
+
+\section{The positive sextic series of Almkvist and Guillera}\label{sec:ag}
+
+\begin{theorem}\label{ag:main}
+Let $a_n=(6n)!/[10^{6n}(n!)^6]$. Then
+\[
+  \sum_{n=0}^{\infty}a_n(532n^2+126n+9)=\frac{375}{4\pi^2}.
+\]
+\end{theorem}
+
+\begin{proof}
+The argument is $(3/5)^6$. In the identity
+$(6n)!/(n!)^6=\binom{2n}{n}^{\!3}(6n)!/[(2n)!]^3$, two central binomial
+coefficients come from cosine moments and the third from a square
+root. The extra term in the determinant weight will telescope.
+
+\paragraph{A square on the common zero set.}
+Take $z=r e^{\ii\alpha}$, $\zeta=e^{\ii\beta}$, $w=e^{\ii\gamma}$ and
+$v=e^{\ii\eta}$, in this order. We shall choose $r>1$ sufficiently close
+to $1$. Put
+\[
+ s=\frac{z+z^{-1}}{\sqrt2},\quad t=\frac{\zeta+\zeta^{-1}}{\sqrt2},
+ \qquad D=2-s^2=\dot s^{\,2},\quad E=2-t^2=\dot t^{\,2},
+\]
+where the dots denote differentiation in $\alpha$ and $\beta$,
+respectively. Define
+\[
+ \begin{gathered}
+ c=s^2-1,\quad d=t^2-1,\qquad T=5-w-v,\quad
+ L=-\frac{cd}{wv},\quad Z=T^2-L^2,\\
+ A=1+s,\quad B=1-s,\quad U=t-1,\quad w_0=A(U+2),\\
+ T_0=5-w_0-v,\qquad Z_0=T_0^2-(BU/v)^2.
+ \end{gathered}
+\]
+Since $|T|\ge3$ and $|L|\le(r^2+r^{-2})/2$, take
+$\sqrt Z=T\sqrt{1-L^2/T^2}$ with the inner root equal to $1$ at $L=0$.
+Then $Y=\dot s\sqrt Z$ never vanishes, since $z\ne\pm1$.
+
+We use the functions
+\[
+ F=w-w_0,\qquad G=(t-s)v-U(1-AU),\qquad
+ R=(1+U/v)(D-v-AU),\qquad Q=\dot t R.
+\]
+Indeed $L=(BU/v)w_0/w$, so $D(Z-Z_0)=FM$ for
+\[
+ M=D\left(-T-T_0+\frac{(BU)^2(w+w_0)}{w^2v^2}\right).
+\]
+To factor $DZ_0-ER^2$, substitute $v=U(1-AU)/(t-s)$ in the field
+$\mathbb Q(s,t)$. With $K=B/[(t-s)(1-AU)]$ this gives
+\[
+ T_0+BU/v=K(2-st)^2,\qquad T_0-BU/v=KDE,\qquad R=KD(2-st).
+\]
+Consequently $G$ divides $v^2(DZ_0-ER^2)$ in $\mathbb Q[s,t,v]$.
+Here Gauss's lemma applies because $G$ is primitive in $v$, as
+$U(1-AU)$ becomes $(s-1)(2-s^2)$ at $t=s$. Defining $N$ by this
+polynomial division followed by division by $v^2$ gives
+\begin{equation}\label{ag:square}
+ Y^2=DZ=Q^2+FM+GN
+\end{equation}
+with both cofactors regular on the entire torus.
+
+\paragraph{The four preimages.}
+Adjoin the last angle $\phi$. By Corollary~\ref{cor:suspend} the
+relevant map is $\Psi=V/\|V\|$ with
+\[
+ V=\bigl(F\cos\phi,\ G\cos\phi,\ (Q/Y)\cos\phi+\ii\sin\phi\bigr).
+\]
+We first locate the common zeros of $F,G$ at $r=1$. Only the zero
+equations and the values of $Q/Y$ near their solutions are needed at
+this radius. Both $s,t$ are real, so $w=\pm1$. If $t=s$ then
+$w=(1+t)^2$ forces $t=s=0$ in the allowed range, giving $G=2$.
+Thus $t\ne s$ and $v=\pm1$. Write $p=t+1\ne0$. Substituting $A=w/p$
+gives
+\[
+ v(p^2-w)=(p-2)\bigl[p(1-w)+2w\bigr].
+\]
+\newpage
+The bounds $|s|,|t|\le\sqrt2$ select just one solution.
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+$(w,v)$ & Equation & Admissible $p$ \\
+\midrule
+$(1,1)$   & $p^2-2p+3=0$  & none \\
+$(1,-1)$  & $p^2+2p-5=0$  & $\sqrt6-1$ \\
+$(-1,1)$  & $p^2-6p+3=0$  & none \\
+$(-1,-1)$ & $3p^2-6p+5=0$ & none \\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular $p=3-\sqrt6$ in the third row gives
+$s=-1/p-1<-\sqrt2$. For $p=\sqrt6-1$, both $s=1/p-1$ and $t=p-1$
+lie strictly between $-\sqrt2$ and $\sqrt2$. Each has two angular
+lifts, giving four points.
+
+At these points the real Jacobian in the order
+$(\Re F,\Im F,\Re G,\Im G)$ equals
+\[
+ J_{\R}=-wv(t-s)\dot s\dot t
+   \det\frac{\partial(F,G)}{\partial(s,t)}
+   =(p-1/p)\dot s\dot t\left(4+\frac{1+U^2}{p}\right).
+\]
+The sign is that of $\dot s\dot t$. As $R=(1-U)(D+1-AU)>0$ and
+$\sqrt Z>0$, the same sign occurs in $Q/Y=\pm1$. The implicit
+function theorem continues all four transverse zeros to nearby
+$r>1$. Compactness excludes additional zeros, and the signs persist
+by continuity. Each point supplies one preimage of $(0,0,1)$, with local degree $+1$. Thus $\deg\Psi=4$. With $\mathcal L$ as
+in Corollary~\ref{cor:suspend},
+\begin{equation}\label{ag:degree}
+ I=\avg{\frac{\mathcal L}{Y^5}}=\frac{4}{3\pi^2}.
+\end{equation}
+
+\paragraph{The determinant and its moments.}
+Let $\mathcal L_0$ be the determinant with first row $(R,2M,2N,0,0)$ followed by the four
+derivative rows of $(R,M,N,F,G)$ in the order $(s,t,w,v)$. Let $\mathcal L_1$ be the determinant with the $t$ row
+replaced by $(R,0,0,0,0)$. The angular Jacobian is
+$-wv\dot s\dot t$. Factoring $\dot t$ from the first column leaves
+an extra term $-t/E$ times the replacement row, since $\ddot t=-t$.
+Hence
+\begin{equation}\label{ag:det}
+ \frac{\mathcal L}{Y^5}=\frac{\mathcal P}{D^2 Z^{5/2}},\qquad
+ \mathcal P=-wv(E\mathcal L_0-t\mathcal L_1).
+\end{equation}
+Continuity gives the formula also where $\dot t=0$. Expansion of the
+two determinants puts the exponents of $(s,t,w,v)$ in
+$[0,11]\times[0,9]\times[-2,2]\times[-4,4]$.
+
+Write $\mu_j=\CT_z c^j=\CT_\zeta d^j$. Since $c=(z^2+z^{-2})/2$,
+we have $\mu_{2h}=4^{-h}\binom{2h}{h}$ and $\mu_{2h+1}=0$. Expanding
+first in $L^2/T^2$ and then in $(w+v)/5$ gives
+\[
+ \avg{\frac5{\sqrt Z}}
+ =\sum_{n\ge0}\frac{(1/2)_n}{n!}\mu_{2n}^2
+          \frac{(6n)!}{[(2n)!]^3\,5^{6n}}
+ =\sum_{n\ge0}a_n.
+\]
+Absolute convergence follows from $|w|+|v|+|L|<5$, uniformly on our
+torus. The same bound applies to the expansion in \eqref{ag:det}.
+
+Only even powers of $s,t$ contribute, by $z\mapsto-z$ and
+$\zeta\mapsto-\zeta$. Since $D=1-c$, we use the moments
+\[
+ A_i(n)=\frac{\CT_z[c^{2n}(1+c)^i/(1-c)^2]}{\mu_{2n}},\qquad
+ B_j(n)=\frac{\CT_\zeta[d^{2n}(1+d)^j]}{\mu_{2n}}.
+\]
+\newpage
+\paragraph{Evaluating the moments.}
+On the exterior circle $(1-c)^{-1}=-2z^2/(z^2-1)^2$ and its square
+have zero constant term. Polynomial division now yields
+\begin{align*}
+ A_i(n)&=\frac1{\mu_{2n}}\sum_{k=0}^i\binom ik
+   \sum_{\ell=0}^{2n+k-2}(2n+k-1-\ell)\mu_\ell,\\
+ B_j(n)&=\frac1{\mu_{2n}}\sum_{k=0}^j\binom jk\mu_{2n+k}.
+\end{align*}
+An empty sum is zero. Put $b_{ijpq}=[s^{2i}t^{2j}w^pv^q]\mathcal P$.
+Extracting $w^{2n-p}v^{2n-q}$ from $T^{-2n-5}$ gives
+$I=\sum_{n\ge0}a_n\mathcal W(n)$ with
+\begin{equation}\label{ag:weight}
+ \begin{aligned}
+ \mathcal W(n)&=\frac{\sum_{i,j,p,q} b_{ijpq}A_i(n)B_j(n) C_{pq}(n)}
+                       {12(n+1)(n+2)},\\
+ C_{pq}(n)&=5^{p+q-5}\frac{(6n+4-p-q)!\,[(2n)!]^2}
+                    {(6n)!\,(2n-p)!\,(2n-q)!}.
+ \end{aligned}
+\end{equation}
+Omit terms with $p$ or $q$ above $2n$. The prefactor is $(5/2)_n(2n)!/[(1/2)_n(2n+4)!]$.
+
+\paragraph{An exact telescoping identity.}
+Define
+\[
+ \begin{aligned}
+ H(n)&=\frac{n}{28125(n+1)^3}\bigl(18144+264260n+646148n^2\\
+     &\hspace{37mm}{}+757224n^3+545408n^4+187136n^5\bigr).
+ \end{aligned}
+\]
+We claim that
+\begin{equation}\label{ag:tel}
+ \mathcal W(n)=\frac{16}{1125}(532n^2+126n+9)
+      +\frac{a_{n+1}}{a_n}H(n+1)-H(n).
+\end{equation}
+For $n\ge1$ express the factorial ratios in \eqref{ag:weight} as rational functions. For example, the ratio $(2n)!/(2n-q)!$ for $q>0$ becomes a falling factorial, which vanishes for $q>2n$. For $A_i$ use
+\[
+ \frac{(1+c)^i}{(1-c)^2}
+ =\frac{2^i}{(1-c)^2}-\frac{i2^{i-1}}{1-c}+P_i(c),
+ \qquad \deg P_i\le i-2.
+\]
+The recurrence $\mu_{2h+2}/\mu_{2h}=(2h+1)/(2h+2)$ gives by induction
+\[
+ \sum_{h=0}^{n-1}\mu_{2h}=2n\mu_{2n},\qquad
+ \sum_{h=0}^{n-1}h\mu_{2h}=\tfrac23 n(n-1)\mu_{2n}.
+\]
+Thus the moments of $c^{2n}/(1-c)$ and $c^{2n}/(1-c)^2$, divided by
+$\mu_{2n}$, are $-2n$ and $2n(4n-1)/3$. For $i\le5$ this bounds the
+denominator of $A_i$ by a divisor of $n+1$, and $A_i=O(n^2)$. For
+$j\le4$ the denominator of $B_j$ divides $(n+1)(n+2)$ and $B_j=O(1)$.
+
+In $C_{pq}$ the bounds $p\ge-2$, $q\ge-4$, $p+q\le6$ give the
+respective denominator factors $(2n+1)(2n+2)$,
+$\prod_{k=1}^4(2n+k)$ and $(6n)(6n-1)$. Hence a common denominator
+for the difference in \eqref{ag:tel} is
+\[
+ (n+1)^5(n+2)^3(2n+1)^2(2n+3)(6n)(6n-1).
+\]
+In the shifted term $6n+6$ cancels one factor $n+1$ in $a_{n+1}/a_n$.
+The common denominator has degree $13$. As $C_{pq}=O(n^4)$,
+the difference is $O(n^4)$, giving numerator degree at most $17$.
+Exact arithmetic in \texttt{checks/ag.py} yields zero difference for
+$n=1,\ldots,18$, proving the identity. At $n=0$ both sides give
+$530229/3906250$.
+
+Since $H(0)=0$, $H(n)=O(n^3)$ and $a_{n+1}/a_n\to(3/5)^6<1$,
+summation of \eqref{ag:tel} and \eqref{ag:degree} gives the claimed
+sum $1125I/16=375/(4\pi^2)$.
+\end{proof}
+
+\paragraph{Exact checks.} The accompanying script \texttt{checks/ag.py} checks the finite algebra in this proof. This is an AI-assisted research draft.
+
+\end{document}

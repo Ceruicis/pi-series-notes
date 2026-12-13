@@ -1,0 +1,374 @@
+% Compile with pdfLaTeX twice. This file contains its full bibliography.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=24mm,top=25mm,bottom=24mm,headheight=22pt,headsep=11pt,footskip=27pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,amsthm,booktabs,array,microtype}
+\usepackage{xcolor,fancyhdr,titlesec}
+\definecolor{ink}{HTML}{152E46}
+\definecolor{accent}{HTML}{00695F}
+\definecolor{quiet}{HTML}{455C6C}
+\definecolor{pale}{HTML}{A3BDBE}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent,
+  bookmarksnumbered=true,pdfdisplaydoctitle=true]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={Guillera at 1/2401 by sphere degree},pdfsubject={Ramanujan-type series and the degree of maps to the five-sphere}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\DeclareMathOperator{\CT}{CT}
+\DeclareMathOperator{\sgn}{sgn}
+\newcommand{\avg}[1]{\left\langle #1\right\rangle}
+\newcommand{\fall}[2]{(#1)_{\underline{#2}}}
+\newcommand{\displaytitle}[1]{%
+  \par\noindent{\LARGE\sffamily\bfseries\color{ink}#1\par}
+  \vspace{4pt}{\color{accent}\hrule height 1pt}\vspace{9pt}}
+\titleformat{\section}{\Large\sffamily\bfseries\color{ink}}{\color{accent}\thesection}{.65em}{}
+\titleformat{\subsection}{\large\sffamily\bfseries\color{ink}}{\color{accent}\thesubsection}{.6em}{}
+\titleformat{\paragraph}[runin]{\normalfont\bfseries\color{accent}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{2.3ex plus .5ex}{1.2ex}
+\titlespacing*{\subsection}{0pt}{2ex}{.9ex}
+\titlespacing*{\paragraph}{0pt}{1.4ex plus .25ex}{.6em}
+\newtheoremstyle{paper}{6pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{accent}}{.}{.55em}{}
+\theoremstyle{paper}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{quiet}Sphere degrees and series for $1/\pi^2$}
+\fancyhead[R]{\sffamily\footnotesize\color{accent}\nouppercase{\leftmark}}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{pale}\leaders\hrule height .4pt\hfill}}
+\fancyfoot[L]{\sffamily\footnotesize\color{quiet}Research note / g2401}
+\fancyfoot[R]{\sffamily\small\bfseries\color{accent}\thepage}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt plus .5pt}
+\setlength{\emergencystretch}{1.6em}
+\renewcommand{\arraystretch}{1.14}
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=7000
+\allowdisplaybreaks[1]
+\raggedbottom
+\begin{document}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{4pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 1pt}
+
+\displaytitle{Guillera's eighths series by sphere degree}
+
+\noindent We evaluate the sum in \cite{YangZhang} using a map of degree $4$ from $\T^5$ to $S^5$.
+
+\section{A determinant for the degree}\label{sec:sphere}
+Orient $\T^d=(\R/2\pi\Z)^d$ by the indicated order of its angles and write
+\[
+ \avg{f}=(2\pi)^{-d}\int_{\T^d}f(\theta)\,\dd^d\theta .
+\]
+For a Laurent series converging absolutely and uniformly on the chosen circles,
+this average selects its constant term $\CT$. Identify $\C^3$ with $\R^6$
+in the order $(\Re z_1,\Im z_1,\Re z_2,\Im z_2,\Re z_3,\Im z_3)$.
+Give the unit sphere $S^5$ the boundary orientation. Its volume form
+$\omega_5$ satisfies $\int_{S^5}\omega_5=\pi^3$. For a smooth map $\Phi$
+to $S^5$ the degree formula therefore reads
+\begin{equation}\label{eq:degree}
+ (2\pi)^{-5}\int_{\T^5}\Phi^*\omega_5
+   =\frac{\deg\Phi}{32\pi^2}.
+\end{equation}
+This explains the power of $\pi$. We now give a form of the left side
+whose denominator is convenient for coefficient extraction.
+
+\begin{theorem}[Sphere formula]\label{thm:sphere}
+Let $F,G\colon\T^5\to\C^3$ be smooth and let $L=\sum_{j=1}^3 F_jG_j$
+have positive real part. The product is bilinear. For fixed real $\rho_j$
+define the rows
+\[
+ \begin{aligned}
+ Z&=(F_1,F_2,F_3,G_1,G_2,G_3),\\
+ W&=(\rho_1F_1,\rho_2F_2,\rho_3F_3,
+ (2-\rho_1)G_1,(2-\rho_2)G_2,(2-\rho_3)G_3).
+ \end{aligned}
+\]
+Then $F$ is nowhere zero, and with rows in the displayed order we have
+\begin{equation}\label{eq:weighted}
+ J=\frac{\ii}{8}\det(W,Z_{\theta_1},\ldots,Z_{\theta_5}),
+ \qquad
+ \boxed{\displaystyle\avg{\frac{J}{L^3}}=
+       \frac{\deg(F/\|F\|)}{32\pi^2}.}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Take $Z$ as coordinates on $\C^6$, $W$ as a vector field and
+$\Omega=\dd Z_1\wedge\cdots\wedge\dd Z_6$. Write $\iota_W$ for insertion
+in the first slot. Since $\operatorname{div}W=6$ and $W(L)=2L$, the form
+\[
+ \eta=\frac{\ii\,\iota_W\Omega}{8L^3}
+ \quad\text{satisfies}\quad
+ \dd\eta=\frac{\ii}{8}\left(\frac{6}{L^3}-\frac{3W(L)}{L^4}\right)\Omega=0
+\]
+off $L=0$. Its pullback is $J\,\dd^5\theta/L^3$. Keep $F$ fixed and
+move $G$ linearly to $\overline F$. The scalar $L$ moves along a segment
+in the right half-plane to $\|F\|^2$. Then normalize $F$ radially,
+preserving the conjugacy. Stokes' theorem makes the integral invariant
+under both homotopies.
+
+On the graph $G=\overline F$ the pullback of $\Omega$ is
+$-(-2\ii)^3\dd\operatorname{vol}_{\R^6}=-8\ii\,\dd\operatorname{vol}_{\R^6}$.
+The minus sign comes from three interchanges of differentials. Since
+$\dd L\wedge\eta=\ii\Omega/(4L^2)$ and $L=\|F\|^2$ on the graph,
+the restriction of $\eta$ at radius one is the positively oriented
+sphere form. Apply \eqref{eq:degree}.
+\end{proof}
+
+\paragraph{Two conventions for computation.}
+If $F_3=U+\ii V$, $G_3=U-\ii V$ and $\rho_3=1$, move these columns
+to the end and replace them by $U,V$. The move is even and the discarded
+factor is $-2\ii$. Thus in the order $(F_1,F_2,G_1,G_2,U,V)$ the new
+determinant is $4J$, with last two entries $U,V$ in the first row.
+
+At the point $(0,0,1)$ on $S^5$ a positive chart consists of the real
+and imaginary parts of the first two complex coordinates followed by
+the argument of the last one. Normalization multiplies the first four
+differentials at a preimage by a positive scalar. When the first two
+components are independent of the fifth angle, each local degree is the
+sign of their real Jacobian times the direction in which the last
+component crosses the positive real axis. A nonzero complex factor on
+either of the vanishing components preserves this local orientation.
+
+\clearpage
+
+\section{Guillera's series at \texorpdfstring{$1/2401$}{1/2401}}\label{sec:g2401}
+
+\begin{theorem}\label{g2401:main}
+Write $(a)_n=\prod_{j=0}^{n-1}(a+j)$ and $(a_1,\ldots,a_k)_n=\prod_{j=1}^k(a_j)_n$. Then
+\[
+ \sum_{n=0}^{\infty}
+ \frac{(\tfrac18,\tfrac38,\tfrac12,\tfrac58,\tfrac78)_n}{(n!)^5}
+ \frac{1920n^2+304n+15}{2401^n}
+ =\frac{56\sqrt7}{\pi^2}.
+\]
+\end{theorem}
+
+\begin{proof}
+Orient the torus by $(\alpha,\theta,\beta,\gamma,\phi)$ and put
+\[
+ a=e^{\ii\alpha},\quad b=e^{\ii\beta},\quad
+ x=\cos\alpha,\quad y=\cos\beta,\quad
+ t=\sqrt2\,e^{\ii\theta},\quad z=e^{\ii\gamma}.
+\]
+Write $T(x)=8x^4-8x^2+1=\cos4\alpha$ and set
+\[
+ P(x,y)=1+\frac{t}{14}\big(z^{-2}T(x)-z^2T(y)\big),\qquad
+ L=\sin^2\phi+P(x,y)\cos^2\phi .
+\]
+For $\tau=t/28$ the four terms of $1-P$ are
+\[
+ (t_1,t_2,t_3,t_4)=\tau\big(-a^4z^{-2},-a^{-4}z^{-2},b^4z^2,b^{-4}z^2\big).
+\]
+Their absolute values sum to $\sqrt2/7<1$. Hence $\Re L>0$ and the
+expansions of $L^{-1}$ and $L^{-3}$ converge absolutely and uniformly.
+A monomial in the $t_i$ survives averaging in $\alpha,\beta,\gamma$
+exactly when all four exponents coincide. Denote this common exponent by
+$n$. Since $\avg{\cos^{2m}\phi}_\phi=(1/2)_m/m!$, the basic average is
+\begin{equation}\label{g2401:basic}
+ \avg{L^{-1}}_{\alpha,\beta,\gamma,\phi}
+ =\sum_{n\ge0}\frac{(1/2)_{4n}}{(n!)^4}\tau^{4n}.
+\end{equation}
+
+\paragraph{Completing a square.}
+The quadruple-angle identity gives a short route to the square appearing
+in the proof of Yang and Zhang~\cite{YangZhang}. Put
+\[
+ \begin{gathered}
+ h=\sqrt{7+t^2},\qquad s=t\sqrt{1+t^{-2}},\qquad
+ r=z^{-1}\sqrt{\frac{t-1}{t+1}},\\
+ A=\frac{(t+1)z-h}{2\sqrt2},\qquad
+ B=\frac{h-(t-1)/z}{2\sqrt2},\qquad
+ Q=\frac{s}{\sqrt7}(h-t\cos\gamma).
+ \end{gathered}
+\]
+All three radicands have positive real part, so the roots with positive
+real part are single-valued and smooth. We claim
+\begin{equation}\label{g2401:square}
+ P(A,B)=Q^2,\qquad 1-B^2=r^2(1-A^2).
+\end{equation}
+Indeed, put $q=h-t\cos\gamma$ and $p=q-\ii\sin\gamma$. Squaring the
+expressions for $A,B$ gives
+\[
+ 4(1-A^2)=(t+1)zp,\qquad 4(1-B^2)=(t-1)z^{-1}p .
+\]
+Using $T(x)=1-8(1-x^2)+8(1-x^2)^2$ gives
+$7P(A,B)=(1+t^2)q^2+7+t^2-(q+t\cos\gamma)^2$, proving both claims.
+
+Set $X=x-A$ and $Y=b-B-\ii r\sin\alpha$. The second identity in
+\eqref{g2401:square} gives
+\begin{equation}\label{g2401:triangular}
+ 2(y-B)=r^2(x+A)b^{-1}X+\big(1-(B-\ii r\sin\alpha)b^{-1}\big)Y .
+\end{equation}
+Taking divided differences in $P$ and applying \eqref{g2401:triangular}
+gives $P=Q^2+XM+YN$, where
+\[
+ \begin{aligned}
+ H&=\tfrac47 tz^{-2}(x+A)(x^2+A^2-1),&
+ K&=-\tfrac47 tz^2(y+B)(y^2+B^2-1),\\
+ M&=H+\frac{r^2(x+A)}{2b}K,&
+ N&=\tfrac12\big(1-(B-\ii r\sin\alpha)b^{-1}\big)K .
+ \end{aligned}
+\]
+Consequently $L=F\cdot G$ for
+\[
+ \begin{aligned}
+ F&=(X\cos\phi,Y\cos\phi,Q\cos\phi+\ii\sin\phi),\\
+ G&=(M\cos\phi,N\cos\phi,Q\cos\phi-\ii\sin\phi).
+ \end{aligned}
+\]
+
+\newpage
+\paragraph{Four positive preimages.}
+When $\cos\phi=0$ the last component is $\pm\ii$, so a preimage of
+$(0,0,1)$ requires $X=Y=0$. Then $B\pm\ii r\sin\alpha$ are inverse
+to one another. Thus $x=A$, $y=B$, and $\sin\beta=r\sin\alpha$.
+Since $\sqrt2(A+B)=\cos\gamma+\ii t\sin\gamma$ is real, either $t$ is
+purely imaginary or $z=\pm1$. In the first case $h=\sqrt5$ and
+$(t+1)z=\pm\sqrt3$ by reality of $A$. This gives
+$\max(|A|,|B|)=(\sqrt5+\sqrt3)/(2\sqrt2)>1$.
+For $z=\pm1$, the relations
+$\Im h=(\Re t/\Re h)\Im t$ and $\Re h\ge\sqrt5$ force $t$ real.
+Checking $|A|,|B|\le1$ leaves precisely
+\[
+ t=\varepsilon\sqrt2,\qquad z=\varepsilon,\qquad
+ 2\sqrt2(A,B)=(\varepsilon+\sqrt2-3,\varepsilon-\sqrt2+3),
+ \qquad \varepsilon=\pm1 .
+\]
+Each sign allows two choices of $\alpha$ with a unique $\beta$ for
+each. Here $Q=\varepsilon\sqrt{3/7}(3-\sqrt2)$, so the last component
+crosses the positive real axis once with angular sign $\varepsilon$.
+
+At these points the coefficient of $Y$ in \eqref{g2401:triangular} is
+$2\ii\sin\beta/b\ne0$. The change from $(X,Y)$ to $(x-A,y-B)$ thus
+preserves real orientation. The latter pair has real Jacobian
+\[
+ \sin\alpha\sin\beta\,
+ \det\frac{\partial(\Im A,\Im B)}{\partial(\theta,\gamma)}
+ =\sin\alpha\sin\beta\,\frac{\sqrt2}{4}
+ \left(\sqrt2-\frac23\right).
+\]
+Since $\sin\beta=r\sin\alpha$, its sign is $\sgn r=\varepsilon$. Multiplying both complex coordinates
+by $\cos\phi$ preserves this sign, so each local degree is $+1$.
+
+\paragraph{The determinant.}
+Use weights $(1,1,1)$ in Theorem~\ref{thm:sphere}. For the row
+$\mathbf v=(X,Y,Q,M,N)$ put
+$D=\det(\mathbf v,\mathbf v_\alpha,\mathbf v_\theta,
+\mathbf v_\beta,\mathbf v_\gamma)$, with rows in the indicated order.
+The last-column expansion of the determinant formed from
+$(\mathbf v\cos\phi,\sin\phi)$ gives
+\begin{equation}\label{g2401:jac}
+ J=\tfrac14 D\cos^4\phi,\qquad
+ \avg{J/L^3}=\frac4{32\pi^2}=\frac1{8\pi^2}.
+\end{equation}
+Here the four middle rows each supply $\cos\phi$, and the first and
+last rows supply $\cos^2\phi+\sin^2\phi=1$.
+
+\paragraph{Fourier projection.}
+Let $\psi=(1-t^{-4})^{-1/2}$ with value $1$ at infinity. We reduce
+$14\sqrt7 D/\psi$ inside the average with multiplier
+$\psi\cos^4\phi/L^3$. Write $a^jb^kz^\ell$ for a Fourier mode. Each
+mode of $L^{-3}$ satisfies
+\[
+ 4\mid j,\qquad 4\mid k,\qquad 8\mid 2\ell-j+k .
+\]
+Thus every mode violating one of these conditions can be dropped from
+the numerator. By the equal-exponent rule, any product of a fixed
+number of distinct $t_i$ has the same average against the multiplier.
+The following table lists the surviving modes and their replacements.
+\[
+ \begin{array}{c|c}
+ (j,k,\ell)&\text{replacement for }a^jb^kz^\ell\\ \hline
+ (0,0,0)&1\\
+ (\pm4,0,-2)&-t_1/\tau\\
+ (0,\pm4,2)&t_1/\tau\\
+ (0,0,-4)&t_1t_2/\tau^2\\
+ (\pm4,\pm4,0)&-t_1t_2/\tau^2
+ \end{array}
+\]
+\newpage
+\paragraph{Computing the surviving coefficients.}
+To check the table, expand the determinant by columns. Each term $c(t)a^jb^kz^\ell$ contributes
+the column $(c,jc,tc',kc,\ell c)^{\mathsf T}$ times its mode, after
+removing four factors of $\ii$ in total. Add the indices when multiplying
+columns. Use $u=(t+1)zr$, so $u^2=t^2-1$ and
+$\psi=t^2/(su)$ by the choice of branches. Expanding by multilinearity
+and applying the table gives $R_0+R_1t_1+R_2t_1t_2$, where
+\[
+ \begin{aligned}
+ 14(t+1)R_0&=t(35t^5-49t^4+84t^3-54t^2-187t+147),\\
+ t(t+1)R_1&=-7t^7+8t^6-9t^5-8t^4-29t^3+133t-56,\\
+ t(t+1)R_2&=112(t^3+3t^2-t+1).
+ \end{aligned}
+\]
+For example, the coefficient of $z^{-4}$ before replacement is
+$-t(t-1)^3/14$. The exact expansion is reproduced in
+\texttt{checks/g2401.py}.
+
+After averaging in $\alpha,\beta,\gamma$, all surviving
+products of the $t_i$ are powers of $\tau^4$. Thus each $R_j$ can be
+averaged over $t,\ii t,-t,-\ii t$. Keeping the powers divisible by four
+in $(1-t^4)R_j$ and dividing back yields the following coefficients $C_j$,
+where each row gives the coefficients in the indicated basis.
+\[
+ \begin{array}{c|rrr}
+ &1&t^4&(1-t^4)^{-1}\\ \hline
+ C_0&8&-6&-8\\
+ C_1&45&15&144\\
+ C_2&224&0&-448
+ \end{array}
+\]
+Consequently
+\[
+ 448\sqrt7\avg{J/L^3}=
+ \avg{\frac{8\psi\cos^4\phi}{L^3}(C_0+C_1t_1+C_2t_1t_2)} .
+\]
+
+\paragraph{The quadratic weight.}
+With $j$ distinct factors in the numerator, choose $j$ exponents
+$n-1$ and $4-j$ exponents $n$ from $L^{-3}$. Relative to the $n$th
+term of \eqref{g2401:basic}, the multinomial and cosine moments give
+\[
+ W_j(n)=4n^j\frac{(1/2)_{4n+2-j}}{(1/2)_{4n}},\qquad
+ (W_0,W_1,W_2)=\big((8n+1)(8n+3),2n(8n+1),4n^2\big).
+\]
+For $n=0$ only $j=0$ contributes. Put $c_n=(1/2)_n/n!$. The convergent
+binomial series in $v=t^{-4}$ gives
+\[
+ \avg{t^{4n}\psi\left(1,t^4,\frac1{1-t^4}\right)}_\theta
+ =c_n\left(1,\frac{2n+1}{2n+2},-2n\right),
+\]
+where the last entry follows from $\psi/(1-t^4)=-2v\,\dd\psi/\dd v$.
+Multiplying the coefficient table on the left by $(W_0,W_1,W_2)$ and
+on the right by $(1,(2n+1)/(2n+2),-2n)^{\mathsf T}$ gives
+$1920n^2+304n+15$. Finally,
+\[
+ \frac{(1/2)_{4n}}{28^{4n}}
+ =\frac{(\tfrac18,\tfrac38,\tfrac58,\tfrac78)_n}{2401^n}.
+\]
+Thus the series equals $448\sqrt7\avg{J/L^3}=56\sqrt7/\pi^2$
+by \eqref{g2401:jac}.
+\end{proof}
+
+\paragraph{Exact checks.} The accompanying script \texttt{checks/g2401.py} checks the finite algebra in this proof. This is an AI-assisted research draft.
+
+\begin{thebibliography}{9}
+\bibitem{YangZhang}
+Yaoran Yang and Yutong Zhang,
+\href{https://hexagonmath.org/2611.00880v1}{\emph{Proof of a conjectural formula of Guillera for $1/\pi^2$}}.
+Hexagon 2611.00880v1, especially Section 4.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,358 @@
+% Compile with pdfLaTeX twice. This file contains its full bibliography.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=24mm,top=25mm,bottom=24mm,headheight=22pt,headsep=11pt,footskip=27pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,amsthm,booktabs,array,microtype}
+\usepackage{xcolor,fancyhdr,titlesec}
+\definecolor{ink}{HTML}{152E46}
+\definecolor{accent}{HTML}{00695F}
+\definecolor{quiet}{HTML}{455C6C}
+\definecolor{pale}{HTML}{A3BDBE}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent,
+  bookmarksnumbered=true,pdfdisplaydoctitle=true]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={Chow IV by sphere degree},pdfsubject={Ramanujan-type series and the degree of maps to the five-sphere}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\DeclareMathOperator{\CT}{CT}
+\DeclareMathOperator{\sgn}{sgn}
+\newcommand{\avg}[1]{\left\langle #1\right\rangle}
+\newcommand{\fall}[2]{(#1)_{\underline{#2}}}
+\newcommand{\displaytitle}[1]{%
+  \par\noindent{\LARGE\sffamily\bfseries\color{ink}#1\par}
+  \vspace{4pt}{\color{accent}\hrule height 1pt}\vspace{9pt}}
+\titleformat{\section}{\Large\sffamily\bfseries\color{ink}}{\color{accent}\thesection}{.65em}{}
+\titleformat{\subsection}{\large\sffamily\bfseries\color{ink}}{\color{accent}\thesubsection}{.6em}{}
+\titleformat{\paragraph}[runin]{\normalfont\bfseries\color{accent}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{2.3ex plus .5ex}{1.2ex}
+\titlespacing*{\subsection}{0pt}{2ex}{.9ex}
+\titlespacing*{\paragraph}{0pt}{1.4ex plus .25ex}{.6em}
+\newtheoremstyle{paper}{6pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{accent}}{.}{.55em}{}
+\theoremstyle{paper}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{quiet}Sphere degrees and series for $1/\pi^2$}
+\fancyhead[R]{\sffamily\footnotesize\color{accent}\nouppercase{\leftmark}}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{pale}\leaders\hrule height .4pt\hfill}}
+\fancyfoot[L]{\sffamily\footnotesize\color{quiet}Research note / c16807}
+\fancyfoot[R]{\sffamily\small\bfseries\color{accent}\thepage}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt plus .5pt}
+\setlength{\emergencystretch}{1.6em}
+\renewcommand{\arraystretch}{1.14}
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=7000
+\allowdisplaybreaks[1]
+\raggedbottom
+\begin{document}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{4pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 1pt}
+
+\displaytitle{A sphere-degree proof of Chow's formula IV}
+
+\noindent For formula IV of Chow~\cite{Chow}, a map of degree $8$ gives the sum $16807/\pi^2$.
+
+\section{A determinant for the degree}\label{sec:sphere}
+Orient $\T^d=(\R/2\pi\Z)^d$ by the indicated order of its angles and write
+\[
+ \avg{f}=(2\pi)^{-d}\int_{\T^d}f(\theta)\,\dd^d\theta .
+\]
+For a Laurent series converging absolutely and uniformly on the chosen circles,
+this average selects its constant term $\CT$. Identify $\C^3$ with $\R^6$
+in the order $(\Re z_1,\Im z_1,\Re z_2,\Im z_2,\Re z_3,\Im z_3)$.
+Give the unit sphere $S^5$ the boundary orientation. Its volume form
+$\omega_5$ satisfies $\int_{S^5}\omega_5=\pi^3$. For a smooth map $\Phi$
+to $S^5$ the degree formula therefore reads
+\begin{equation}\label{eq:degree}
+ (2\pi)^{-5}\int_{\T^5}\Phi^*\omega_5
+   =\frac{\deg\Phi}{32\pi^2}.
+\end{equation}
+This explains the power of $\pi$. We now give a form of the left side
+whose denominator is convenient for coefficient extraction.
+
+\begin{theorem}[Sphere formula]\label{thm:sphere}
+Let $F,G\colon\T^5\to\C^3$ be smooth and let $L=\sum_{j=1}^3 F_jG_j$
+have positive real part. The product is bilinear. For fixed real $\rho_j$
+define the rows
+\[
+ \begin{aligned}
+ Z&=(F_1,F_2,F_3,G_1,G_2,G_3),\\
+ W&=(\rho_1F_1,\rho_2F_2,\rho_3F_3,
+ (2-\rho_1)G_1,(2-\rho_2)G_2,(2-\rho_3)G_3).
+ \end{aligned}
+\]
+Then $F$ is nowhere zero, and with rows in the displayed order we have
+\begin{equation}\label{eq:weighted}
+ J=\frac{\ii}{8}\det(W,Z_{\theta_1},\ldots,Z_{\theta_5}),
+ \qquad
+ \boxed{\displaystyle\avg{\frac{J}{L^3}}=
+       \frac{\deg(F/\|F\|)}{32\pi^2}.}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Take $Z$ as coordinates on $\C^6$, $W$ as a vector field and
+$\Omega=\dd Z_1\wedge\cdots\wedge\dd Z_6$. Write $\iota_W$ for insertion
+in the first slot. Since $\operatorname{div}W=6$ and $W(L)=2L$, the form
+\[
+ \eta=\frac{\ii\,\iota_W\Omega}{8L^3}
+ \quad\text{satisfies}\quad
+ \dd\eta=\frac{\ii}{8}\left(\frac{6}{L^3}-\frac{3W(L)}{L^4}\right)\Omega=0
+\]
+off $L=0$. Its pullback is $J\,\dd^5\theta/L^3$. Keep $F$ fixed and
+move $G$ linearly to $\overline F$. The scalar $L$ moves along a segment
+in the right half-plane to $\|F\|^2$. Then normalize $F$ radially,
+preserving the conjugacy. Stokes' theorem makes the integral invariant
+under both homotopies.
+
+On the graph $G=\overline F$ the pullback of $\Omega$ is
+$-(-2\ii)^3\dd\operatorname{vol}_{\R^6}=-8\ii\,\dd\operatorname{vol}_{\R^6}$.
+The minus sign comes from three interchanges of differentials. Since
+$\dd L\wedge\eta=\ii\Omega/(4L^2)$ and $L=\|F\|^2$ on the graph,
+the restriction of $\eta$ at radius one is the positively oriented
+sphere form. Apply \eqref{eq:degree}.
+\end{proof}
+
+\paragraph{Two conventions for computation.}
+If $F_3=U+\ii V$, $G_3=U-\ii V$ and $\rho_3=1$, move these columns
+to the end and replace them by $U,V$. The move is even and the discarded
+factor is $-2\ii$. Thus in the order $(F_1,F_2,G_1,G_2,U,V)$ the new
+determinant is $4J$, with last two entries $U,V$ in the first row.
+
+At the point $(0,0,1)$ on $S^5$ a positive chart consists of the real
+and imaginary parts of the first two complex coordinates followed by
+the argument of the last one. Normalization multiplies the first four
+differentials at a preimage by a positive scalar. When the first two
+components are independent of the fifth angle, each local degree is the
+sign of their real Jacobian times the direction in which the last
+component crosses the positive real axis. A nonzero complex factor on
+either of the vanishing components preserves this local orientation.
+
+\clearpage
+
+\section{Chow's series with constant 16807}\label{sec:c16807}
+
+\begin{theorem}\label{c16807:main}
+We have
+\[
+ \sum_{n=0}^{\infty}
+ \frac{(8n)!}{7^{8n}((2n)!)^2(n!)^4}
+ \frac{209610n^3+149637n^2+25824n+1440}{2n+1}
+ =\frac{16807}{\pi^2}.
+\]
+\end{theorem}
+
+\begin{proof}
+Put $x=\cos\alpha$, $y=\cos\beta$ and $H(t)=4t^3-3t$. Take
+\[
+ u=\tfrac12 e^{\ii\phi},\qquad v=e^{\ii\psi},\qquad
+ r=\sqrt{2}\,e^{\ii\theta},\qquad z=r^2
+\]
+and orient the torus by $(\alpha,\beta,\phi,\psi,\theta)$. Set
+\[
+ a=\frac{H(x)}{uvz},\qquad b=uH(y),\qquad L=7-2a-2b-v-z.
+\]
+Then $2|a|+2|b|+|v|+|z|\le 6$, so $\Re L\ge 1$. The triple-angle
+identity makes $7-L$ a sum of six Laurent monomials. Their exponents
+will give the factorials in the series. One can see this choice of
+$z$ directly from the fifth-angle average. With $T=7-2uH(y)-v$,
+\[
+ L=T-z-\frac{2H(x)}{uvz},\qquad
+ \avg{L^{-1}}_\theta
+ =\frac1T\left(1-\frac{8H(x)}{uvT^2}\right)^{-1/2}.
+\]
+Indeed, the two terms involving $z$ must occur equally often, giving
+the central binomial coefficients. The branch is fixed by the
+binomial series, since $|T|\ge5$ and $|8H(x)/(uv)|\le16$.
+Retaining the fifth angle lets us factor the numerator of $zL$
+on a suitable section.
+
+\paragraph{A factorization in the fifth angle.}
+To split the quadratic $zL$, first impose the two equations
+$F_1=F_2=0$, where
+\[
+ F_1=x+2uy(x+y),\qquad F_2=v+2uH(y)+4xy-3.
+\]
+Indeed, modulo $F_2=0$ we have $7-2uH(y)-v=4(1+xy)$ and
+\[
+ 2uv(x+y)^2-H(x)=-F_1 C,\qquad
+ C=4x^2-3+2u(x+y)(4y^2-3).
+\]
+Write $h=2(1+xy)$ and $s=\sin\alpha\sin\beta$. Since
+$h^2-4(x+y)^2=4s^2$, the roots of $zL$ at a common zero are
+$h\pm 2s$. This suggests setting
+\[
+ U=\frac{2s}{r},\qquad V=\frac{z-h}{\ii r},\qquad
+ F_3=U+\ii V,\qquad G_3=U-\ii V.
+\]
+Now $U^2+V^2=2h-z-4(x+y)^2/z$. On the whole torus, direct expansion gives
+\[
+ L=F_1G_1+F_2G_2+U^2+V^2,\qquad
+ G_1=-\frac{2C}{uvz},\quad G_2=\frac{4(x+y)^2}{vz}-1 .
+\]
+Use the weights $\rho=(0,2,1)$ in Theorem~\ref{thm:sphere}. Thus in
+the column order $(F_1,F_2,G_1,G_2,U,V)$ the determinant for $4J$
+has first row $(0,2F_2,2G_1,0,U,V)$.
+
+\newpage
+\paragraph{Eight positive local degrees.}
+At a common zero of $F_1,F_2$ the product $y(x+y)$ cannot vanish,
+since this would force $x=y=0$ and $v=3$. It follows that $u$ is real.
+The substitution $(x,y,u)\mapsto(-x,-y,-u)$ preserves the two equations,
+so it suffices initially to take $u=1/2$. Then $y\ne-1$ and
+\[
+ x=-\frac{y^2}{1+y},\qquad
+ v=(1+y)(3-4x^2)=3(1+y)-\frac{4y^4}{1+y}.
+\]
+For $0\le y\le 1$ the inequality $4y^4\le 3y(1+y)$ gives $v\ge 3$.
+For $-1<y<0$ we have $v\ge -(1+y)>-1$ because $|x|\le1$.
+On this interval $v'(y)=3-4y^3(4+3y)/(1+y)^2>0$ and $v(-1/2)=1$.
+The full list is therefore
+\[
+ u=\pm\tfrac12,\qquad x=y=-u,\qquad v=1.
+\]
+Each sign of $u$ gives two choices each of $\alpha$ and $\beta$.
+The real Jacobian of $(\Re F_1,\Im F_1,\Re F_2,\Im F_2)$ with respect
+to the first four angles at these eight points is
+\[
+ -s\begin{vmatrix}1/2&-3/2\\-4u&-4u\end{vmatrix}
+   \begin{vmatrix}u&0\\1&1\end{vmatrix}=2s .
+\]
+Here the minus sign comes from grouping the two real rows together.
+For $c=h-2s$ the remaining coordinate traces the ellipse
+\[
+ F_3=\frac{z-c}{r}
+    =\frac{(2-c)\cos\theta+\ii(2+c)\sin\theta}{\sqrt{2}} .
+\]
+We have $c=1$ for $s>0$ and $c=4$ for $s<0$. Each ellipse crosses
+the positive real axis once with argument derivative of sign $\sgn s$.
+Thus $(0,0,1)$ is a regular value of $F/\|F\|$, and every preimage
+contributes $+1$. Theorem~\ref{thm:sphere} gives
+\begin{equation}\label{c16807:degree}
+ \deg(F/\|F\|)=8,\qquad
+ \avg{J/L^3}=\frac{1}{4\pi^2}.
+\end{equation}
+
+\paragraph{Projecting the numerator.}
+Put $A=(uvz)^{-2}$, $B=u^2$. Let $\mathcal T$ average over the nine
+independent shifts of $\alpha$ and $\beta$ by multiples of $2\pi/3$.
+Since $L$ is invariant, we may replace $J$ under the integral by
+$\mathcal T J=2K$, where
+\begin{equation}\label{c16807:K}
+\begin{aligned}
+ K={}&\frac{42+40b-9a-28ab}{vz^2}-\frac{4ab}{vz}\\
+ &+\frac{6a-15ab+6bA-26aB-6a^2b+12ab^2+8a^2B}{z}\\
+ &+3bA+(6A+2a^2)B .
+\end{aligned}
+\end{equation}
+We give the intermediate steps of this polynomial calculation.
+Multiply the six coordinates in the determinant for $4J$ by
+$1,z,z,1,r,r$, respectively. Each multiplier is $r$ raised to the
+corresponding weight, so the extra derivative terms in the last row
+are proportional to the new first row. The determinant acquires the
+factor $z^3$. Put $D=s^2=(1-x^2)(1-y^2)$. Multiplying the last two
+columns by $s,\ii$ turns their derivative entries into derivatives
+of $D,z-h$ and their first entries into $2D,z-h$. The Jacobian of
+$(x,y,u,v,z)$ in the five angles is $-2\ii uvzs$. Cancelling the common
+factors and dividing the first row by two yields
+\[
+ J=-\frac{uv}{z^2}
+ \det\begin{pmatrix}
+ 0&zF_2&zG_1&0&D&(z-h)/2\\
+ \nabla F_1&\nabla(zF_2)&\nabla(zG_1)&\nabla G_2&\nabla D&\nabla(z-h)
+ \end{pmatrix},
+\]
+where $\nabla$ is a column of partial derivatives in $(x,y,u,v,z)$.
+The formula extends across $s=0$ by continuity.
+
+\newpage
+\paragraph{Triple-angle moments.}
+Write $X=H(x)$ and $Y=H(y)$. To apply $\mathcal T$ replace each
+$x^j y^k$ by $p_j(X)p_k(Y)$. The triple-angle identity gives
+\[
+ p_0=1,\qquad p_1=0,\qquad p_2=\tfrac12,\qquad
+ p_{j+3}(X)=\frac{3p_{j+1}(X)+Xp_j(X)}4 .
+\]
+Expanding the determinant with this rule and collecting powers of $v,z$ gives
+\[
+\begin{aligned}
+ \frac{v^2z^3}{2}\mathcal T J
+ ={}&8X^2-28XY+z(6+2X^2-4XY)\\
+ &+\frac{(6+3z-6X^2)Y-9X}{u}\\
+ &+vz\left[42-15XY+\frac{6X}{u}
+                +u(40Y-26X+12XY^2)\right].
+\end{aligned}
+\]
+Substituting $X=auvz$, $Y=b/u$ proves \eqref{c16807:K}.
+
+\paragraph{Extracting the weight.}
+By \eqref{c16807:degree} we need to expand $8\cdot7^5\avg{K/L^3}$.
+The six monomials of $7-L$, in order, are
+\[
+ \frac{e^{3\ii\alpha}}{uvz},\quad \frac{e^{-3\ii\alpha}}{uvz},
+ \quad ue^{3\ii\beta},\quad ue^{-3\ii\beta},\quad v,\quad z .
+\]
+Their moduli sum to $6<7$, so we can integrate the expansion term by
+term. The products within the first two pairs are $A$ and $B$.
+Including the numerator, averaging over $\alpha,\beta$ forces equal
+exponents within each pair. Averaging over the remaining three angles
+then forces the six total exponents to be
+$(n,n,n,n,2n,2n)$ for some $n\ge0$.
+
+For a term of $K$, let $j$ count $a,b,v,z$ with weight one and $A,B$
+with weight two, subtracting degrees in the denominator. The required
+degree from $L^{-3}$ is $8n-j$. For $n\ge1$, divide the contribution
+by $(8n)!/(7^{8n}((2n)!)^2(n!)^4)$. The multinomial expansion gives
+the common factor
+\[
+ 196\,7^j\frac{(8n+2-j)!}{(8n)!},
+ \qquad 196=\frac{8\cdot 7^5}{2\cdot7^3},
+\]
+times the coefficient of the term and the replacements in this table.
+\[
+ \begin{array}{ccccc}
+  a,b & a^2,b^2 & A,B & v^{-1},z^{-1} & z^{-2}\\ \hline
+  n & n(n-\tfrac12) & n^2 &
+  \dfrac{1}{2n+1} & \dfrac{1}{(2n+1)(2n+2)}
+ \end{array}
+\]
+For example, $a$ is the mean of the first pair. Squaring it gives
+equal total weights to selecting one monomial twice and selecting
+each once, hence $\tfrac12[n(n-1)+n^2]$. The product $A$ always selects
+each once. A factor $v^{-1}$ requires one extra $v$ from $L^{-3}$,
+giving $(2n)!/(2n+1)!$.
+
+Summing the terms of \eqref{c16807:K} for $-3\le j\le0$ and
+$1\le j\le4$, respectively, gives
+\[
+ \frac{96(4n+1)(8n+1)(89n+15)}{2n+1},
+ \qquad -\frac{1029n^2(62n-1)}{2n+1}.
+\]
+Their sum is the claimed rational weight. When $n=0$, only
+$42/(vz^2)$ contributes, giving $196\cdot7^{-3}\cdot5!\cdot42/2=1440$.
+This completes the evaluation since $7^5=16807$.
+\end{proof}
+
+\paragraph{Exact checks.} The accompanying script \texttt{checks/c16807.py} checks the finite algebra in this proof. This is an AI-assisted research draft.
+
+\begin{thebibliography}{9}
+\bibitem{Chow}
+Timothy Chow,
+\href{https://mathoverflow.net/q/514194}{\emph{Are these Ramanujan-like formulas for $1/\pi^2$ new?}}
+MathOverflow, question 514194, factorial formulas 2--4.
+\end{thebibliography}
+
+\end{document}

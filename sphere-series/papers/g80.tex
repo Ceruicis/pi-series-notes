@@ -1,0 +1,413 @@
+% Compile with pdfLaTeX twice. This file contains its full bibliography.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=24mm,top=25mm,bottom=24mm,headheight=22pt,headsep=11pt,footskip=27pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,amsthm,booktabs,array,microtype}
+\usepackage{xcolor,fancyhdr,titlesec}
+\definecolor{ink}{HTML}{152E46}
+\definecolor{accent}{HTML}{00695F}
+\definecolor{quiet}{HTML}{455C6C}
+\definecolor{pale}{HTML}{A3BDBE}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent,
+  bookmarksnumbered=true,pdfdisplaydoctitle=true]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={Guillera at -1/80 cubed by sphere degree},pdfsubject={Ramanujan-type series and the degree of maps to the five-sphere}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\DeclareMathOperator{\CT}{CT}
+\DeclareMathOperator{\sgn}{sgn}
+\newcommand{\avg}[1]{\left\langle #1\right\rangle}
+\newcommand{\fall}[2]{(#1)_{\underline{#2}}}
+\newcommand{\displaytitle}[1]{%
+  \par\noindent{\LARGE\sffamily\bfseries\color{ink}#1\par}
+  \vspace{4pt}{\color{accent}\hrule height 1pt}\vspace{9pt}}
+\titleformat{\section}{\Large\sffamily\bfseries\color{ink}}{\color{accent}\thesection}{.65em}{}
+\titleformat{\subsection}{\large\sffamily\bfseries\color{ink}}{\color{accent}\thesubsection}{.6em}{}
+\titleformat{\paragraph}[runin]{\normalfont\bfseries\color{accent}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{2.3ex plus .5ex}{1.2ex}
+\titlespacing*{\subsection}{0pt}{2ex}{.9ex}
+\titlespacing*{\paragraph}{0pt}{1.4ex plus .25ex}{.6em}
+\newtheoremstyle{paper}{6pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{accent}}{.}{.55em}{}
+\theoremstyle{paper}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{quiet}Sphere degrees and series for $1/\pi^2$}
+\fancyhead[R]{\sffamily\footnotesize\color{accent}\nouppercase{\leftmark}}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{pale}\leaders\hrule height .4pt\hfill}}
+\fancyfoot[L]{\sffamily\footnotesize\color{quiet}Research note / g80}
+\fancyfoot[R]{\sffamily\small\bfseries\color{accent}\thepage}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt plus .5pt}
+\setlength{\emergencystretch}{1.6em}
+\renewcommand{\arraystretch}{1.14}
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=7000
+\allowdisplaybreaks[1]
+\raggedbottom
+\begin{document}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{4pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 1pt}
+
+\displaytitle{The negative sextic series by sphere degree}
+
+\noindent A map of degree one gives Guillera's formula~\cite{Guillera} by a scalar constant term.
+
+\section{Guillera's negative sextic series}\label{sec:g80}
+
+\begin{theorem}\label{g80:main}
+At the hypergeometric argument $-1/80^3$ one has
+\[
+ \sum_{n=0}^\infty \frac{(6n)!}{(n!)^6}
+       \frac{(-1)^n(5418n^2+693n+29)}{2880^{3n}}
+       =\frac{128\sqrt5}{\pi^2}.
+\]
+\end{theorem}
+
+\noindent
+The map in this proof is real and has degree one. We compare
+its Jacobian integral with a rational integral by reducing both to the
+same three-dimensional section. The comparison is an equality of periods.
+No matrix factorization is required.
+
+\subsection{A regular value and the target integral}
+Set $s=\sqrt5$, $B=2880$, $r_0=2/9$. On $T_r$ put
+$w_j=r e^{\ii\theta_j}$ for $1\le j\le5$, $w_6=1$, and use
+the order $\theta_1,\ldots,\theta_5$. Define
+\[
+ \begin{gathered}
+ t_j=\Im w_j,\quad c_j=\Re w_j,\quad h=\sum_{j=1}^6w_j,\quad
+ X_j=t_j+\frac{s-1}{4}\sum_{k=1}^4t_k\quad(1\le j\le4),\\
+ F=(X_1,X_2,X_3,X_4,\Re h,\Im h),\qquad
+ \Psi=F/\|F\|\colon T_{r_0}\longrightarrow S^5.
+ \end{gathered}
+\]
+The map $(t_1,\ldots,t_4)\mapsto X$ has determinant $s$ and
+$|X|^2=\sum_{j=1}^4 t_j^2+(\sum_{j=1}^4 t_j)^2$. If $X=0$ and
+$\Im h=0$, all five $w_j$ are $\pm r_0$. Since $3r_0<1<5r_0$,
+$h$ is nonzero and is negative only when all five signs are negative.
+This gives a unique preimage of the negative fifth coordinate vector.
+
+Take the boundary orientation on $S^5$ and denote its volume form by
+$\omega_5$. The real Jacobian satisfies
+\[
+ \Psi^*\omega_5=\frac{\det[F,F_{\theta_1},\ldots,F_{\theta_5}]}
+ {\|F\|^6}\,\dd^5\theta.
+\]
+Move the row for $\Re h$ to the top, across four rows. The remaining
+rows are obtained from $t_1,\ldots,t_5$ and their derivatives by a
+linear transformation of determinant $s$. Expansion along the top row
+gives the numerator
+\begin{align*}
+ s\left[\Big(1+\sum_{i=1}^5c_i\Big)\prod_{i=1}^5 c_i+
+  \sum_{i=1}^5t_i^2\prod_{\substack{j\ne i\\j\le5}}c_j\right]
+ =s\left(\prod_{i=1}^5 c_i+r_0^2\sum_{i=1}^5\prod_{\substack{j\ne i\\j\le5}}c_j\right).
+\end{align*}
+Its value at the preimage is $s(1-5r_0)(-r_0)^5>0$.
+Consequently $\deg\Psi=1$ and $\int_{T_{r_0}}\Psi^*\omega_5=\pi^3$.
+
+The multinomial identity
+$\CT\big[(\sum_{i=1}^6 w_i^3)^{6n}/(\prod_i w_i)^{3n}\big]=(6n)!/(n!)^6$
+suggests the choice
+\[
+ e=\prod_{i=1}^6w_i,\qquad H(w)=\left(\sum_{i=1}^6w_i^3\right)^2+Be .
+\]
+Here and below $\CT$ takes the constant term in $w_1,\ldots,w_5$ at $w_6=1$.
+Since $(1+5r_0^3)^2<Br_0^5$, we may expand negative powers of $H$ on
+$T_{r_0}$. We will construct a homogeneous polynomial $J$ of degree
+twelve such that
+\begin{equation}\label{g80:bridge}
+ \int_{T_{r_0}}\Psi^*\omega_5=
+       \frac{135s}{4}\int_{T_{r_0}}\frac{eJ}{H^3}\,\dd^5\theta .
+\end{equation}
+
+\newpage
+\subsection{The three-sphere cut out by a linear equation}
+For $1/5<r\le r_0$ let $\Sigma_r=\{h=0\}\cap T_r$.
+Orient it by putting the normal coordinates $(\Re h,\Im h)$ first.
+On $\Sigma_r$ the nonnegative numbers $r+c_j$, $1\le j\le5$,
+sum to $\delta=5r-1<r$. Hence every $c_j<0$. We have
+$t_5=-\sum_{j=1}^4t_j$, $|X|^2=\sum_{j=1}^5t_j^2$, and
+\begin{equation}\label{g80:radius}
+ \sum_{j=1}^5\left(r-\sqrt{r^2-t_j^2}\right)=\delta .
+\end{equation}
+On each ray in $X$-space the left side increases strictly from zero
+to at least $r$ when the first $|t_j|$ reaches $r$. At the solution
+its radial derivative is positive. Thus $h$ is a submersion along its
+zero set and $\xi=X/|X|$ maps $\Sigma_r$ diffeomorphically to $S^3$.
+
+This map preserves orientation. Indeed, with $m=\sum_{j=1}^5t_j$,
+$\dd^5t=\dd^4t\wedge\dd m$ is opposite to the angular orientation
+because $\prod_{j=1}^5c_j<0$. On $m=0$ the real part of $h$ increases
+radially. Moving $\dd m$ across the three spherical differentials
+adds a second minus sign, giving the outward orientation.
+
+Put $\lambda=|X|^2/(|X|^2+|h|^2)$ and $\psi=\arg h$.
+In the coordinates $(\sqrt\lambda\,\xi,\sqrt{1-\lambda}\,e^{\ii\psi})$,
+expansion of the sphere determinant gives
+\[
+ \Psi^*\omega_5
+ =\tfrac12\lambda\,\dd\lambda\wedge\xi^*\omega_3\wedge\dd\psi
+ =\dd\big(\tfrac14\lambda^2\xi^*\omega_3\wedge\dd\psi\big),
+\]
+where $\omega_3$ is the boundary volume form on $S^3$. The primitive
+extends across $X=0$ for $h\ne0$ because
+$\lambda^2\xi^*\omega_3=\iota_X\dd^4X/(|X|^2+|h|^2)^2$,
+with $X$ denoting the radial vector field. Excise $|h|<\epsilon$
+from $T_{r_0}$ and apply Stokes' theorem. The sign of the inner boundary
+cancels the sign from moving $\dd\psi$ past a three-form.
+As $\epsilon\downarrow0$, $\lambda\to1$ on the tube and the integral
+of $\dd\psi$ on each positive circle is $2\pi$. Thus
+\begin{equation}\label{g80:first}
+ \int_{T_{r_0}}\Psi^*\omega_5=\frac{\pi}{2}
+                     \int_{\Sigma_{r_0}}\xi^*\omega_3 .
+\end{equation}
+
+\subsection{A closed form on the hyperplane}
+On $W=\{\sum_{i=1}^6q_i=0\}\subset\C^6$ take $q_1,\ldots,q_5$ as coordinates
+and put
+\[
+ R=H(q),\quad \nu=\dd q_1\wedge\cdots\wedge\dd q_5,\quad
+ E=\sum_{i=1}^5q_i\partial_{q_i}.
+\]
+A homogeneous polynomial vector field $U$ of degree eight satisfying
+\begin{equation}\label{g80:conditions}
+ U(R)=0,\qquad\operatorname{div}_\nu U=0
+\end{equation}
+provides a closed three-form on $W\setminus\{R=0\}$ by
+\[
+ \Theta=\iota_U\nu,\qquad \rho=\frac{\iota_E\Theta}{R^2}.
+\]
+In fact $\dd R\wedge\Theta=0$ and $\dd\Theta=0$, so $\Theta/R^2$ is
+closed. Its scaling weight $8+4-2\cdot6=0$ also makes its Lie
+derivative along $E$ zero. Cartan's formula gives $\dd\rho=0$.
+
+Write $(a,b,c,d,f)=(e_2,e_3,e_4,e_5,e_6)$ for the elementary symmetric
+functions of the six coordinates, $p_j=\sum_iq_i^j$, $p_0=6$ and
+$(L_j)_i=q_i^j-p_j/6$ for $1\le i\le6$. On $W$ we have $R=9b^2+Bf$.
+An explicit choice is
+\begin{equation}\label{g80:field}
+ \begin{aligned}
+ U={}&(-4a^2b-96ad+52bc)L_1+(960f-87b^2)L_2\\
+     &+(64ab-128d)L_3+72bL_5 .
+ \end{aligned}
+\end{equation}
+\newpage
+To check \eqref{g80:conditions}, take $e_0=1$, $e_1=0$ and use
+\begin{align*}
+ L_jR&=6p_3(p_{j+2}-p_jp_2/6)+B(fp_{j-1}-d p_j/6),\\
+ \operatorname{div}_\nu L_j&=\tfrac56j p_{j-1},\\
+ L_je_k&=\sum_{m=0}^{k-1}(-1)^m e_{k-1-m}p_{j+m}
+                    -\tfrac{7-k}{6}e_{k-1}p_j.
+\end{align*}
+The first identity follows by differentiation. The second is the trace
+of the derivative projected along $(1,\ldots,1)$ onto $W$. The third
+follows from $\partial_{q_i}e_k=\sum_{m=0}^{k-1}(-q_i)^m e_{k-1-m}$
+in the ambient space. Substitution and Newton's identities give zero
+in both equations. One can find \eqref{g80:field} by attaching the
+monomials
+\[
+ (a^2b,ad,bc),\quad(a^3,ac,b^2,f),\quad(ab,d),\quad(a^2,c),\quad(b)
+\]
+to $L_1,\ldots,L_5$, respectively, and comparing coefficients in
+\eqref{g80:conditions} with the coefficient of $bL_5$ set to $72$.
+
+\subsection{Calibration on the shrinking section}
+On $\Sigma_r$ we identify $q=w$, so $R=H$. Put $z_j=-w_j/r$ for $j\le5$.
+Then $\sum(z_j-1)=-\delta/r$ and $\sum|z_j-1|^2=2\delta/r$.
+From $z^3=1+3(z-1)+(z-1)^2(z+2)$ we get
+\[
+ \left|\sum_{j=1}^6w_j^3\right|
+ \le1-5r^3+9r^2\delta
+ \le\tfrac{24}{25}+\tfrac49\delta
+ <\tfrac{24}{25}(1+\delta)^{5/2}=\sqrt{Br^5}.
+\]
+Here $\delta>0$ and the last strict bound follows by convexity.
+Thus $R$ has no zero on the family of sections. Stokes' theorem on the
+cylinder between any two such sections shows that $\int_{\Sigma_r}\rho$
+is independent of $r$. Only the section moves in this argument.
+We take the final constant term on the original torus $T_{r_0}$.
+
+As $r\downarrow1/5$ the sections shrink to
+$q^0=(-1/5,\ldots,-1/5,1)$. Set $q_6=1$ and write $q_j=-1/5+y_j$
+for $j\le5$, with $y_5=-\sum_{j=1}^4y_j$. Define
+\[
+ Q(y)=\sum_{j=1}^5 y_j^2,\qquad A_0=\frac{207360}{5^8},\qquad
+ B_2=\frac{6480}{5^4}.
+\]
+The leading terms on this slice are
+\begin{equation}\label{g80:jets}
+ R=B_2Q(y)+O(|y|^3),\qquad
+ \iota_E\Theta=3A_0\,\iota_y\dd^4 y+O(|y|^2),
+\end{equation}
+where errors in forms refer to their coefficients. For the first
+expansion use $\sum_i q_i^3=24/25-3Q/5+O(|y|^3)$ and
+$\prod_iq_i=-5^{-5}+Q/250+O(|y|^3)$. For the second,
+\eqref{g80:field} gives $U_6(q^0)=-A_0$. Since
+$\nu=-\dd^4q\wedge\dd q_6$, the restrictions to this slice satisfy
+\[
+ \Theta=-U_6\dd^4y,\qquad \iota_E\Theta=\iota_V\dd^4y,\qquad
+ V_j=U_j-q_jU_6\quad(1\le j\le4).
+\]
+Adjoin $V_5=-\sum_{j=1}^4V_j$. Permutation symmetry in the first five
+coordinates gives $V(0)=0$. Its linear part commutes with all
+permutations and hence is scalar on the sum-zero subspace. Indeed,
+the difference of any two coordinate vectors spans the negative
+eigenspace of their transposition, and all such lines are conjugate.
+Since $\dd\iota_E\Theta=12\Theta$, the divergence at zero is $12A_0$.
+The scalar is therefore $3A_0$.
+
+In \eqref{g80:radius} put $t_j=\sqrt\delta\,v_j$ and divide by $\delta$.
+Rationalizing the square roots gives a smooth equation at $\delta=0$
+with limit $\sum_jv_j^2=2/5$ and nonzero radial derivative.
+Use $\xi$ to parametrize the sections. By the implicit function theorem
+$|X|/\sqrt\delta\to\sqrt{2/5}$ smoothly, and $y_j=\ii t_j+O(\delta)$
+in $C^1(S^3)$. In \eqref{g80:jets} the four factors of $\ii$ cancel.
+Using $Q(t)=|X|^2$ and $\dd^4X=s\,\dd^4t$, we obtain on the fixed sphere
+\[
+ \rho=\frac{3A_0}{B_2^2}\frac{\iota_t\dd^4t}{Q(t)^2}
+           +O(\sqrt\delta)
+ \ \longrightarrow\ \frac{3A_0}{sB_2^2}\omega_3
+ =\frac{2}{135s}\omega_3 .
+\]
+\newpage
+The limit also explains the factor of $\sqrt5$. In the four independent
+$t$-coordinates, the metric on $\sum_{i=1}^5t_i=0$ has Gram matrix
+$I_4+\mathbf 1\mathbf 1^{\mathsf T}$, where $\mathbf 1=(1,1,1,1)^{\mathsf T}$.
+Its eigenvalues are $1,1,1,5$. The map to $X$ is its positive square
+root, so converting to the Euclidean angular form contributes precisely
+$1/\sqrt5$. Constancy of the period now gives
+\begin{equation}\label{g80:calib}
+ \int_{\Sigma_{r_0}}\rho=\frac{2}{135s}\int_{\Sigma_{r_0}}\xi^*\omega_3 .
+\end{equation}
+
+\subsection{Returning to the five-torus}
+Temporarily let all six $w_i$ vary independently. Put
+\[
+ q=(w_1,\ldots,w_5,-\textstyle\sum_{i=1}^5w_i),\qquad
+ g=\frac{H(w)-R(q)}h,\qquad
+ J(w)=-\sum_{i=1}^6U_i(q)\frac{\partial g}{\partial w_i}.
+\]
+Since $q_6=w_6-h$, $g$ is a polynomial of degree five. Thus $J$ has
+degree twelve. The lift of $U$ annihilates $h$ and $R$, so also
+\begin{equation}\label{g80:quotient}
+ hJ=-6\Big(\sum_iw_i^3\Big)\sum_i U_i(q)w_i^2
+          -B\sum_iU_i(q)\prod_{j\ne i}w_j.
+\end{equation}
+This gives a short polynomial division for the numerator.
+
+Pull back $\Theta$ along $w\mapsto q$ and write
+$\Omega=\dd w_1\wedge\cdots\wedge\dd w_6$. In the coordinates
+$(q_1,\ldots,q_5,h)$, $\nu\wedge\dd h=\Omega$. Moving $\dd g$
+across $\dd h$ gives $\Theta\wedge\dd h\wedge\dd g=J\Omega$.
+On $Hh\ne0$ use $H=R+hg$ to get
+\[
+ \frac{J\Omega}{H^3}
+ =\frac{\Theta\wedge\dd\log h\wedge\dd H}{H^3}
+ =\frac12\,\dd\left(\frac{\Theta\wedge\dd\log h}{H^2}\right).
+\]
+The five-form in parentheses has weight zero under scaling. Contracting
+with the ambient Euler field $E=\sum w_i\partial_{w_i}$ and applying
+Cartan's formula gives
+\[
+ \alpha:=\iota_E\frac{J\Omega}{H^3}
+ =\dd\left(\frac12\,\frac{\dd h}{h}\wedge\frac{\iota_E\Theta}{H^2}
+                  -\frac12\frac{\Theta}{H^2}\right).
+\]
+On $T_{r_0}$ excise $|h|<\epsilon$ once more.
+The second term in the primitive is smooth, so its boundary integral
+tends to zero. In the first term $\dd h/h$ is already first. It integrates
+to $2\pi\ii$ around the positive normal circle. The inner boundary
+contributes the minus sign. Thus $\int_{T_{r_0}}\alpha
+=-\pi\ii\int_{\Sigma_{r_0}}\rho$.
+On $w_6=1$ we also have
+$\iota_E\Omega=-\dd w_1\wedge\cdots\wedge\dd w_5=-\ii e\,\dd^5\theta$.
+It follows from \eqref{g80:first} and \eqref{g80:calib} that
+\[
+ \int_{T_{r_0}}\frac{eJ}{H^3}\,\dd^5\theta
+ =\pi\int_{\Sigma_{r_0}}\rho
+ =\frac4{135s}\int_{T_{r_0}}\Psi^*\omega_5 .
+\]
+This proves \eqref{g80:bridge}. Dividing by $\pi^3$ yields
+\begin{equation}\label{g80:ct}
+ \boxed{\displaystyle 1=\deg\Psi=1080s\pi^2\,\CT\frac{eJ}{H^3}.}
+\end{equation}
+
+\newpage
+\subsection{The quadratic weight}
+On $T_{r_0}$ we have the absolutely and uniformly convergent expansion
+\[
+ \frac{eJ}{H^3}=\sum_{k\ge0}
+ \frac{(-1)^k\binom{k+2}{2}}{B^{k+3}}J e^{-k-2}
+                  \Big(\sum_i w_i^3\Big)^{2k}.
+\]
+Each summand is homogeneous of degree zero. Hence the sixth exponent
+vanishes whenever the first five do. If $w^d$ occurs in $J$ and $w_i^3$
+is chosen $m_i$ times, the surviving terms satisfy $d_i+3m_i=k+2$.
+Write
+\[
+ d_i=3b_i+\ell,\quad \ell\in\{0,1,2\},\qquad
+ \sum b_i=4-2\ell,\quad k=3n+\ell-2,\quad m_i=n-b_i .
+\]
+Let $\mu$ be the partition of the positive $b_i$ and $C_{\ell,\mu}$
+the sum of the coefficients of $w^d$ in this group. Expanding
+\eqref{g80:quotient} after division by $h$ gives
+\begin{center}
+\begin{tabular}{ccr@{\hspace{3em}}ccr}
+\toprule
+$\ell$ & $\mu$ & $C_{\ell,\mu}/6$ & $\ell$ & $\mu$ & $C_{\ell,\mu}/6$\\
+\midrule
+$0$ & $(4)$ & $0$ & $0$ & $(1,1,1,1)$ & $-1620$\\
+$0$ & $(3,1)$ & $180$ & $1$ & $(2)$ & $-4500$\\
+$0$ & $(2,2)$ & $180$ & $1$ & $(1,1)$ & $-252900$\\
+$0$ & $(2,1,1)$ & $-900$ & $2$ & $\varnothing$ & $167040$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Write $\fall{x}{j}=x(x-1)\cdots(x-j+1)$ and $\fall{x}{0}=1$.
+With $P_\ell(n)=\sum_\mu C_{\ell,\mu}\prod_{j\in\mu}\fall{n}{j}$ this gives
+\[
+ \frac{(P_0,P_1,P_2)}6=
+ \big(-540n^2(4n^2-1),\ -900n(286n-5),\ 167040\big).
+\]
+For $n\ge1$ and $b_i\le n$, the multinomial coefficient is
+\[
+ \frac{(2k)!}{\prod_i(n-b_i)!}
+ =\frac{(6n)!}{(n!)^6}
+      \frac{\prod_i\fall{n}{b_i}}{\fall{6n}{4-2\ell}}.
+\]
+If $b_i>n$ the falling factorial vanishes. Removing
+$(-1)^n(6n)!/((n!)^6B^{3n})$ leaves the elementary identity
+\[
+ \sum_{\ell=0}^2\frac{(-1)^\ell\binom{3n+\ell}{2}P_\ell(n)}
+                         {B^{\ell+1}\fall{6n}{4-2\ell}}
+ =\frac{5418n^2+693n+29}{691200}.
+\]
+Multiplication by $\fall{6n}{4}$ verifies it directly. At $n=0$ only
+$\ell=2$ contributes, giving $6\cdot167040/B^3=29/691200$.
+Thus the asserted sum is $691200\,\CT(eJ/H^3)$, which by
+\eqref{g80:ct} equals $640/(s\pi^2)=128\sqrt5/\pi^2$.
+\hfill$\square$
+
+\paragraph{Exact checks.} The accompanying script \texttt{checks/g80.py} checks the finite algebra in this proof. This is an AI-assisted research draft.
+
+\begin{thebibliography}{9}
+\bibitem{Guillera}
+Jes\'us Guillera,
+\href{https://doi.org/10.1080/10586458.2006.10128943}{\emph{A new method to obtain series for $1/\pi$ and $1/\pi^2$}}.
+Experimental Mathematics \textbf{15} (2006), 83--89, equation (3--4).
+\end{thebibliography}
+
+\end{document}
