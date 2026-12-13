@@ -37,21 +37,17 @@ The negative sextic case uses a real map of degree one. Two applications of Stok
 <details>
 <summary>Chow II, III and IV</summary>
 
-$$
-\sum_{n\ge0}\frac{(3n)!(5n)!}{2^{15n}(2n)!(n!)^6}
-\frac{6671n^3+5278n^2+1185n+90}{2n+1}=\frac{1920}{\pi^2}.
-$$
-
-$$
-\sum_{n\ge0}\frac{(4n)!(5n)!}{12^{5n}((2n)!)^2(n!)^5}
-\frac{2924n^3+2247n^2+445n+30}{2n+1}=\frac{360}{\pi^2}.
-$$
-
-$$
-\sum_{n\ge0}\frac{(8n)!}{7^{8n}((2n)!)^2(n!)^4}
+```math
+\begin{aligned}
+&\sum_{n\ge0}\frac{(3n)!(5n)!}{2^{15n}(2n)!(n!)^6}
+\frac{6671n^3+5278n^2+1185n+90}{2n+1}=\frac{1920}{\pi^2}..\\
+&\sum_{n\ge0}\frac{(4n)!(5n)!}{12^{5n}((2n)!)^2(n!)^5}
+\frac{2924n^3+2247n^2+445n+30}{2n+1}=\frac{360}{\pi^2}.\\
+&\sum_{n\ge0}\frac{(8n)!}{7^{8n}((2n)!)^2(n!)^4}
 \frac{209610n^3+149637n^2+25824n+1440}{2n+1}
 =\frac{16807}{\pi^2}.
-$$
+\end{aligned}
+```
 
 </details>
 
@@ -60,19 +56,16 @@ $$
 
 Use the rising factorial $(a)_n=\prod_{k=0}^{n-1}(a+k)$ and let $(a_1,\ldots,a_m)_n$ denote the product of the corresponding rising factorials.
 
-$$
-\sum_{n\ge0}\frac{(\tfrac18,\tfrac38,\tfrac12,\tfrac58,\tfrac78)_n}{(n!)^5}
-\frac{1920n^2+304n+15}{2401^n}=\frac{56\sqrt7}{\pi^2}.
-$$
-
-$$
-\sum_{n\ge0}\frac{(6n)!}{10^{6n}(n!)^6}(532n^2+126n+9)=\frac{375}{4\pi^2}.
-$$
-
-$$
-\sum_{n\ge0}\frac{(6n)!}{(n!)^6}\frac{(-1)^n(5418n^2+693n+29)}{2880^{3n}}
+```math
+\begin{aligned}
+&\sum_{n\ge0}\frac{(\tfrac18,\tfrac38,\tfrac12,\tfrac58,\tfrac78)_n}{(n!)^5}
+\frac{1920n^2+304n+15}{2401^n}=\frac{56\sqrt7}{\pi^2}.\\
+&\sum_{n\ge0}\frac{(6n)!}{10^{6n}(n!)^6}(532n^2+126n+9)=\frac{375}{4\pi^2}.\\
+&\sum_{n\ge0}\frac{(6n)!}{(n!)^6}\frac{(-1)^n(5418n^2+693n+29)}{2880^{3n}}
 =\frac{128\sqrt5}{\pi^2}.
-$$
+\end{aligned}
+```
+
 
 </details>
 
