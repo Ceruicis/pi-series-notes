@@ -40,7 +40,7 @@ The negative sextic case uses a real map of degree one. Two applications of Stok
 ```math
 \begin{aligned}
 &\sum_{n\ge0}\frac{(3n)!(5n)!}{2^{15n}(2n)!(n!)^6}
-\frac{6671n^3+5278n^2+1185n+90}{2n+1}=\frac{1920}{\pi^2}..\\
+\frac{6671n^3+5278n^2+1185n+90}{2n+1}=\frac{1920}{\pi^2}.\\
 &\sum_{n\ge0}\frac{(4n)!(5n)!}{12^{5n}((2n)!)^2(n!)^5}
 \frac{2924n^3+2247n^2+445n+30}{2n+1}=\frac{360}{\pi^2}.\\
 &\sum_{n\ge0}\frac{(8n)!}{7^{8n}((2n)!)^2(n!)^4}
@@ -65,7 +65,6 @@ Use the rising factorial $(a)_n=\prod_{k=0}^{n-1}(a+k)$ and let $(a_1,\ldots,a_m
 =\frac{128\sqrt5}{\pi^2}.
 \end{aligned}
 ```
-
 
 </details>
 
