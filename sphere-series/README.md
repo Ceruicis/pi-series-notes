@@ -28,7 +28,7 @@ $$
 =\frac{\deg\Phi}{32\pi^2}.
 $$
 
-The factor comes from $\operatorname{vol}(S^5)=\pi^3$. The first five proofs represent this integral by a weighted determinant. In the positive sextic case, adding one circle converts a four-angle square identity into the required sphere map.
+The factor comes from $\mathrm{vol}(S^5)=\pi^3$. The first five proofs represent this integral by a weighted determinant. In the positive sextic case, adding one circle converts a four-angle square identity into the required sphere map.
 
 The negative sextic case uses a real map of degree one. Two applications of Stokes' theorem and a shrinking three-sphere identify its Jacobian integral with a scalar rational period. The equality holds after integration. The real Jacobian and the rational integrand need not agree pointwise.
 
