@@ -16,7 +16,7 @@ def main():
         script = folder / (case + ".py")
         print(f"\nRunning checks/{script.name}", flush=True)
         run([sys.executable, "-B", str(script)], check=True)
-    print("\nAll six certificates and numerical cross-checks passed.")
+    print(f"\nAll {len(CASES)} certificates and numerical cross-checks passed.")
 
 
 if __name__ == "__main__":

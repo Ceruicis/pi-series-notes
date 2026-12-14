@@ -1,4 +1,4 @@
-"""Independent high-precision checks of all six displayed sums.
+"""Independent high-precision checks of all displayed sums.
 
 Only the standard library is needed. These are numerical diagnostics.
 The algebraic verifiers next to this file are exact.
@@ -26,9 +26,9 @@ def evaluate():
         context.prec = 100
         pi = 16*arctan_inverse(5) - 4*arctan_inverse(239)
         targets = [D(1920), D(360), D(16807), 56*D(7).sqrt(),
-                   D(375)/4, 128*D(5).sqrt()]
-        names = ["c1920", "c360", "c16807", "g2401", "ag", "g80"]
-        sums = [D(0)]*6
+                   D(375)/4, 128*D(5).sqrt(), 3993*D(33).sqrt()]
+        names = ["c1920", "c360", "c16807", "g2401", "ag", "g80", "c3993"]
+        sums = [D(0)]*len(names)
         eighths = D(1)
         # Use the displayed factorials, independently of the certificate code.
         for n in range(480):
@@ -43,7 +43,9 @@ def evaluate():
             eighths *= D(prod(8*n+j for j in (1, 3, 4, 5, 7))) / (8**5*(n+1)**5*2401)
             sums[4] += D(f6*(532*n**2+126*n+9)) / (10**(6*n)*f**6)
             sums[5] += D((-1)**n*f6*(5418*n**2+693*n+29)) / (2880**(3*n)*f**6)
-        for name, total, target in zip(names, sums, targets):
+            sums[6] += (D(factorial(12*n)*(534060*n**3+363222*n**2+51776*n+2240))
+                        / (33**(6*n)*f6*f2*f**4*(2*n+1)))
+        for name, total, target in zip(names, sums, targets, strict=True):
             error = abs(pi*pi*total/target-1)
             print(f"{name:7}  sum = {total:.22f}   relative error = {error:.2E}")
             if error >= D("1e-80"):

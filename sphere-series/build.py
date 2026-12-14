@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Derive six self-contained notes from the collected TeX file and typeset them."""
+"""Derive self-contained notes from the collected TeX file and typeset them."""
 
 from argparse import ArgumentParser
 from concurrent.futures import ThreadPoolExecutor
@@ -16,6 +16,7 @@ CASES = {
     "c1920": ("Chow II", "1920", "2", "Chow"),
     "c360": ("Chow III", "360", "16", "Chow"),
     "c16807": ("Chow IV", "16807", "8", "Chow"),
+    "c3993": ("Chow V", r"3993\sqrt{33}", "8", "Chow"),
     "g2401": ("Guillera at 1/2401", r"56\sqrt7", "4", "YangZhang"),
     "ag": ("Almkvist and Guillera", r"375/4", "4", "AG"),
     "g80": ("Guillera at -1/80 cubed", r"128\sqrt5", "1", "Guillera"),
@@ -32,7 +33,7 @@ def note(p, key):
     title, const, degree, ref = CASES[key]
     head = re.sub(r"pdftitle=\{[^}]+\}", lambda _: "pdftitle={" + title + " by sphere degree}",
                   p["preamble"])
-    head = head.replace("Six degree calculations", f"Research note / {key}")
+    head = head.replace("Seven degree calculations", f"Research note / {key}")
     # The standalone papers have their own introduction and reference.
     line = (r"\noindent We evaluate the sum in \cite{" + ref + r"} using a map of degree $"
             + degree + r"$ from $\T^5$ to $S^5$.")
@@ -92,7 +93,7 @@ def compile_pdf(path):
 
 def main():
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--tex-only", action="store_true", help="regenerate the six standalone sources")
+    parser.add_argument("--tex-only", action="store_true", help="regenerate the standalone sources")
     parser.add_argument("--jobs", type=int, default=1, help="number of parallel pdfLaTeX builds")
     args = parser.parse_args()
     if args.jobs < 1:
