@@ -1,0 +1,333 @@
+% Compile with pdfLaTeX twice. This file contains its full bibliography.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=24mm,top=25mm,bottom=24mm,headheight=22pt,headsep=11pt,footskip=27pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,amsthm,booktabs,array,microtype}
+\usepackage{xcolor,fancyhdr,titlesec}
+\definecolor{ink}{HTML}{152E46}
+\definecolor{accent}{HTML}{00695F}
+\definecolor{quiet}{HTML}{455C6C}
+\definecolor{pale}{HTML}{A3BDBE}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent,
+  bookmarksnumbered=true,pdfdisplaydoctitle=true]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={Guillera's series at -1/48 by a torus flux integral},pdfsubject={A three-dimensional divergence proof}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\avg}[1]{\left\langle #1\right\rangle}
+\DeclareMathOperator{\Div}{div}
+\newcommand{\displaytitle}[1]{%
+  \par\noindent{\LARGE\sffamily\bfseries\color{ink}#1\par}
+  \vspace{4pt}{\color{accent}\hrule height 1pt}\vspace{9pt}}
+\titleformat{\section}{\Large\sffamily\bfseries\color{ink}}{\color{accent}\thesection}{.65em}{}
+\titleformat{\subsection}{\large\sffamily\bfseries\color{ink}}{\color{accent}\thesubsection}{.6em}{}
+\titleformat{\paragraph}[runin]{\normalfont\bfseries\color{accent}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{2.3ex plus .5ex}{1.2ex}
+\titlespacing*{\subsection}{0pt}{2ex}{.9ex}
+\titlespacing*{\paragraph}{0pt}{1.4ex plus .25ex}{.6em}
+\newtheoremstyle{paper}{6pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{accent}}{.}{.55em}{}
+\theoremstyle{paper}
+
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{quiet}Torus integrals and series for $1/\pi^2$}
+\fancyhead[R]{\sffamily\footnotesize\color{accent}\nouppercase{\leftmark}}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{pale}\leaders\hrule height .4pt\hfill}}
+\fancyfoot[L]{\sffamily\footnotesize\color{quiet}Research note / g48}
+\fancyfoot[R]{\sffamily\small\bfseries\color{accent}\thepage}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt plus .5pt}
+\setlength{\emergencystretch}{1.6em}
+\renewcommand{\arraystretch}{1.14}
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=7000
+\allowdisplaybreaks[1]
+\raggedbottom
+\begin{document}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{4pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 1pt}
+
+\displaytitle{Guillera's series at $-1/48$ by a torus flux integral}
+\noindent
+We prove the identity recorded in \cite[Eq.~(1.6)]{DPVZ}. Put
+$P(n)=252n^2+63n+5$. In factorial notation the identity is
+\begin{equation}\label{goal}
+ \boxed{\displaystyle S=\sum_{n\ge0}\frac{(4n)!(3n)!}{(n!)^7}
+       \frac{P(n)}{(-24^4)^n}=\frac{48}{\pi^2}.}
+\end{equation}
+To see the argument $-1/48$, write $(a)_n=\prod_{j=0}^{n-1}(a+j)$. Grouping
+the factors of $(4n)!$ and $(3n)!$ by residue class gives
+\[
+ \frac{(4n)!(3n)!}{(-24^4)^n(n!)^7}=
+ \left(-\frac1{48}\right)^n
+ \frac{(\tfrac12)_n(\tfrac13)_n(\tfrac23)_n(\tfrac14)_n(\tfrac34)_n}{(n!)^5}.
+\]
+The factor $(4n)!$ comes from the constant term of a power of a four-term
+sum. The factor $(3n)!$ comes from requiring a divergence to be divisible
+by a fixed function $h$. We evaluate one integral as both $24/\pi^2$
+and $S/2$.
+
+\section{Flux along the zero set}
+Let $T=\{p\in\C^4:|p_i|=1,\ \prod_i p_i=1\}$ with normalized angular
+average $\avg{\cdot}$. Write $h,b,c$ for the first three elementary
+symmetric functions of the $p_i$. In particular $c=\bar h$ on $T$.
+
+\paragraph{Flux formula.}
+Suppose a smooth complex vector field $V$ on $T$ satisfies
+\begin{equation}\label{fluxhyp}
+ Vh=0,\qquad \Div V=hD,\qquad Vc\big|_{h=0}=4(b^2-4)
+\end{equation}
+with $D$ continuous and divergence taken with respect to angular volume.
+Then $\avg{D}=24/\pi^2$.
+
+Indeed, the integral of $\Div(cV/(|h|^2+\varepsilon^2))$ vanishes.
+The term multiplying $D$ is $|h|^2/(|h|^2+\varepsilon^2)$.
+The zero set of $h$ has measure zero, as the parametrization below shows.
+Dominated convergence therefore gives
+\begin{equation}\label{limit}
+ \avg{D}=-\lim_{\varepsilon\downarrow0}
+ \avg{\frac{\varepsilon^2 Vc}{(\varepsilon^2+|h|^2)^2}}.
+\end{equation}
+For $x=e^{\ii\alpha},y=e^{\ii\beta},z=e^{\ii\gamma}$ the finite covering
+\[
+ (p_1,p_2,p_3,p_4)=(xyz,x/(yz),y/(zx),z/(xy))
+\]
+preserves normalized averages. On this cover
+\[
+ \begin{aligned}
+ h&=4(\cos\alpha\cos\beta\cos\gamma-\ii\sin\alpha\sin\beta\sin\gamma),\\
+ b&=2(\cos2\alpha+\cos2\beta+\cos2\gamma).
+ \end{aligned}
+\]
+For $h=0$, a cosine and a sine of another angle must vanish, giving
+$3\cdot2\cdot2^2=24$ circles. On $\cos\alpha=\sin\beta=0$ we have
+\[
+ -Vc=16\sin^2(2\gamma),\qquad
+ \left|\frac{\partial(\Re h,\Im h)}{\partial(\alpha,\beta)}\right|
+ =8|\sin 2\gamma|.
+\]
+The planar kernel $\varepsilon^2/(\varepsilon^2+|z|^2)^2$ has mass $\pi$
+and concentrates at zero. Away from crossings, use $\Re h,\Im h$ as
+transverse coordinates. By symmetry, after shrinking the excluded
+neighborhoods, the contribution to \eqref{limit} is
+\[
+ \frac{24\pi}{(2\pi)^3}\int_0^{2\pi}2|\sin2\gamma|\,\dd\gamma
+ =\frac{24}{\pi^2}.
+\]
+
+\newpage
+\paragraph{Crossings.}
+At each crossing two cosines and one sine vanish, or conversely.
+Let $X$ be the angular offset for the single factor and $Y,Z$ those of
+the pair. Then $|h|^2\asymp X^2+Y^2Z^2$ and $Vc=O(|X|+|Y|+|Z|)$,
+since $b=\pm2$ there. In a box of radius $\delta$, the $|X|$ term is
+$O(\delta^2)$, using
+$\int_{\R}|X|\varepsilon^2/(\varepsilon^2+X^2)^2\,\dd X=1$.
+For the $|Y|$ term fix $Y\ne0$ and set $W=YZ$. The Jacobian absorbs
+$|Y|$ and the planar mass bound in $(X,W)$ gives $O(\delta)$ after
+integration in $Y$. Interchange $Y,Z$ for the last term.
+The bounds are uniform in $\varepsilon$, completing the proof of the
+flux formula.
+
+\section{Vector fields tangent to the levels of \texorpdfstring{$h$}{h}}
+For integers $j$, let $s_j=\sum_{i=1}^4p_i^j$, so $s_{-1}=c$.
+Newton's identities give $\ell=s_3/3=h^3/3-hb+c$. Put
+\[
+ E_j=\sum_{i=1}^4(p_i^j-s_j/4)p_i\partial_{p_i},\qquad
+ T_j=(E_{-1}h)E_j-(E_jh)E_{-1}\quad(j=1,2).
+\]
+Here $p_i\partial_{p_i}=-\ii\partial_{\arg p_i}$.
+Subtracting the mean makes $E_j$ tangent to the product constraint,
+and the second combination ensures $T_jh=0$.
+Write $\delta_j=\Div T_j$ and $U_j=T_j\ell$. We have
+\[
+ E_js_k=k(s_{j+k}-s_js_k/4),\qquad \Div E_j=3js_j/4.
+\]
+The ambient divergence in the four angles agrees with the intrinsic
+one because the component in the direction of their sum vanishes identically.
+Using $b=(h^2-s_2)/2$ gives $T_2 b=-U_1$.
+For $a_j=E_jh=s_{j+1}-hs_j/4$ and $a=a_{-1}=4-hc/4$,
+the product rule gives
+\begin{equation}\label{fields}
+ \begin{aligned}
+ U_j&=a(s_{j+3}-s_js_3/4)-a_j(s_2-cs_3/4),\\
+ \delta_j&=\tfrac{3j+1}4 as_j+\tfrac{j+3}4 ca_j-(j+1)a_{j-1}.
+ \end{aligned}
+\end{equation}
+Treat $h,b,c$ as independent indeterminates and set $h=0$ formally,
+without imposing $c=\bar h$. Then $\ell=c$ and $U_j=T_jc$ on this
+locus. Equation~\eqref{fields} gives
+\begin{equation}\label{locus}
+ \begin{array}{c|cc}
+ j&\delta_j& U_j\\ \hline
+ 1&-2bc&4b^2-16-3bc^2/2\\
+ 2&-8b+15c^2/4&-8bc+9c^3/4
+ \end{array}
+\end{equation}
+
+\paragraph{Choosing the coefficients.}
+In $\ell^{4n}$, only equal counts of the four cubes give a constant
+term, so $\avg{\ell^{4n}}=(4n)!/(3^{4n}(n!)^4)$. We take
+\begin{equation}\label{vn}
+ V_n=(8n+1)\ell^{4n}T_1+
+ \left(4nb\ell^{4n-1}-\frac{3n+1}{8}\ell^{4n+1}\right)T_2
+\end{equation}
+and omit the term with $4n$ at $n=0$.
+To recover these coefficients, call them $A,B,C$, respectively.
+By \eqref{locus} the $b^2$ and $b$ terms in $\Div V_n$ at $h=0$
+vanish when
+\[
+ 4nA=(8n+1)B,\qquad (6n+2)A=(9n+3)B-16(2n+1)C.
+\]
+These give the ratios in \eqref{vn}.
+
+\newpage
+\section{Divisibility supplies the second factorial}
+Using $T_2b=-U_1$ in \eqref{vn}, write $\Div V_n=\ell^{4n-2} Z_n$ with
+\begin{equation}\label{zn}
+ \begin{aligned}
+ Z_n={}&(8n+1)\ell^2\delta_1+
+ \left(4nb-\frac{3n+1}{8}\ell^2\right)\ell\delta_2+32n^2\ell U_1\\
+ &+\left(4n(4n-1)b-\frac{(3n+1)(4n+1)}8\ell^2\right)U_2 .
+ \end{aligned}
+\end{equation}
+At $h=0$ substitute \eqref{locus} and $\ell=c$ to obtain
+\[
+ Z_n\big|_{h=0}=-512n^2 c-\lambda_n c^5,\qquad
+ \lambda_n=\frac{3(3n+1)(3n+2)}8.
+\]
+Consequently
+\[
+ R_n=\frac{Z_n+512n^2\ell+\lambda_n\ell^5}{h}
+\]
+is a polynomial in $h,b,c$. For $n=0$ its numerator has a factor
+$\ell^2$. Since $h$ and $\ell$ are coprime, the same holds for
+$R_0$. In all expressions below we cancel this factor before evaluation
+and drop terms with zero coefficient. Now
+\[
+ \Div V_n=h\ell^{4n-2}R_n-512n^2\ell^{4n-1}-\lambda_n\ell^{4n+3}.
+\]
+To cancel the last two terms after summation, match coefficients of
+$\ell^{4n+3}$ in consecutive terms. This fixes
+\[
+ q_0=1,\qquad 512(n+1)^2q_{n+1}=-\lambda_n q_n,\qquad
+ q_n=\frac{(-1)^n(3n)!}{4096^n(n!)^3}.
+\]
+Hence
+\begin{equation}\label{vd}
+ V=\sum_{n\ge0}q_nV_n,\qquad \Div V=hD,\qquad
+ D=\sum_{n\ge0}q_n\ell^{4n-2}R_n.
+\end{equation}
+The coefficients of $R_n$ have degree at most two in $n$.
+Since $|\ell|\le4/3$ and $(3n)!/(n!)^3\le27^n$, the series and their
+derivatives of any fixed order $k$ converge uniformly. Indeed the tail
+is bounded termwise by $C_k(n+1)^{k+2}48^{-n}$, as
+$27(4/3)^4/4096=1/48$.
+
+On the actual torus, $h=0$ implies $c=\ell=0$, so $V=T_1$ there.
+As $Vh=0$ everywhere and $Vc=U_1=4(b^2-4)$ along this curve,
+\eqref{fluxhyp} yields $\avg{D}=24/\pi^2$.
+
+\section{Averaging over cube roots}
+Let $\Pi$ average the 27 substitutions $p_i\mapsto\zeta_i p_i$ with
+$\zeta_i^3=1$ and $\prod_i\zeta_i=1$. They preserve $\ell$ and angular
+measure. We claim
+\begin{equation}\label{projection}
+ \boxed{\displaystyle \Pi R_n=\frac{228n^2+87n+5}{2}\ell^2
+          +\frac43 n(4n-1)\sum_i p_i^6.}
+\end{equation}
+Give $h,b,c$ weights $1,2,3$. In \eqref{fields}, $\delta_j$ has weights
+$j,j+4$, and the weights of $U_j$ are at most $j+7$ and congruent to
+$j+3$ modulo four. Thus \eqref{zn} gives only $2,6,10,14$ for $R_n$.
+On expanding in $p_i$, a monomial survives precisely when all four
+exponents are congruent modulo three. Remove $(\prod_i p_i)^r=1$
+for their common residue $r\in\{0,1,2\}$. The remaining nonnegative
+degree is divisible by three and congruent to two modulo four, so
+it must be six. Only the patterns $(6,0,0,0)$ and $(3,3,0,0)$ occur
+up to permutation. Symmetry leaves just the two terms in
+\eqref{projection}.
+
+\newpage
+\paragraph{First evaluation, at $(1,1,-1,-1)$.}
+Every image has $\ell=0$. Here $R_n=4n(4n-1)B$ with
+\[
+ B=b\,\frac{U_2}{h}=
+ b\left[\left(4-\frac{hc}4\right)
+       \left(hc-5-\frac{h^2s_2}3\right)+\frac{s_2^2}4\right].
+\]
+Indeed, set $c=hb-h^3/3$ and cancel $h$ in \eqref{fields}, using
+$s_2=h^2-2b$, $s_4=-bs_2+ch-4$ and $s_5=hs_4+cs_2-h$.
+The resulting polynomial also applies at $h=0$.
+
+Put $\omega=e^{2\pi\ii/3}$. The 27 images are
+$(\omega^{a+d},\omega^{a-d},-\omega^{-a+f},-\omega^{-a-f})$,
+with $a,d,f\in\{0,\pm1\}$. For $r_j=\omega^j+\omega^{-j}$ we have
+$h=\omega^ar_d-\omega^{-a}r_f$ and $b=r_a-r_dr_f$.
+Pairing conjugates gives the following real parts of $B$.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & $d=f=0$ & Exactly one zero & $df\ne0$\\
+\midrule
+$a=0$ & 32 & 8 & $-19$\\
+$a=\pm1$ & 0 & 0 & 6\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each $a$, the three multiplicities are $1,4,4$. Thus
+$\Pi B=(32+32-76+48)/27=4/3$.
+Since $\sum_i p_i^6=4$, this fixes the second coefficient of
+\eqref{projection}.
+
+\paragraph{Second evaluation, at $(1,1,1,1)$.}
+Now $p_i^3=1$ throughout the orbit. Hence $\ell=4/3$ and
+$U_1=U_2=0$. Group the images by their entries and apply \eqref{fields}.
+The last class combines conjugate cases. All values are real parts.
+\begin{center}
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+$h$ & $b$ & Count & $\delta_1/h$ & $\delta_2/h$ & $b\delta_2/h$ & $1/h$\\
+\midrule
+$4$ & $6$ & 1 & 0 & 0 & 0 & $1/4$\\
+$1$ & $0$ & 12 & $9/2$ & $9$ & 0 & 1\\
+$-2$ & $3$ & 6 & 0 & $9/2$ & $27/2$ & $-1/2$\\
+$1+3\omega^{\pm1}$ & $-3$ & 8 & $27/14$ & $-27/7$ & $81/7$ & $-1/14$\\
+\midrule
+\multicolumn{3}{l}{Weighted mean}& $18/7$ & $27/7$ & $45/7$ & $9/28$\\
+\bottomrule
+\end{tabular}
+\end{center}
+By \eqref{zn} and the definition of $R_n$ this gives
+$\Pi R_n=8(12n+1)(21n+5)/9$. Since $\ell^2=16/9$ and
+$\sum_i p_i^6=4$, the two evaluations prove \eqref{projection}.
+
+\paragraph{Summation.}
+For $n\ge1$, a factor $p_i^6$ removes two copies of $p_i^3$ in the
+multinomial. Thus
+\[
+ \frac{\avg{\ell^{4n-2}\sum_i p_i^6}}{\avg{\ell^{4n}}}
+ =\frac{36n(n-1)}{4n(4n-1)}=\frac{9(n-1)}{4n-1}.
+\]
+The weight in \eqref{projection} becomes
+$(228n^2+87n+5)/2+12n(n-1)=P(n)/2$.
+At $n=0$, cancel $\ell^2$ to get $5/2$ directly.
+By \eqref{vd} and $4096\cdot3^4=24^4$ we conclude
+\[
+ \frac{24}{\pi^2}=\avg{D}=\frac12\sum_{n\ge0}
+ q_n\frac{(4n)!}{3^{4n}(n!)^4}P(n)=\frac S2 .\qquad\square
+\]
+
+\noindent\small This AI-assisted research draft includes exact checks in \texttt{checks/g48.py}.
+\begin{thebibliography}{9}
+\bibitem{DPVZ} L. Demb\'el\'e, A. Panchishkin, J. Voight and W. Zudilin,
+\href{https://arxiv.org/abs/1906.07384}{\emph{Special hypergeometric motives and their
+$L$-functions: Asai recognition}}, Experimental Mathematics \textbf{31} (2022), 1278--1290.
+\end{thebibliography}
+\end{document}

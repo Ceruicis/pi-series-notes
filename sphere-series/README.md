@@ -72,6 +72,25 @@ Use the rising factorial $(a)_n=\prod_{k=0}^{n-1}(a+k)$ and let $(a_1,\ldots,a_m
 
 </details>
 
+## Finding the square in Chow V
+
+The [optional search](checks/search_c3993.py) (`python checks/search_c3993.py`) recovers $h=33/4$ without supplying either the height or the cubic weight. Put $z=e^{iu}$, $w=e^{iv}$, $x=2\cos u$, $y=2\cos v$ and $\sigma=4\sin u\sin v$. Factor the monic polynomial $D_m(x)=\sin(mu)/\sin u$ as $P R H$ with rational monic factors of degrees at most $2,2,1$ respectively. These bounds give $m\le6$.
+
+With $\lambda=(zw-1)/(z-w)$ and $V=(4-xy-\sigma)/2$, try
+
+$$
+ A=-(1+\lambda)P(x)R(y),\quad
+ B=-(1-\lambda)P(y)R(x),\quad C=-V H(x)H(y).
+$$
+
+Then $ABC=4\sin(mu)\sin(mv)$. To find a square, use $(y-x)\lambda=(4-xy+\sigma)/2$ to write $G=-A-B-C$ as a polynomial. The factor $P(x)R(y)-P(y)R(x)$ is divisible by $y-x$. Seek
+
+$$
+ G+h=(\alpha\sigma+\beta xy+e(x+y)+f)^2.
+$$
+
+Reduce both sides using $\sigma^2=(4-x^2)(4-y^2)$. The coefficients of $1$ and $\sigma$ have degree at most two in each variable, so nine rational grid points suffice for an exact identity test. The script checks 24 allocations. Up to the overall sign of the square root, two succeed. They differ by shifting both angles by $\pi$ and interchanging $A,B$. One gives $m=6$, $P=x(x+1)$, $R=x^2-3$, $H=x-1$ and $G+33/4=(\sigma+x+y+1/2)^2$. The proof chooses $Q=-(\sigma+x+y+1/2)$ for the stated orientation.
+
 ## Build and verify
 
 All PDFs are included. To typeset any one manuscript, run pdfLaTeX twice on its TeX file. A full TeX Live installation provides the packages used here, including Latin Modern, AMS-LaTeX, mathtools, microtype, titlesec and bookmark.
