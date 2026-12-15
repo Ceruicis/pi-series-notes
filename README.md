@@ -1,6 +1,6 @@
 # pi-series-notes
 
-A collection of proofs of Ramanujan-type series for $1/π$ and $1/π²$, with an emphasis on geometric and analytic methods. The central idea is to evaluate torus integrals in two different ways, connecting hypergeometric series and constant-term identities with contour integration, Stokes’ theorem, and the topological degree of maps between manifolds.
+A collection of geometric and analytic proofs of Ramanujan-type series for $1/\pi$, $1/\pi^2$ and $1/\pi^3$. Some proofs evaluate torus integrals in two ways using contour integration, Stokes’ theorem or the degree of a map. Others expand complementary periods and recover the polynomial weights from beta integrals.
 
 ## Two proofs to start with
 
@@ -11,7 +11,21 @@ A collection of proofs of Ramanujan-type series for $1/π$ and $1/π²$, with an
 
 In Chow V, two auxiliary functions have poles on the diagonal. The poles cancel in the coordinates of the map. A bound on the series then determines its integer degree. In Guillera's series, the zero set on a finite cover consists of 24 circles. Integrating along them determines the flux, and averaging over cube roots of unity recovers the weight $252n^2+63n+5$.
 
-## Collections and verification
+## Period pairing
+
+The [period-pairing collection](period-pairing/) includes a [list of ten formulas](period-pairing/formulas.md) and two self-contained notes.
+
+- [Nine series for $1/\pi^2$](period-pairing/nine-series.pdf) shows how changing the slope of a staircase in a double sum changes the series. Pages 3–4 derive three different series from the same two expansions.
+- [Gourevitch's series and Au's three-parameter formula](period-pairing/gourevitch-au/gourevitch-au.pdf) proves the $32/\pi^3$ identity directly, then derives the general summation by shifting the diagonal.
+
+Both checks run with Python 3.9 or newer and use only the standard library. From the repository root, run
+
+```sh
+python period-pairing/verify.py
+python period-pairing/gourevitch-au/verify.py
+```
+
+## Other collections and verification
 
 - [Seven proofs by sphere degree](sphere-series/) includes Chow II–V, two Guillera series and the Almkvist–Guillera series. The [collected paper](sphere-series/sphere-series.pdf) starts with the common determinant formula.
 - [Torus flux](torus-flux/) gives the three-dimensional proof of Guillera's series at $-1/48$.

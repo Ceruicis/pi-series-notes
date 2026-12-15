@@ -1,0 +1,501 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=29mm,top=26mm,bottom=25mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,graphicx}
+\definecolor{ink}{RGB}{22,56,76}
+\definecolor{sea}{RGB}{0,100,92}
+\usepackage[hypertexnames=false,colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Gourevitch's series and Au's three-parameter formula}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 2pt}
+\linespread{1.13}
+\raggedbottom
+\newcommand{\hh}{\tfrac12}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\B}{\mathrm B}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\R}{\operatorname{Re}}
+\newcommand{\F}{{}_3F_2}
+\newcommand{\lead}[1]{\textbf{\color{sea}#1}\enspace}
+\newcommand{\topic}[2]{\noindent{\color{sea}\sffamily\bfseries #1}\par
+{\color{ink}\LARGE\bfseries #2}\par\smallskip}
+\makeatletter
+\def\ps@notes{\def\@oddhead{\sffamily\bfseries\color{sea}PERIOD PAIRING\hfill GOUREVITCH AND AU}\let\@evenhead\@oddhead
+\def\@oddfoot{\sffamily\bfseries\color{ink}\hfill\thepage}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{notes}
+\begin{document}
+\thispagestyle{plain}
+{\color{sea}\sffamily\bfseries HYPERGEOMETRIC SERIES \quad / \quad PERIOD PAIRING}\par
+\vspace{6pt}
+{\color{ink}\huge\bfseries Gourevitch's series and Au's\\[3pt] three-parameter formula}\par
+\medskip
+Two complementary elliptic periods give a constant proportional to $1/\pi^2$.
+Expanding their squares and integrating along a diagonal produces a common factor of $\pi$.
+Dividing it out gives the third power of $1/\pi$ in Gourevitch's identity
+\begin{equation}
+ \boxed{\displaystyle
+ \sum_{n=0}^{\infty}\frac{(1/2)_n^7}{64^n(n!)^7}
+ (168n^3+76n^2+14n+1)=\frac{32}{\pi^3}.}
+ \tag{G}\label{G}
+\end{equation}
+We first prove \eqref{G} directly. We then vary the two differential equations and move the
+diagonal from $i=j$ to $i=j+d$. The resulting beta integral gives Au's full summation.
+The two proofs share the same boundary calculation.
+
+\lead{Notation.} Write $(x)_n=\prod_{k=0}^{n-1}(x+k)$, with $(x)_0=1$, and
+$(x_1,\ldots,x_r)_n=\prod_j(x_j)_n$. We use
+$\B(x,y)=\Gamma(x)\Gamma(y)/\Gamma(x+y)$.
+In a hypergeometric series the coefficient of $z^n$ is the product of the upper
+Pochhammer symbols divided by the product of the lower ones and by $n!$.
+
+\lead{Au's identity.} Put $d=b+c-2a$, $m=2n+d$, and use the multisets
+\[
+ S=\{b,-b,c,-c\},\qquad
+ V=\{(b+c)/2,-(b+c)/2,(b-c)/2,-(b-c)/2\}.
+\]
+Repeated entries count with their multiplicities. Define
+\begin{align*}
+ K_n&=\frac{\displaystyle\prod_{s\in S}
+ (\tfrac12+s)_n(\tfrac12+d+s)_n}
+ {16^n(1)_n(1+d)_n(1+d)_{2n}
+ \displaystyle\prod_{w\in V}(1+d/2+w)_n},\\[2pt]
+ W_n&=(3m+1)\big[7m^2+4m+1-2d^2-4(b^2+c^2)\big]
+ +\frac{(d^2-4b^2)(d^2-4c^2)}{m+1}.
+\end{align*}
+Then, as a meromorphic identity in $a,b,c$,
+\begin{equation}
+ \boxed{\displaystyle\sum_{n=0}^\infty K_n W_n
+ =\frac{2^{2d+5}\Gamma(1+d)^2}{\pi}\,
+ \frac{\prod_{w\in V}\Gamma(1+d/2+w)}
+ {\prod_{s\in S}\Gamma(\tfrac12+d+s)}.}
+ \tag{A}\label{A}
+\end{equation}
+This is \href{https://arxiv.org/pdf/2602.08721#page=20}{Kam Cheong Au, Example V}.
+His polynomial is $(m+1)W_n$, and his four lower parameters involving $a$ are
+$1+d/2+w$ for $w\in V$. All removable singularities are interpreted by limits.
+
+\lead{The specialization.} At $a=b=c=0$, the identity
+$(1)_{2n}=4^n(1/2)_n(1)_n$ gives
+\[
+ K_n=\frac{(1/2)_n^7}{64^n(n!)^7},\qquad
+ W_n=(6n+1)(28n^2+8n+1).
+\]
+The right side becomes $32/(\pi\Gamma(1/2)^4)=32/\pi^3$.
+For general parameters the right side is a gamma quotient.
+
+\lead{Reading guide.} Pages 2--3 prove (G) independently. Pages 4--5 compute the
+constant for (A), pages 6--7 evaluate the two edges, and page 8 proves uniqueness
+in the shift. The argument uses only standard facts about gamma and beta functions,
+power series, and elementary complex analysis.
+
+{\small\color{ink}Source of (A). K.\ C.\ Au, \emph{Discovering hypergeometric series
+with harmonic numbers via Wilf--Zeilberger seeds}, arXiv:2602.08721, Example V,
+p.~20. The proof here uses period pairing.}
+
+\newpage
+\topic{01 \quad THE DIRECT PROOF}{From the Wronskian to a diagonal}
+Put $y=1-x$, $p=xy$, $D=p\,d/dx$ and $c_n=(1/2)_n/n!$. Define
+\[
+ H(x)=\sum_{n\ge0}c_n^2x^n,\qquad v=H(y),\quad w=H(x).
+\]
+The coefficient recurrence gives $(pH')'=H/4$, with primes denoting ordinary
+$x$-derivatives. Thus $D^2v=Iv$ and $D^2w=Iw$ for $I=p/4$.
+The Wronskian $vDw-wDv$ is constant. Stirling's formula gives
+$c_n^2=1/(\pi n)+O(n^{-2})$ for $n\ge1$. Consequently $v=O(1+|\log x|)$ and
+\[
+ Dv=-x\sum_{n\ge1}n c_n^2y^n\longrightarrow -1/\pi
+ \qquad (x\downarrow0).
+\]
+Since $w=1+O(x)$ and $Dw=O(x)$, the constant equals $1/\pi$.
+
+\lead{Pairing the squares.} Introduce
+\[
+ L=D^3-4ID-2(DI),\qquad
+ B(f,g)=(D^2f)g-(Df)(Dg)+fD^2g-4Ifg .
+\]
+The product rule gives $L(v^2)=L(w^2)=0$ and
+\begin{equation}
+ DB(f,g)=(Lf)g+f(Lg),\qquad
+ B(v^2,w^2)=2(vDw-wDv)^2=2/\pi^2. \tag{1}\label{B}
+\end{equation}
+To expand each square at its regular endpoint, set
+\[
+ A=-\frac{y^2}{4x},\quad B_0=-\frac{x^2}{4y},\qquad
+ f_i=x^{-1/2}c_i^3A^i,\quad g_j=y^{-1/2}c_j^3 B_0^j .
+\]
+Near $x=1/2$ we have $v^2=\sum_i f_i$ and $w^2=\sum_jg_j$.
+Here is a verification that avoids any transformation formula. Put
+$C_A=-4x(1+x)$ and $C_B=4y(1+y)$. Then
+\begin{align*}
+ Lf_i&=C_A\{i^3 f_i-(i+1)^3f_{i+1}\},\\
+ Lg_j&=C_B\{j^3 g_j-(j+1)^3g_{j+1}\}.
+\end{align*}
+For the first equality use $r=Df_i/f_i=-y/2-i(1+x)$ and
+$D^3f_i/f_i=r^3+3rDr+D^2r$, together with
+$(i+1)^3 f_{i+1}/f_i=(i+1/2)^3 A$. Reflection gives the second.
+The sums solve $Lf=0$ by cancellation. At either endpoint a regular power series
+solution is fixed by its value there, since the coefficient of its $k$th unknown is
+$\pm k^3$ for $k\ge1$. Both required values are one.
+
+\lead{Cutting the index set.} Sum $B(f_i,g_j)$ over $i>j$ on $x\ge1/2$ to form $U$,
+and over $i\le j$ on $x\le1/2$ to form $V_0$. At the midpoint their sum is $2/\pi^2$.
+In $U$, the $i$-sum starts at $j+1$ and the $j$-sum ends at $i-1$.
+Thus \eqref{B} yields
+\begin{equation}
+ -DU=DV_0=\sum_{n\ge0}J_n,\qquad
+ J_n=C_B n^3 f_ng_n-C_A(n+1)^3 f_{n+1}g_n. \tag{2}\label{edge}
+\end{equation}
+Each derivative is taken on its own half. The factors are $(AB_0)^j A^{i-j}$ on
+the right and $(AB_0)^i B_0^{j-i}$ on the left. Since $AB_0=p/16\le1/64$ and
+the remaining base has modulus at most $1/8$, the differentiated sums converge
+normally on compact subintervals up to the midpoint.
+
+\newpage
+\topic{02 \quad THE DIRECT PROOF}{The beta moment and the first term}
+Integrate \eqref{edge} with $d\mu=dx/p$. The factor $A^{i-j}$ in $U$ is
+$O(y^2)$ or smaller at $x=1$, so $U(1)=0$. For $0<\epsilon<1/2$ we obtain
+\begin{equation}
+ \frac{2}{\pi^2}=V_0(\epsilon)+\int_\epsilon^1\sum_{n\ge0}J_n\,d\mu .
+ \tag{3}\label{cut}
+\end{equation}
+The cutoff will matter only for the first term.
+
+\lead{Positive indices.} Substituting the coefficients in \eqref{edge} gives
+\[
+ J_n\,d\mu=\frac{c_n^6}{16^n}p^{n-3/2}
+ \big[4n^3(1+y)y-(n+\tfrac12)^3(1+x)y^2\big]\dd x .
+\]
+For $n\ge1$ the densities are bounded by a constant times
+$(n+1)^3 64^{-n}p^{-1/2}$. We can therefore integrate term by term on $(0,1)$.
+Averaging the bracket under $x\leftrightarrow y$ replaces $(1+y)y$ by $1-p$ and
+$(1+x)y^2$ by $(1-p)/2$. The only integral left is
+\begin{align*}
+ \int_0^1 p^{n-3/2}(1-p)\dd x
+ &=\B(n-\tfrac12,n-\tfrac12)-\B(n+\tfrac12,n+\tfrac12)\\
+ &=\frac{6n+1}{2n-1}\frac{\pi c_n}{4^n}.
+\end{align*}
+Indeed the first beta value divided by the second is $8n/(2n-1)$, and
+$\B(n+1/2,n+1/2)=\pi c_n/4^n$ by the gamma recurrence. The denominator
+$2n-1$ cancels because
+\[
+ 4n^3-\tfrac12(n+\tfrac12)^3
+   =\frac{(2n-1)(28n^2+8n+1)}{16}.
+\]
+We have proved
+\begin{equation}
+ \int_0^1 J_n\,d\mu
+ =\frac{\pi}{16}\frac{c_n^7}{64^n}(6n+1)(28n^2+8n+1)
+ \qquad(n\ge1). \tag{4}\label{gterm}
+\end{equation}
+
+\lead{The boundary at zero.} In $V_0$ every term except $(0,0)$ contains
+$AB_0=O(x)$ or $B_0=O(x^2)$. Even after the two derivatives its sum is
+$O(\sqrt{x})$ once the common factor $p^{-1/2}$ is included. Direct substitution gives
+\[
+ B(f_0,g_0)=\frac{1-p}{4\sqrt p},\qquad
+ J_0\,d\mu=\tfrac14\,d\sqrt{y/x}+\tfrac18\sqrt{x/y}\dd x .
+\]
+Since $B(f_0,g_0)-\tfrac14\sqrt{y/x}=x^2/(4\sqrt p)$, the cutoff terms cancel and we obtain
+\[
+ \lim_{\epsilon\downarrow0}\left(V_0(\epsilon)+\int_\epsilon^1J_0\,d\mu\right)
+ =\tfrac18\B(\tfrac32,\tfrac12)=\frac{\pi}{16}.
+\]
+This is precisely the expression in \eqref{gterm} at $n=0$. Dividing \eqref{cut}
+by $\pi/16$ proves \eqref{G}. The six factors $c_n$ from the two squares have
+acquired a seventh from the beta integral. The same integral contributes the
+factor $\pi$ and changes $16^{-n}$ to $64^{-n}$.
+
+\newpage
+\topic{03 \quad THE THREE-PARAMETER PROOF}{Two adjoint equations}
+We now prove \eqref{A}. First take $d$ to be a nonnegative integer and $b,c$ real
+with $|b|,|c|<1/8$ and $b\ne\pm c$. These restrictions avoid exceptional
+denominators. Set
+\[
+ u=\frac{b+c-d}{2},\qquad v=\frac{b-c-d}{2},\qquad
+ h=\tfrac12+u+v=\tfrac12+b-d .
+\]
+Here $u-v=c$. The two periods are $F_{u,v}$ and $F_{-u,-v}$, where
+\[
+ F_{u,v}(z)=\F\left(\begin{matrix} h,\ \tfrac12+u,\ \tfrac12+v\\
+                              1+2u,\ 1+2v\end{matrix}\,;z\right).
+\]
+Put $\theta=z\,d/dz$. The coefficients give $\LL_{u,v}F_{u,v}=0$, where
+\[
+ \LL_{u,v}=\theta(\theta+2u)(\theta+2v)
+ -z(\theta+h)(\theta+\tfrac12+u)(\theta+\tfrac12+v)
+ =\sum_{k=0}^3 l_k\theta^k.
+\]
+Under $dz/z$, the formal adjoint of $\theta$ is $-\theta$. Since
+$\theta z=z(\theta+1)$ as operators, $-\LL_{u,v}^*=\LL_{-u,-v}$.
+The product rule now gives an analogue of (1) with two different operators.
+\begin{align*}
+ \CC(f,g)&=\sum_{k=1}^3\sum_{r=0}^{k-1}
+ (-1)^r\theta^r(l_k g)\,\theta^{k-1-r}f,\\
+ \theta\CC(f,g)&=g\LL_{u,v} f+ f\LL_{-u,-v}g .
+\end{align*}
+Within each inner sum the intermediate terms cancel upon differentiation. In particular, two solutions
+give a constant. Taking both series at $z=0$ gives $l_1(0)=4uv$.
+
+\lead{Choosing opposite endpoints.} Write $y=1-t$, $z=4ty$. We want the first
+period starting at $t=0$ and the second starting at $t=1$. These choices give
+opposite signs for $\sqrt{1-z}$ near the midpoint. The expansions we need are
+\[
+ A=-\frac{t^2}{4y},\quad B=-\frac{y^2}{4t},\qquad
+ f_i=y^{-h}A^i\frac{(h,\tfrac12+c,\tfrac12-c)_i}{(1,1+u,1+v)_i},
+ \qquad g_j=f_j\big|_{(u,v,t)\mapsto(-u,-v,1-t)}.
+\]
+The reflection sends $h$ to $1-h$ and $c$ to $-c$.
+With $D_i=i(i+u)(i+v)$ and $\bar D_j=j(j-u)(j-v)$, direct differentiation gives
+\begin{align}
+ \LL_{u,v}f_i&=\frac{4y(2-t)}{1-2t}(D_i f_i-D_{i+1}f_{i+1}),\notag\\
+ \LL_{-u,-v}g_j&=-\frac{4t(1+t)}{1-2t}(\bar D_jg_j-\bar D_{j+1}g_{j+1}).\tag{5}\label{op}
+\end{align}
+For an explicit check, put $R=[2iy+(i+h)t]/(1-2t)$. The first left side divided
+by $f_i$ equals
+$l_3(R^3+3R\theta R+\theta^2R)+l_2(R^2+\theta R)+l_1R+l_0$.
+Use $\theta=ty(1-2t)^{-1}d/dt$ and
+$D_{i+1}f_{i+1}/f_i=A(i+h)((i+1/2)^2-c^2)$.
+Reflection proves the second identity.
+
+The sums solve their equations by cancellation. At the starting endpoint each has
+value one, and the recurrence fixes the analytic solution there. At $t=1/2$
+both bases equal $-1/8$, so these sums are analytic through the midpoint.
+This observation will also give the needed connection coefficient.
+
+\newpage
+\topic{04 \quad THE THREE-PARAMETER PROOF}{What changes at the midpoint?}
+Set $r=1-2t$, so $z=1-r^2$. On the same sheet near $z=1$, write the two periods as
+\[
+ F_{u,v}(1-r^2)=e_+(r)+o_+(r),\qquad
+ F_{-u,-v}(1-r^2)=e_-(r)+o_-(r)\qquad(r>0),
+\]
+where $e_\pm$ are even analytic functions and $o_\pm$ are odd.
+Indeed the first expansion on the preceding page supplies this analyticity for
+either choice of parameters. Write $o_\pm(r)=\delta_\pm r+O(r^3)$.
+
+\lead{Computing the odd coefficient.} Let $a_n=[z^n]F_{u,v}(z)$. By the gamma
+ratio estimate $\Gamma(n+\alpha)/\Gamma(n+\beta)\sim n^{\alpha-\beta}$,
+\[
+ a_n=\kappa n^{-3/2}(1+O(1/n)),\qquad
+ \kappa=\frac{\Gamma(1+2u)\Gamma(1+2v)}
+ {\Gamma(h)\Gamma(\tfrac12+u)\Gamma(\tfrac12+v)}.
+\]
+Thus $na_n-\kappa\sqrt\pi\,c_n=O(n^{-3/2})$ for $n\ge1$,
+where $c_n=(1/2)_n/n!$. Summing this absolutely summable difference and using
+$\sum c_n z^n=(1-z)^{-1/2}$ gives
+\[
+ \lim_{z\uparrow1}\sqrt{1-z}\,\theta F_{u,v}(z)=\kappa\sqrt\pi .
+\]
+But $\theta=-(1-r^2)(2r)^{-1}d/dr$, so this limit is $-\delta_+/2$.
+Consequently
+\[
+ \delta_+=-2\sqrt\pi\,\kappa,\qquad
+ \delta_-=\delta_+\big|_{(u,v)\mapsto(-u,-v)} .
+\]
+This derives the connection coefficient from the original series. In particular,
+at $u=v=0$ both odd coefficients are $-2/\pi$.
+
+\lead{Changing sheets.} Reflection $r\mapsto-r$ commutes with both equations
+and with $\theta$. Each even or odd part is therefore a solution. A mixed
+pairing is both constant and odd, hence zero. To evaluate the odd-odd pairing
+it suffices to put $f=g=r$ in its constant term. Indeed $l_3=r^2$,
+$l_2=-3/2+O(r^2)$, and higher odd powers contribute $O(r^2)$.
+The $l_1$ term tends to zero. The leading $l_2$ terms cancel, and the three
+$l_3$ terms give
+\[
+ \lim_{r\to0}
+ \left[r^3\theta^2r-\theta(r^3)\theta r+\theta^2(r^3)r\right]
+ =-\tfrac14-\tfrac34+\tfrac34=-\tfrac14 .
+\]
+The solution from $t=1$ replaces $o_-$ by $-o_-$. The pairing therefore
+changes by $-2(-\delta_+\delta_-/4)$. Its new value is
+\begin{equation}
+ \CC_* =4uv+\tfrac12\delta_+\delta_-
+ =\frac{2uv\cos(\pi c)}{\sin(\pi u)\sin(\pi v)} .\tag{6}\label{const}
+\end{equation}
+For the last equality use $\Gamma(x)\Gamma(1-x)=\pi/\sin(\pi x)$.
+This gives
+\[
+ \delta_+\delta_-=\frac{4uv\cos(\pi(u+v))}{\sin(\pi u)\sin(\pi v)}.
+\]
+Now use $u-v=c$. As $u,v\to0$, the constant tends to $2/\pi^2$,
+the value in the direct proof.
+
+\lead{The common specialization.} With $u=v=0$ the left series
+in (5) has coefficients $c_i^3$, prefactor $y^{-1/2}$, and argument
+$-t^2/(4y)$. Setting $t=1-x$ recovers $f_i$ on page 2, and the right series
+recovers $g_j$. Thus the two calculations use exactly the same pair of series
+at the origin of parameter space.
+
+\newpage
+\topic{05 \quad THE THREE-PARAMETER PROOF}{Moving the diagonal}
+On the left half $0<t\le1/2$ let $U$ be the sum of $\CC(f_i,g_j)$ over $i>j+d$.
+On the right half $1/2\le t<1$ let $V_0$ be its sum over $i\le j+d$.
+At $t=1/2$ these two regions fill the quadrant, so $U+V_0=\CC_*$ there.
+\par\noindent\includegraphics[width=\linewidth]{diagonals.pdf}\par
+
+\lead{Why the split is legitimate.} The Pochhammer coefficients grow at most
+polynomially in the indices. On the left write $i=j+d+k$ with $k\ge1$,
+giving $(AB)^j A^{d+k}$. On the right, $j\ge i$ gives $(AB)^iB^{j-i}$,
+and $i>j$ leaves just the $d$ offsets $(AB)^j A^{i-j}$. Here $AB=ty/16\le1/64$.
+The unbounded offsets have bases of modulus at most $1/8$.
+This proves normal convergence away from the endpoints and the midpoint, including
+the necessary derivatives.
+
+At the midpoint individual pairings are meromorphic in $t$. By (5) their
+$t$-derivatives are regular, since multiplication by $dz/z=(1-2t)\,dt/(ty)$
+cancels the pole. Thus each pairing has a removable singularity. On a small
+circle about $1/2$ both bases have modulus less than one. The maximum modulus
+principle bounds the individual terms inside by the summable bounds on the circle.
+This justifies summing at the midpoint as well.
+
+\lead{The two surviving edges.} For fixed $j=n$, the sum over $i$ on the left
+starts at $n+d+1$. For fixed $i=n+d$, the sum over $j$ ends at $n-1$.
+Multiplying (5) by $dz/z$, these two sums give, respectively,
+\[
+ \frac{4(2-t)}{t}D_{n+d+1} f_{n+d+1}g_n,\qquad
+ \frac{4(1+t)}{y}\bar D_n f_{n+d}g_n.
+\]
+The latter is zero at $n=0$. The right region gives the opposite signs, including
+the columns $i\le d$ whose full $j$-sums telescope to zero. Put
+\[
+ Y=n(n-u)(n-v),\qquad
+ X=(n+\tfrac12+b)\big[(n+d+\tfrac12)^2-c^2\big].
+\]
+Since $D_{n+d+1}f_{n+d+1}=AX f_{n+d}$, the derivative of $U$ on the left
+and that of $-V_0$ on the right both equal $\sum_n j_n(t)$, where
+\begin{equation}
+ j_n(t)=f_{n+d}g_n
+ \left[4Y\left(\frac2y-1\right)-X\left(\frac1y-y\right)\right].\tag{7}\label{jn}
+\end{equation}
+
+\lead{Endpoint terms.} Integrate from $\epsilon$ to $1/2$ and from
+$1-\epsilon$ back to $1/2$, with the respective derivatives of $U,V_0$.
+The result is
+\[
+ \CC_*=U(\epsilon)+V_0(1-\epsilon)+
+ \sum_{n\ge0}\int_\epsilon^{1-\epsilon}j_n(t)\dd t.
+\]
+The powers at zero in $U$ start at $2i-j+h-1>0$. At $y=0$ those in $V_0$
+start at $2j-i-h$, positive except at $(d,0)$. That term is
+$y^{-1/2-b}$ times an analytic function, so it has no constant term.
+These endpoint estimates hold after summation by the geometric bounds above.
+We may take constant terms in $\epsilon$, retaining the finite part of the
+first integral. The next page makes this prescription explicit.
+
+\newpage
+\topic{06 \quad THE THREE-PARAMETER PROOF}{Reading off the kernel and the weight}
+Let $\alpha=n+d+1/2+b$, $\beta=n+1/2-b$, so that $\alpha+\beta=m+1$.
+The product $f_{n+d}g_n$ is a constant times $t^{\alpha-1}y^{\beta-1}$.
+For $n\ge1$ the extra factor $1/y$ in (7) causes no problem. The absolute
+densities are bounded by a fixed polynomial in $n$ times
+$64^{-n} t^{d+1/2+b}y^{-1/2-b}$, which is summable and integrable.
+For $n=0$ we need just one subtraction. If $0<\beta<1$, then
+\[
+ \lim_{\epsilon\downarrow0}
+ \left(\int_0^{1-\epsilon} t^{\alpha-1}y^{\beta-2}\dd t
+ -\frac{\epsilon^{\beta-1}}{1-\beta}\right)
+ =\frac{\alpha+\beta-1}{\beta-1}\B(\alpha,\beta).
+\]
+To check this, split $1=t+y$ in the integrand and integrate the derivative of
+$t^\alpha y^{\beta-1}$. This also proves the ordinary formula when $\beta>1$
+with no subtraction. Thus, writing $J_n$ for the integral of $j_n$ with this
+convention, we have $\sum_nJ_n=\CC_*$.
+
+\lead{The common moment.} Let $E_n=\int_0^1 f_{n+d}g_n\dd t$. In particular
+\[
+ E_0=\left(-\tfrac14\right)^d
+ \frac{(h,\tfrac12+c,\tfrac12-c)_d}{(1,1+u,1+v)_d}
+ \B(d+\tfrac12+b,\tfrac12-b).
+\]
+In $E_n/E_0$ the beta ratio supplies
+$(d+\tfrac12+b,\tfrac12-b)_n/(1+d)_{2n}$.
+The two series coefficients supply the factor
+\[
+ \frac{(\tfrac12+b,d+\tfrac12+c,d+\tfrac12-c,
+ d+\tfrac12-b,\tfrac12+c,\tfrac12-c)_n}
+ {16^n(1+d,1+d+u,1+d+v,1,1-u,1-v)_n}.
+\]
+Together these are exactly $K_n$, since $1+d+u,1+d+v,1-u,1-v$
+are the four numbers $1+d/2+w$ for $w\in V$.
+
+\lead{The weight.} The ratios of moments for $y$ and $1/y$ are
+$\beta/(m+1)$ and $m/(\beta-1)$. Equation (7) gives
+\[
+ \frac{J_n}{E_n}=(8Y-X)\frac m{\beta-1}-4Y+X\frac{\beta}{m+1}
+ =\frac{W_n}{16}.
+\]
+Here is a short check of the cancellation. Write $r=\beta-1$ and
+$H=n+d+1/2$. Then $8Y=2n((H+r)^2-c^2)$ and $X=(2n-r)(H^2-c^2)$.
+Thus $(8Y-X)/r=2n(2H+r)+H^2-c^2$. Substituting this quotient and
+$2n=m-d$ gives
+\begin{align*}
+ 16(m+1)J_n/E_n
+ &=(m+1)(3m+1)(7m^2+4m+1-2d^2-4b^2-4c^2)\\
+ &\quad +(d^2-4b^2)(d^2-4c^2).
+\end{align*}
+It follows that $\sum K_nW_n=16\CC_*/E_0$. The only work left is evaluating
+this quotient and removing the integer restriction on $d$.
+
+\lead{Check at the origin.} For $b=c=d=0$ we have $E_0=\pi$ and
+$E_n=\pi c_n^7/64^n$. Equation (7) gives the integrated expression (4),
+including $J_0=\pi/16$.
+
+\newpage
+\topic{07 \quad THE THREE-PARAMETER PROOF}{From integer shifts to complex parameters}
+\lead{Normalization.} The identity $(h)_d=(-1)^d(1/2-b)_d$ cancels the sign
+in $E_0$. Reflect the two factors at $1/2\pm c$ to get
+\[
+ E_0=4^{-d}\frac{\cos(\pi c)}{\pi}
+ \frac{\prod_{s\in S}\Gamma(\tfrac12+d+s)}{\Gamma(1+d)^2}
+ \frac{\Gamma(1+u)\Gamma(1+v)}
+ {\Gamma(1+d+u)\Gamma(1+d+v)}.
+\]
+Multiply numerator and denominator of the last fraction by
+$\Gamma(1-u)\Gamma(1-v)$. Its numerator becomes
+$\pi^2uv/(\sin(\pi u)\sin(\pi v))$, while the denominator becomes
+$\prod_{w\in V}\Gamma(1+d/2+w)$. Equation (6) now gives precisely the
+right side of (A) for $16\CC_*/E_0$. This proves (A) for integer shifts.
+
+\lead{A growth bound.} Keep $b,c$ fixed as above. Both sides of (A) are holomorphic
+for $\R d>0$. To bound the series on $\R d\ge0$, use
+\[
+ (1+d)_{2n}=4^n(\tfrac12+d/2,1+d/2)_n .
+\]
+There is now a factor $64^{-n}$. Match the four shifted upper parameters
+with the four lower parameters indexed by $V$. For every $j\ge0$,
+\[
+ |j+d+\tfrac12+s|\le 2|j+1+d/2+w|\qquad(s\in S,\ w\in V).
+\]
+Indeed the imaginary parts agree after doubling, and the real parts are
+nonnegative and ordered. Of the remaining lower parameters
+$1,1+d,1/2+d/2,1+d/2$, only the third can have real part below one.
+Match it with a $1/2+s\le1/2$. This gives $|K_n|\le 4^{-n}$.
+Since $|W_n|\le C(1+n)^4(1+|d|)^4$, the sum is $O((1+|d|)^4)$.
+
+For the right side put $x=d/2$. The gamma duplication formula rewrites it as
+\[
+ 128\frac{\Gamma(x+1/2)^2\Gamma(x+1)^2
+ \prod_{w\in V}\Gamma(x+1+w)}
+ {\prod_{s\in S}\Gamma(x+1/4+s/2)\Gamma(x+3/4+s/2)} .
+\]
+The sums of the shifts are $7$ above and $4$ below. The uniform Stirling
+estimate in $|\arg x|\le\pi/2$ therefore gives $O((1+|d|)^3)$.
+
+\lead{Uniqueness.} Divide the difference by $(1+d)^4$ and put
+$\zeta=(d-1)/(d+1)$. The resulting bounded analytic function on the unit
+disk vanishes at $\zeta_k=(k-1)/(k+1)$ for positive integers $k$.
+If it were nonzero, first remove its finite order zero at zero.
+Division by finitely many factors $(\zeta_k-\zeta)/(1-\zeta_k\zeta)$,
+$2\le k\le N$, preserves its bound $M$ by the maximum principle on
+circles tending to the unit circle. Its value at zero before these divisions
+would have modulus at most $M\prod_{k=2}^N\zeta_k=2M/(N(N+1))$.
+This tends to zero, a contradiction.
+
+Finally the summand ratio tends locally uniformly to $1/64$ off the parameter
+poles. Near a pole one can clear the finitely many vanishing lower factors
+before summing the tail. Thus both sides are meromorphic. Continuing in each
+parameter successively proves (A), with $a=(b+c-d)/2$.\hfill$\square$
+\end{document}

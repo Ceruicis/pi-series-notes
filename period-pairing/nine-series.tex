@@ -1,0 +1,599 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=27mm,top=25mm,bottom=24mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,graphicx}
+\definecolor{ink}{RGB}{22,56,76}
+\definecolor{sea}{RGB}{0,100,92}
+\usepackage[hypertexnames=false,colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Nine series for the reciprocal square of pi}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\linespread{1.09}
+\raggedbottom
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\B}{\mathrm B}
+\newcommand{\h}{\tfrac12}
+\newcommand{\M}{\mathcal M}
+\newcommand{\K}{\mathcal K}
+\newcommand{\lead}[1]{\textbf{\color{sea}#1}\enspace}
+\newcommand{\topic}[2]{\newpage{\color{sea}\sffamily\bfseries #1}\par
+{\color{ink}\LARGE\bfseries #2}\par\smallskip}
+\makeatletter
+\def\ps@notes{\def\@oddhead{\sffamily\bfseries\color{sea}PERIOD PAIRING\hfill NINE SERIES}\let\@evenhead\@oddhead
+\def\@oddfoot{\sffamily\bfseries\color{ink}\hfill\thepage}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{notes}
+\begin{document}
+\thispagestyle{plain}
+{\color{sea}\sffamily\bfseries HYPERGEOMETRIC SERIES \quad / \quad PERIOD PAIRING}\par
+\vspace{8pt}
+{\color{ink}\huge\bfseries Nine series for \scalebox{1.9}{\normalsize$1/\pi^2$}}\par
+\medskip
+A pair of periods determines a constant. The way we expand them, and the line
+along which we divide the two indices, determine the summand. For instance,
+the same two expansions on page 3 lead to three different geometric ratios
+on page 4. Reflecting just one expansion gives a fourth identity on page 7.
+
+We write each result as
+\[
+ \boxed{\displaystyle\sum_{n\ge0}R_n P(n)=\frac{C}{\pi^2}},
+ \qquad R_n=\rho^n\frac{(a_1,\ldots,a_r)_n}{(b_1,\ldots,b_r)_n}.
+\]
+The index below keeps a short identifier for each identity. The last column
+points to the explicit $R_n$ and $P(n)$ and the end of the corresponding proof.
+\begin{center}
+\renewcommand{\arraystretch}{1.42}
+\begin{tabular}{@{}llrrrc@{}}
+\hline
+ID & Construction & $\rho$ & $\deg P$ & $C$ & Page\\ \hline
+S1 & Chow's double step & $3^3 5^5/2^{17}$ &3&1920&\pageref{s1}\\
+M1.2 & Quarter periods, $(1,2)$ & $27/64$ &5&384&\pageref{m}\\
+L2.1 & Legendre squares, $(2,1)$ & $-2^{10}/5^5$ &5&210&\pageref{l}\\
+M1.1 & Quarter periods, $(1,1)$ & $-1/4$ &2&8&\pageref{m}\\
+M2.1 & Quarter periods, $(2,1)$ & $-(3/4)^6$ &2&384&\pageref{m}\\
+D1 & Coefficient pairing & $1/16$ &2&32&\pageref{d}\\
+S3 & Reflected quarter periods & $(3/5)^6$ &2&$375/4$&\pageref{s3}\\
+S7 & Mixed local solutions & $-1/27$ &4&256&\pageref{s7}\\
+W1.1 & First-order Wronskian & $1/64$ &3&$64\sqrt2$&\pageref{w}\\ \hline
+\end{tabular}
+\end{center}
+\lead{Conventions.} Write $(a)_0=1$, $(a)_n=\prod_{k=0}^{n-1}(a+k)$,
+and $(a_1,\ldots,a_r)_n=\prod_j(a_j)_n$. We use
+\[
+ c_n=\frac{(1/2)_n}{n!},\qquad
+ H_s(x)=\sum_{n\ge0}a_s(n)x^n,\qquad a_s(n)=\frac{(s,1-s)_n}{(n!)^2}.
+\]
+For converting beta moments into coefficients we use
+\[
+ \B(u,v)=\int_0^1 x^{u-1}(1-x)^{v-1}\dd x
+ =\frac{\Gamma(u)\Gamma(v)}{\Gamma(u+v)},\qquad
+ (a)_{kn}=k^{kn}\prod_{j=0}^{k-1}\left(\frac{a+j}{k}\right)_n .
+\]
+The integral requires $u,v>0$. We justify any endpoint subtraction where it
+occurs. The product rule on the right follows by splitting factors modulo $k$.
+
+\lead{Reading guide.} Page 2 gives the shared argument. Pages 3--7 apply it to
+six identities. Pages 8--9 change the pairing, and page 10 proves the finite
+transformation behind D1. The only background needed is elementary analysis
+and the standard gamma recurrence, reflection and Stirling formulas.
+
+\topic{01 \quad COMMON ARGUMENT}{Why only the boundary survives}
+Put $y=1-x$, $D=xy\,d/dx$, $d\mu=dx/(xy)$ and $I=s(1-s)xy$.
+Primes denote $D$ on this page. The coefficient ratio of $H_s$ gives
+$(xy\,dH_s/dx)'=I H_s$. Thus $H_s(x),H_s(y)$ solve $w''=Iw$.
+By Stirling and reflection,
+\[
+ a_s(n)=\frac{\sin(\pi s)}{\pi n}+O(n^{-2}),\qquad
+ W_s=H_s(y)DH_s(x)-H_s(x)DH_s(y)=\frac{\sin(\pi s)}{\pi}.
+\]
+Indeed $DW_s=0$ and as $x\uparrow1$ we have
+$DH_s(x)=y\sum n a_s(n)x^n\to\sin(\pi s)/\pi$,
+$H_s(x)=O(1+|\log y|)$ and $DH_s(y)=O(y)$.
+
+\lead{Squaring.} Given solutions $u,v$, set
+\[
+ Lf=f'''-4If'-2I'f,\qquad
+ B(f,g)=f''g-f'g'+fg''-4Ifg .
+\]
+The product rule gives $L(u^2)=L(v^2)=0$ and
+\[
+ DB(f,g)=gLf+fLg,\qquad B(u^2,v^2)=2(uv'-vu')^2=:\mathcal C.
+\]
+Suppose $u^2=\sum f_i$ expands from the right endpoint and $v^2=\sum g_j$
+from the left. They meet at an interior point. Our terms will satisfy
+\[
+ Lf_i=C_a[i^3f_i-(i+1)^3f_{i+1}],\qquad
+ Lg_j=C_b[j^3g_j-(j+1)^3g_{j+1}]. \tag{1}
+\]
+A convenient check for $f_i=\sigma A_i a^i$ uses $r=D\log|f_i|$ and the identity
+\[
+ \frac{Lf_i}{f_i}=D^2r+3rDr+r^3-4Ir-2DI.
+\]
+Both sides of (1) divided by $f_i$ are cubics in $i$. Summing (1)
+proves the differential equation. At either endpoint the constant term
+fixes the analytic solution, since on a first nonzero term of order $k>0$
+the leading multiplier is $\pm k^3$.
+
+\lead{The staircase.} For $qn\le j<q(n+1)$ keep $i<p(n+1)$ on the left
+and its complement on the right. Sum $B(f_i,g_j)$ over these sets to get
+$V$ and $U$ respectively. At the meeting point $V+U=\mathcal C$.
+For $pn\le i<p(n+1)$ the left sum starts at $j=qn$.
+The two telescoping sums on the left are
+\[
+ \sum_{j=qn}^\infty [j^3g_j-(j+1)^3g_{j+1}]=(qn)^3g_{qn},\qquad
+ \sum_{i=0}^{p(n+1)-1}[i^3f_i-(i+1)^3f_{i+1}]
+ =-[p(n+1)]^3f_{p(n+1)}.
+\]
+Taking complementary ranges reverses both signs. Consequently $DV$ and
+$-DU$ give the same boundary sum. If $V,U$ vanish
+at their outer endpoints, integration gives
+\[
+ \mathcal C=\sum_{n\ge0}S_n,\qquad
+ S_n=\sum_{h=0}^{p-1}Q(pn+h,qn)+\sum_{k=0}^{q-1}T(pn+p,qn+k), \tag{2}
+\]
+\[
+ Q(i,j)=j^3\int C_b f_i g_j\dd\mu,\qquad
+ T(i,j)=-i^3\int C_a f_i g_j\dd\mu .
+\]
+All integrals run between the two outer endpoints. A zero prefactor
+means a zero integrand before integration. We specify convergence in each case.
+The two terms of (2) represent $p$ horizontal steps followed by $q$ vertical steps.
+
+\topic{02 \quad M1.1, M2.1 AND M1.2}{One pair of periods, three slopes}
+Take $s=1/4$, $t=x/y$, so $D=t\,d/dt$ and $d\mu=dt/t$.
+For $u=H_s(y)/\sqrt2$, $v=H_s(x)$ we have $\mathcal C=1/(2\pi^2)$.
+Use
+\[
+ a=\frac{27t}{(1+4t)^3},\quad b=-t,\quad
+ \sigma=\sqrt{\frac{1+t}{1+4t}},\quad
+ A_i=\frac{(1/6,1/2,5/6)_i}{(i!)^3},
+\]
+\[
+ f_i=\sigma A_i a^i,\quad g_j=\sqrt{1+t}\,c_j^3 b^j,\qquad
+ C_a=\frac{1-8t}{1+t},\quad C_b=\frac1{1+t}.
+\]
+To verify (1), substitute
+\[
+ D\log|f_i|=\frac{t}{2(1+t)}-\frac{2t}{1+4t}+i\frac{1-8t}{1+4t},
+ \qquad D\log|g_j|=\frac{t}{2(1+t)}+j,\qquad I=\frac{3t}{16(1+t)^2}.
+\]
+The resulting cubics are $C_a[i^3-a(i+1/6)(i+1/2)(i+5/6)]$
+and $C_b[j^3-b(j+1/2)^3]$. The endpoint values at $\infty,0$
+are $1/2,1$. Thus the squares agree with the series up to $t=1/2$,
+where $a=1/2$ and $b=-1/2$.
+
+\lead{Two integrals.} Define
+\[
+ K(i,j)=\frac{(-1)^j c_j^3(1)_{i+j}(1/2)_{2i-j}}{4^{i+j}(i!)^3}.
+\]
+For $i+j>0$ and $2i\ge j$ the common integral is
+\begin{align*}
+ E_{ij}&=\int_0^\infty C_b f_i g_j\,\frac{dt}{t}\\
+ &=\frac{(-1)^j27^i A_i c_j^3}{4^{i+j}}\,
+ \B(i+j,2i-j+\tfrac12)=\frac{K(i,j)}{i+j}.
+\end{align*}
+Indeed $C_b\sigma\sqrt{1+t}=(1+4t)^{-1/2}$. Set $z=4t$ and use
+$27^i A_i(i!)^3=(1/2)_{3i}$. The vertical edge has one extra
+factor $-C_a/C_b=2z-1$. If $r=i+j$ and $s_0=2i-j+1/2$, inserting
+$z$ under this integral changes the beta factor to $\B(r+1,s_0-1)$.
+Thus the multiplier is $2r/(s_0-1)-1$ and
+\[
+ Q(i,j)=\frac{j^3 K(i,j)}{i+j},\qquad
+ T(i,j)=\frac{i^3(6j+1)K(i,j)}{(i+j)(4i-2j-1)}. \tag{3}
+\]
+Here $Q(0,0)=0$ and the vertical edges have $2i-j\ge1$.
+
+\lead{Convergence.} For the three slopes, $q\le2p$. On the left $a\le1$,
+$|b|\le1/2$ and $i<p(n+1)$. On the right $a\le1/2$ and
+$a^p|b|^q\le(at^2)^{q/2}\le(27/64)^{q/2}$. Write $i=p(n+1)+k$ and
+$j=qn+l$ there. After removing $(a^p b^q)^n$, the factor
+$\sqrt{1+t}\,a^p t^l$ is $O(t^{-1/2})$ at infinity. Derivatives preserve
+these estimates up to polynomial factors in the indices. At zero only
+the constant pair can survive and its bracket tends to zero.
+Replacing $2z-1$ by $2z+1$ bounds absolute integrals by the same two
+beta moments. Each is $K(pn,qn)$ times a rational function of $n$ up to
+a sign for positive $n$. Page 4 gives the three geometric ratios explicitly.
+
+\topic{03 \quad M1.1, M2.1 AND M1.2}{The three polynomial weights}\label{m}
+For each cut set $K_n=K(pn,qn)$. The two ratios needed to do the arithmetic
+in (3), with $l=2i-j$, are
+\[
+ \frac{K(i+1,j)}{K(i,j)}
+ =\frac{(i+j+1)(l+1/2)(l+3/2)}{4(i+1)^3},\qquad
+ \frac{K(i,j+1)}{K(i,j)}
+ =-\frac{(j+1/2)^3(i+j+1)}{4(j+1)^3(l-1/2)} .
+\]
+The first step always contributes $q^3n^2/(p+q)$ after division by $K_n$.
+For each row below, $S_n$ denotes the full step sum of (2).
+
+\lead{M1.1.} For $(p,q)=(1,1)$ the two steps give
+\[
+ \frac{S_n}{K_n}=\frac{n^2}2+\frac{(2n+1)(6n+1)}{16}
+ =\frac{20n^2+8n+1}{16}.
+\]
+Since $(2n)!=4^n(1/2)_n n!$, we have $K_n=(-1/4)^n c_n^5$.
+Multiplying $\sum S_n=1/(2\pi^2)$ by $16$ gives
+\[
+ \boxed{\displaystyle\sum_{n\ge0}(-1/4)^n c_n^5(20n^2+8n+1)=8/\pi^2.}
+\]
+
+\lead{M2.1.} For $(2,1)$ take $Q(2n,n),Q(2n+1,n),T(2n+2,n)$.
+Writing $r=K(2n+1,n)/K_n$, the sum divided by $K_n$ is
+\[
+ \frac{n^2}3+\frac{n^3r}{3n+1}
+ +\frac{(6n+1)(6n+5)}{16}r
+ =\frac{1930n^2+549n+45}{768}.
+\]
+Here the horizontal ratio above gives
+$r=(3n+1)(6n+1)(6n+3)/(16(2n+1)^3)$.
+Splitting $(3n)!$ and $(1/2)_{3n}$ into triples gives
+\[
+ H_n^*=\frac{(1/6,1/3,1/2,2/3,5/6)_n}{(n!)^5},\qquad
+ K_n=(-1)^n(3/4)^{6n}H_n^* .
+\]
+Thus $\sum K_n(1930n^2+549n+45)=384/\pi^2$.
+
+\lead{M1.2.} For $(1,2)$ take $Q(n,2n),T(n+1,2n),T(n+1,2n+1)$.
+Using both ratios and collecting the first two terms gives
+\[
+ 96\,S_n/K_n=256n^2+72n+6
+ -3(3n+1)(12n+7)\left(\frac{4n+1}{4n+2}\right)^3 .
+\]
+Multiply by $8(2n+1)^3$ to obtain the polynomial below. Since
+$K_n=c_{2n}^3(3n)!/[64^n(n!)^3]$, splitting the double and triple indices gives
+\begin{align*}
+ R_n&=\frac{K_n}{(2n+1)^3}
+ =\left(\frac{27}{64}\right)^n
+ \frac{(1/4,3/4)_n^3(1/3,2/3)_n}{(1)_n^5(3/2)_n^3},\\
+ P(n)&=9472n^5+17664n^4+12192n^3+3776n^2+513n+27 .
+\end{align*}
+Now $R_nP(n)=768S_n$, proving $\sum R_nP(n)=384/\pi^2$.
+
+\topic{04 \quad L2.1}{A Legendre pair with a double step}\label{l}
+Now $s=1/2$, $u=H_s(y)$, $v=H_s(x)$, and $\mathcal C=2/\pi^2$.
+We keep $D=xy\,d/dx$ and choose
+\[
+ a=4xy,\quad b=-\frac{x^2}{4y},\qquad
+ f_i=c_i^3a^i,\quad g_j=y^{-1/2}c_j^3 b^j .
+\]
+The logarithmic derivatives $i(1-2x)$ and $x/2+j(2-x)$ in the cubic test
+on page 2 give (1) with $C_a=1-2x$, $C_b=4y(2-x)$.
+Both endpoint values are one. The branches reach $x=2/3$ with
+$a=8/9$ and $b=-1/3$.
+
+\lead{The beta density.} Put $r=i+2j$, $s_0=i-j+1/2$ and
+\[
+ K(i,j)=(-1)^j4^{i-j}c_i^3c_j^3
+ \frac{(1)_{i+2j}(1/2)_{i-j}}{(1/2)_{2i+j}} .
+\]
+The common density $(-1)^j4^{i-j}c_i^3c_j^3x^{r-1}y^{s_0-1}\dd x$
+has integral $K(i,j)/r$ for $r>0$. The multipliers are $4j^3(2-x)$
+and $i^3(2x-1)/y$. The means of $x$ and $1/y$ are $r/(r+s_0)$ and
+$(r+s_0-1)/(s_0-1)$, respectively, the latter needed only for $s_0>1$.
+This gives
+\[
+ \frac{Q(i,j)}{K(i,j)}=\frac{8j^3(3i+1)}{(i+2j)(4i+2j+1)},\qquad
+ \frac{T(i,j)}{K(i,j)}=\frac{i^3(6j+1)}{(i+2j)(2i-2j-1)} .
+\]
+
+\lead{Three steps.} Set $K_n=K(2n,n)$ and $U_n=(10n+1)(10n+3)(10n+7)$.
+The ratio for moving one column is
+\[
+ r_i=\frac{K(i+1,n)}{K(i,n)}
+ =\frac{4(i+1/2)^3(i+2n+1)(i-n+1/2)}
+ {(i+1)^3(2i+n+1/2)(2i+n+3/2)} .
+\]
+With $q_i=Q(i,n)/K(i,n)$ and $t_i=T(i,n)/K(i,n)$, put $q_0=0$ at $n=0$.
+Clearing denominators gives
+\[
+ 5U_n\big(q_{2n}+r_{2n}q_{2n+1}+r_{2n}r_{2n+1}t_{2n+2}\big)
+ =22128n^5+32920n^4+17380n^3+4350n^2+540n+27=:P(n).
+\]
+To identify the kernel, use $c_{2n}=(1/4,3/4)_n/(1/2,1)_n$ and
+\[
+ K_n=(-4)^n c_{2n}^3c_n^3\,\frac{(4n)!(1/2)_n}{(1/2)_{5n}} .
+\]
+Splitting $(1/2)_{5n}$ leaves $1/10,3/10,7/10,9/10$ after cancellation.
+Shifting the first three up by one gives
+\[
+ R_n=\frac{21K_n}{U_n}
+ =\left(-\frac{2^{10}}{5^5}\right)^n
+ \frac{(1/4,3/4)_n^4(1/2)_n}{(1)_n^5(9/10,11/10,13/10,17/10)_n}.
+\]
+Thus $R_nP(n)=105S_n$ and $\sum R_nP(n)=210/\pi^2$.
+Shifting $9/10$ as well would introduce an extra factor $(10n+9)/9$.
+
+\lead{Convergence.} On the left $|b|\le1/3$ and $a\le1$. On the right
+$a\le8/9$, $|a^2b|=4x^4y\le1024/3125$, and $i\ge2j+2$.
+The factor $y^{i-j-1/2}$ ensures decay at one. At zero only the constant
+pair remains and its bracket tends to zero. The absolute integrals are
+bounded by the same beta moments with $|2x-1|\le1$.
+
+\topic{05 \quad S1}{Chow's series for \scalebox{1.55}{\normalsize$1920/\pi^2$}}\label{s1}
+Keep $s=1/2$, put $x=z/(2-z)$, and scale the first period by $1/\sqrt2$.
+Then $\mathcal C=1/\pi^2$ and $D=z(1-z)d/dz$. Write
+\[
+ \sigma=\frac{2-z}{2},\quad a=4z(2-z)(1-z)^2,\quad
+ b=\frac{8z(1-z)}{(2-z)^2},\qquad d_i=\frac{(1/4,1/2,3/4)_i}{(i!)^3}.
+\]
+Use $f_i=\sigma d_i a^i$ and $g_j=c_j^3 b^j$. With $H=1-4z+2z^2$,
+\[
+ D\log a=\frac{2H}{2-z},\quad D\log b=\frac{2-3z}{2-z},
+ \quad D\log\sigma=-\frac{z(1-z)}{2-z}.
+\]
+Inserting these in (1) gives $C_a=(D\log a)/\sigma^2$ and $C_b=D\log b$.
+The endpoint values are $1/2,1$. Since $1-a=H^2$ and
+$1-b=((2-3z)/(2-z))^2$, the two expansions reach $z=1/2$
+with $a=3/4,b=8/9$.
+
+\lead{The cut $(2,1)$.} On the left $b\le8/9$ and $i\le2j+1$.
+On the right $a\le3/4$ and $i\ge2j+2$. Both arguments vanish at the
+outer endpoints and the constant bracket tends to zero.
+Equation (2) gives the integral of
+$n^3C_b(f_{2n}+f_{2n+1})g_n-(2n+2)^3 C_a f_{2n+2}g_n$.
+Here $a^2 b=128z^3(1-z)^5$ peaks at $z=3/8$. Set $k_j=d_{2n+j}/d_{2n}$.
+Using $\sigma\,d\log b=(1/z-1/(2(1-z)))\dd z$ and $a'=8(1-z)H$
+with the ordinary derivative gives
+\begin{align*}
+ \frac{S_n}{128^n d_{2n}c_n^3}
+ &=\int_0^1 z^{3n}(1-z)^{5n}\bigg[
+ n^3\left(\frac1z-\frac1{2(1-z)}\right)\\
+ &\quad+2n^3 k_1(1-z)(4-8z+3z^2)
+ -64(2n+2)^3 k_2 z(1-z)^3H\bigg]\dd z .
+\end{align*}
+The first two terms vanish at $n=0$. For $n\ge1$ reserve one factor
+$z^3(1-z)^5$ to absorb the poles. The remaining powers decay geometrically.
+
+\lead{Three moments.} Put $M_n=(3n)!(5n)!/(8n)!$.
+Divide each integral by $M_n$, replacing $z^i(1-z)^j$ inside the bracket
+by $(3n+1)_i(5n+1)_j/(8n+1)_{i+j+1}$. The three terms give
+\begin{align*}
+ \frac{S_n}{128^n d_{2n}c_n^3 M_n}
+ &=\frac{7n^2}{30}+\frac{n^3(5n+1)[91n(n+1)+22]}{128(2n+1)^4}\\
+ &\quad+\frac{(3n+1)(5n+1)(5n+2)(5n+3)[7n(n+1)+1]}{128(2n+1)^4}\\
+ &=\frac{6671n^3+5278n^2+1185n+90}{1920(2n+1)} .
+\end{align*}
+Call the last numerator $P(n)$. Since $d_i=(4i)!/[4^{4i}(i!)^4]$, we get
+\[
+ R_n=\frac{128^n d_{2n}c_n^3 M_n}{2n+1}
+ =\left(\frac{3^3 5^5}{2^{17}}\right)^n
+ \frac{(1/3,2/3,1/5,2/5,3/5,4/5)_n}{(1)_n^5(3/2)_n}.
+\]
+Indeed both expressions reduce to $(3n)!(5n)!/[2^{15n}(2n+1)!(n!)^6]$.
+Hence $R_nP(n)=1920 S_n$, as required. At $n=0$ the third edge alone
+contributes $3/64$, giving the constant coefficient $90$.
+
+\topic{06 \quad S3}{Reflecting the quarter-period expansion}\label{s3}
+Return to page 3. Keep $f_i(t)=\sigma(t) A_i a(t)^i$, and now set
+$g_j(t)=f_j(1/t)$. The involution interchanges $x$ and $y$ and reverses $D$.
+We therefore have
+\[
+ b=a(1/t),\quad C_b(t)=-C_a(1/t),\quad
+ u=H_{1/4}(y)/\sqrt2,\quad v=H_{1/4}(x)/\sqrt2 .
+\]
+Thus $\mathcal C=1/(4\pi^2)$. Use the diagonal $(1,1)$ and meet at $t=1$.
+On $t\ge1$, $a\le27/125$ and $b\le1$. On $t\le1$ the bounds reverse.
+Both arguments vanish at both outer endpoints, and the constant bracket
+tends to zero. This justifies the two triangular sums.
+
+\lead{Folding the integral.} Let $T_n=(n+1/6)(n+1/2)(n+5/6)$.
+Equation (2) reads
+\[
+ S_n=A_n^2\int_0^\infty (ab)^n\sigma(t)\sigma(1/t)
+ [n^3 C_b-T_n C_a a]\,\frac{dt}{t}.
+\]
+After replacing $t$ by $1/t$ on the lower half, the bracket on $t\ge1$ is
+\[
+ 7n^3+T_n\frac{(8t-1)a+(8-t)b}{1+t}.
+\]
+Set $D_0=(t+4)(1+4t)$ and make the substitution
+\[
+ z=\frac{2(t-1)}{\sqrt{D_0}},\qquad X=1-z^2=\frac{25t}{D_0}.
+\]
+The endpoints become $0$ and $1$. Direct substitution gives
+\[
+ ab=(3/5)^6 X^3,\quad
+ \frac{dz}{X}=\frac{1+t}{\sqrt{D_0}}\frac{dt}{t}
+ =\sigma(t)\sigma(1/t)\frac{dt}{t},\quad
+ \frac{(8t-1)a+(8-t)b}{(1+t)X}=\frac{27}{125}(7-27z^4).
+\]
+Let $m=6n+1$ and $H_n^*=(1/6,1/3,1/2,2/3,5/6)_n/(n!)^5$ as on page 4.
+Splitting triple indices gives $A_n^2/H_n^*=c_{3n}$. Therefore, for
+$R_n=(3/5)^{6n}H_n^*$,
+\[
+ \frac{S_n}{R_n}=c_{3n}\int_0^1 X^{3n}
+ \left[\frac{7n^3}{X}+\frac{m(m+2)(m+4)}{1000}(7-27z^4)\right]\dd z.
+\]
+\lead{Three elementary moments.} Against $c_{3n}X^{3n}\dd z$, the integrals
+of $1,z^4,n^3/X$ are respectively
+\[
+ \frac1m,\qquad\frac3{m(m+2)(m+4)},\qquad\frac{n^2}{6}.
+\]
+Use $\int_0^1 z^{2j}X^k\dd z=\B(j+1/2,k+1)/2$ and omit the last term at zero.
+For absolute convergence, $C_a,C_b,a,b$ are bounded. Folding their absolute
+contributions gives the same measure $X^{3n-1}\dd z$ times at most a
+polynomial in $n$ and a constant times $(3/5)^{6n}$ for $n\ge1$.
+At zero the $n^3$ term is absent and the remaining factors decay at the outer endpoints.
+It follows that
+\[
+ \frac{S_n}{R_n}=\frac{7n^2}6+
+ \frac{7(m+2)(m+4)-81}{1000}=\frac{532n^2+126n+9}{375}.
+\]
+Summing gives $\sum R_n(532n^2+126n+9)=375/(4\pi^2)$.
+
+
+\topic{07 \quad W1.1}{Using the Wronskian itself}\label{w}
+Take $D=xy\,d/dx$, $y=1-x$, $L=D^2-xy/4$.
+For $[f,g]=fDg-gDf$, we have $D[f,g]=fLg-gLf$ and
+$[H_{1/2}(y),H_{1/2}(x)]=1/\pi$ by page 2. Use
+\[
+ a=-\frac{y^2}{4x},\quad b=-\frac{x^2}{4y},\qquad
+ f_i=x^{-1/4}\frac{(1/4)_i^2}{(i!)^2}a^i,\quad
+ g_j=\frac{1+y}{2y^{3/4}}\frac{(3/4)_j^2}{(j!)^2}b^j .
+\]
+In $Lf/f=Dr+r^2-xy/4$ use $r=-y/4-i(1+x)$ for $f_i$ and
+$r=3x/4-xy/(1+y)+j(1+y)$ for $g_j$. This yields
+\[
+ Lf_i=4x[i^2 f_i-(i+1)^2f_{i+1}],\qquad
+ Lg_j=4y[j^2 g_j-(j+1)^2g_{j+1}].
+\]
+Summation gives the stated periods by endpoint uniqueness, now with leading
+multiplier $k^2$. They meet at $x=1/2$. Use $i\le j$ on the left and $i>j$
+on the right. The sign in the bracket makes both edge multipliers positive.
+\[
+ Q(i,j)=\int_0^1 4yj^2 f_i g_j\frac{dx}{xy},\quad
+ T(i,j)=\int_0^1 4xi^2 f_i g_j\frac{dx}{xy},\quad
+ S_n=Q(n,n)+T(n+1,n).
+\]
+\lead{Endpoint convention.} As before $ab=xy/16\le1/64$, and the excess
+index has base of modulus at most $1/8$ on its half. The bracket powers
+at zero and one are $x^{2j-i-1/4}$ and $y^{2i-j-3/4}$, respectively.
+Only $(0,0)$ on the left has a negative exponent. Its expansion has no
+constant term. Integrate first with a cutoff and take the constant term
+after cancellation. Hence $\sum S_n=1/\pi$, with $Q(0,0)=0$ and a finite
+part only in $T(1,0)$. Integration of $d(x^u(1-x)^v)$ shows that the
+usual beta recurrence still holds for $-1<u<0$, $v>0$, since the primitive
+has zero constant term at both ends.
+
+\lead{The two moments.} Write $m=2j-i$, $l=2i-j$, $B_*=\B(3/4,1/4)=\sqrt2\,\pi$ and
+\[
+ h_{ij}=(-1/4)^{i+j}\frac{(1/4)_i^2(3/4)_j^2}{(i!j!)^2}
+ \frac{(3/4)_m(1/4)_l}{(i+j)!}.
+\]
+Use $(3/4)_{-1}=-4$. Splitting $1+y$ and shifting the arguments of
+$\B(m+3/4,l+1/4)$ gives
+\[
+ \frac{Q(i,j)}{B_*h_{ij}}=\frac{2j^2(3i+1/4)}{m-1/4},\qquad
+ \frac{T(i,j)}{B_*h_{ij}}=\frac{2i^2(3i-3/4)}{l-3/4}.
+\]
+In particular $T(1,0)/B_*=9/128$, which includes the endpoint contribution.
+For $n\ge1$ these are ordinary integrals of fixed sign on each edge,
+bounded by polynomial multiples of $64^{-n}$. Adding the two ratios with
+$h_{n+1,n}/h_{nn}=-(n+1/4)^3(n+5/4)/[4(n+1)^2(n-1/4)(2n+1)]$ gives
+\[
+ S_n=\frac{B_*}{128}\frac{(1/4,3/4)_n^3}{64^n(1)_n^5(3/2)_n}
+ (1344n^3+944n^2+156n+9).
+\]
+Here the displayed kernel is $h_{nn}/(2n+1)$. Thus the sum without $B_*/128$ equals $64\sqrt2/\pi^2$.
+
+\topic{08 \quad S7}{A square-root branch at the endpoint}\label{s7}
+Here $D=x\,d/dx$, $y=1-x$, $L=D^3-x(D+1/2)^3$. Take
+\[
+ h=\sum_{j\ge0}h_j=\sum_{j\ge0}c_j^3 x^j,\quad
+ f=\sum_{i\ge0}f_i=\sqrt{y/x}\sum_{i\ge0}
+ \frac{(1/2)_i^3}{i!(3/4,5/4)_i}a^i,\quad a=-\frac{y^2}{4x}.
+\]
+Set $p_i=i(i^2-1/16)$ and $\gamma=-4x(1+x)/y^2$. Substitution of
+$Df_i/f_i=-1/(2y)-i(1+x)/y$ and the coefficient ratios gives
+\[
+ Lf_i=\gamma(p_i f_i-p_{i+1} f_{i+1}),\qquad
+ Lh_j=j^3h_j-(j+1)^3h_{j+1}.
+\]
+The sums meet at $1/2$. The same pairing also uses the continuation of $h$
+up to $x=1$. The product rule gives $DG(f,h)=hLf+fLh$ for
+\[
+ G(f,h)=(yD^2 f-\tfrac{x}{2}Df-\tfrac{x}{4}f)h
+ +(-yDf-\tfrac{x}{2}f)Dh+yfD^2h .
+\]
+\lead{The constant.} We have $h=O(1)$ and
+$j c_j^3=c_j/\pi+O(j^{-3/2})$ by Stirling. Thus $Dh=y^{-1/2}/\pi+O(1)$
+and $D^2h=x y^{-3/2}/(2\pi)+O(y^{-1/2})$ by the binomial series,
+since the differentiated error has coefficients $O(j^{-1/2})$.
+With $f=\sqrt y(1+O(y))$ analytic after removing $\sqrt y$, the first
+two multipliers in $G$ are $O(\sqrt y)$ and $O(y^{3/2})$.
+The last term therefore gives $G(f,h)=1/(2\pi)$.
+
+\lead{Cut $j=2i$.} Use $2i\le j$ on the left and $2i>j$ on the right.
+As $\gamma a=1+x$, the two columns and the row give the density
+\[
+ J_n=(2n)^3 f_nh_{2n}-(n+1/2)^3(1+x)f_n(h_{2n}+h_{2n+1}).
+\]
+Now $|a|x^2=xy^2/4\le1/27$ and the excess bases are bounded by $1/2$
+on the left and $1/8$ on the right. At one, $i\ge1$ makes the bracket
+$O(\sqrt y)$ after differentiation. At zero the left sum is
+$G(f_0,h_0)+O(\sqrt x)=x^{-1/2}/4+O(\sqrt x)$.
+This cancels the divergence of $J_0\,dx/x$, since
+$J_0=-(1+x)f_0(1+x/8)/8$. Thus $S_n=\int_0^1 J_n\,dx/x$ with the
+constant-term convention of page 8 satisfies $\sum S_n=1/(2\pi)$.
+
+\lead{Reduction.} Put $E_k=\int f_n h_{2n+k}\,dx/x$ over $(0,1)$.
+The beta factor is $\B(n+k-1/2,2n+3/2)$. Thus
+\[
+ E_0=-\pi\left(-\frac1{27}\right)^n
+ \frac{(1/4,3/4)_n^3(-1/2)_n}{(1)_n^5(1/3,2/3)_n},\quad
+ \frac{E_1}{E_0}=\left(\frac{2n+1/2}{2n+1}\right)^3\frac{n-1/2}{3n+1}.
+\]
+A factor $1+x$ multiplies $E_k$ by $1+(n+k-1/2)/(3n+k+1)$.
+Hence $S_n/E_0=(2n-1)P(n)/[256(3n+1)(3n+2)]$ with
+\[
+ P(n)=7168n^4+8832n^3+3376n^2+492n+27 .
+\]
+At $n=0$ we have $E_0=-\pi$ and $S_0=27\pi/512$.
+The positive-index absolute moments decay geometrically. Using
+$(2n-1)(-1/2)_n=-(1/2)_n$ gives
+\[
+ \sum_{n\ge0}\left(-\frac1{27}\right)^n
+ \frac{(1/4,3/4)_n^3(1/2)_n}{(1)_n^5(4/3,5/3)_n}P(n)
+ =\frac{512}{\pi}\sum S_n=\frac{256}{\pi^2}.
+\]
+
+\topic{09 \quad D1}{A finite path identity for the paired coefficients}\label{d}
+Here the two periods enter through the limit of their coefficients. From page 2,
+\[
+ \lim_{N\to\infty} N^2 a_{1/2}(N)a_{1/4}(N)=W_{1/2}W_{1/4}.
+\]
+As $a_{1/2}(N)=c_N^2$, $a_{1/4}(N)=c_N c_{2N}$ and
+$c_{2N}/c_N\to1/\sqrt2$, we get
+$\lim N^2 c_N^4=\sqrt2 W_{1/2}W_{1/4}=1/\pi^2$.
+We derive the required acceleration directly by comparing two lattice paths.
+
+\lead{Local identity.} For $i,j\ge0$ set $k=i+j$ and
+\[
+ X_i=i(i+1/2),\qquad
+ B_{ij}=\frac{(1/2)_i^3(1/2)_j^3(1/2)_k}{i!\,j!\,(k!)^3}.
+\]
+Assign the cost $(X_k-X_i)B_{ij}$ to the step $(i,j)\to(i+1,j)$ and
+$(X_k-X_j)B_{ij}$ to the step $(i,j)\to(i,j+1)$.
+The total is unchanged when a horizontal and a vertical step are exchanged.
+Indeed this says
+\[
+ (X_{k+1}-X_j)B_{i+1,j}-(X_{k+1}-X_i)B_{i,j+1}=(X_i-X_j)B_{ij}.
+\]
+Divide by $B_{ij}$ and use
+$B_{i+1,j}/B_{ij}=(i+1/2)^3(k+1/2)/[(i+1)(k+1)^3]$ and its reflection.
+After cancellation the identity reduces to
+\[
+ (i+1/2)^3(k+j+3/2)-(j+1/2)^3(k+i+3/2)
+ =(i-j)(k+1)^3,
+\]
+which follows by expansion. Repeated exchanges connect any two monotone
+paths from $(0,0)$ to $(N,N)$.
+
+\lead{The outer path.} Go horizontally to $(N,0)$ at zero cost, then vertically.
+The first vertical step contributes $X_N B_{N0}=X_N c_N^4\to1/\pi^2$.
+For $1\le j<N$,
+\[
+ \frac{B_{Nj}}{B_{N0}}=
+ \frac{(1/2)_j^3(N+1/2)_j}{j!(N+1)_j^3}
+ \le\left(\frac{j!}{(N+1)_j}\right)^2\le\frac1{(N+1)^2}.
+\]
+Since $X_{N+j}-X_j=O(N^2)$, the remaining cost is $O(N c_N^4)=O(1/N)$.
+
+\lead{The alternating path.} At $(n,n)$ take one horizontal and then one
+vertical step. On dividing by $B_{nn}$ their combined cost is
+\[
+ n(3n+\tfrac12)+\frac{(3n+\tfrac32)(2n+\tfrac12)}8
+ =\frac{120n^2+34n+3}{32}.
+\]
+Here the second step uses the first ratio below, and duplication gives the second.
+\[
+ \frac{B_{n+1,n}}{B_{nn}}=\frac{2n+1/2}{8(n+1)},\qquad
+ B_{nn}=\frac{(1/4,3/4)_n(1/2)_n^3}{16^n(n!)^5}.
+\]
+Equating the finite path sums and taking $N\to\infty$ proves
+\[
+ \boxed{\displaystyle
+ \sum_{n\ge0}\frac{(1/4,3/4)_n(1/2)_n^3}{16^n(n!)^5}
+ (120n^2+34n+3)=\frac{32}{\pi^2}.}
+\]
+\end{document}
