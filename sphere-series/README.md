@@ -6,6 +6,8 @@ Each proof evaluates a torus integral twice. The degree is an integer. In Chow V
 
 Start with [Chow III](papers/c360.pdf) for a trigonometric example in which all sixteen local degrees are positive. For the proof without a matrix factorization, go directly to [Guillera's negative sextic series](papers/g80.pdf).
 
+For a related example on the two-sphere, see [N08 and N09](../period-pairing/sphere-degree/). There a pair of hypergeometric periods supplies the coefficient of the area form, and the equatorial winding numbers give the degrees.
+
 ## Papers
 
 Here $q$ is the limiting ratio of consecutive summands, including its sign. The degree belongs to the particular map used in the linked proof. Every standalone TeX file includes its own definitions and references.

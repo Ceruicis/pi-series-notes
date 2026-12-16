@@ -1,0 +1,492 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\definecolor{ink}{RGB}{22,56,76}
+\definecolor{sea}{RGB}{0,100,92}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,
+  pdftitle={Sphere degree and period pairing for two series for 1/pi squared}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.065}
+\raggedbottom
+\newcommand{\dd}{\mathrm d}
+\newcommand{\T}{\mathbb T}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\N}{\mathbf n}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Wr}{\mathcal W}
+\newcommand{\lead}[1]{\textbf{\color{sea}#1}\enspace}
+\newcommand{\topic}[2]{\clearpage\pdfbookmark[1]{#2}{part#1}%
+  {\color{sea}\sffamily\bfseries #1}\quad{\color{ink}\LARGE\bfseries #2}\par\smallskip}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\wind}{wind}
+\makeatletter
+\def\ps@notes{\def\@oddhead{\small\sffamily\bfseries\color{sea}SPHERE DEGREE AND PERIOD PAIRING\hfill N08 AND N09}\let\@evenhead\@oddhead
+\def\@oddfoot{\small\sffamily\color{ink}Ramanujan-type series\hfill\thepage}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{notes}
+\begin{document}
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\thispagestyle{plain}
+\pdfbookmark[1]{Two series and one degree calculation}{start}
+{\sffamily\bfseries\color{sea}N08 AND N09 \quad / \quad TWO SERIES FOR $1/\pi^2$}\par
+\medskip
+{\color{ink}\huge\bfseries Sphere degree and period pairing}\par
+\medskip
+A plane curve winds three times around one end of a diameter and twice around the
+other. The difference gives the degree of a map to the two-sphere. A pairing of
+Gauss periods tells us how much each signed preimage contributes to an integral.
+Expanding that integral on two sheets gives the following pair of sums.
+
+\lead{Theorem.} Write $(v)_k=\prod_{j=0}^{k-1}(v+j)$, with $(v)_0=1$. Define
+\[
+\begin{aligned}
+ P_1(n)&=4043160n^3+2748768n^2+402864n+20160,\\
+ P_{1/2}(n)&=4043160n^3+2564988n^2+294126n+10395,\\
+ S_\lambda&=\sum_{n\ge0}\frac{(n+\lambda)_{6n}\,P_\lambda(n)}
+ {(2n+1)!(n!)^4\,13^{7n}}\qquad (\lambda=1,\tfrac12).
+\end{aligned}
+\]
+Then, with $b_1=199927$ and $b_{1/2}=28561\sqrt{13}$,
+\[
+ \boxed{\displaystyle
+  \text{N08}\quad S_1=\frac{199927}{\pi^2},\qquad
+  \text{N09}\quad S_{1/2}=\frac{28561\sqrt{13}}{\pi^2}.}
+\]
+The rising factorials are $(7n)!/n!$ and $(1/2)_{7n}/(1/2)_n$, respectively.
+In both cases the ratio of consecutive terms tends to $7^7/(4\cdot13^7)<1$.
+The upper parameters in the formula list follow by splitting
+$(\lambda)_{7n}/(\lambda)_n$ into seven residue classes and cancelling
+$(\lambda)_n$. This leaves the six nonzero sevenths for N08 and the six
+odd fourteenths other than $1/2$ for N09.
+
+\lead{The map.} Orient each torus $\T_\ve$ by $(\beta,\gamma)$, with both angles
+taken modulo $2\pi$. Set
+\[
+ a=\ve\sqrt{13-8e^{\ii\beta}},\qquad T=(a-2)^3-3(a-2),\qquad
+ Z=T^2-2,\qquad \ve=\pm1 .
+\]
+Use the principal square root. The unit vector pointing from the circle
+$(2\cos\gamma,0,-2\sin\gamma)$ to the curve $(\Re Z,\Im Z,0)$ defines the map
+\[
+ \N_\ve=\frac{(\Re Z-2\cos\gamma,\ \Im Z,\ 2\sin\gamma)}
+ {\sqrt{|Z-2\cos\gamma|^2+4\sin^2\gamma}} .
+\]
+Give $S^2$ the outward orientation and put $d_\ve=\deg\N_\ve$. The identity we prove is
+\[
+ \boxed{\displaystyle\frac{\pi^2 S_\lambda}{b_\lambda}
+       =d_++(-1)^{2\lambda}d_-.} \tag{1}
+\]
+\lead{The count.} The equator occurs at $\gamma=0,\pi$. The horizontal components
+$Z-2,Z+2$ never vanish there, by the factorization below. The inverse image of
+the northern hemisphere is the strip $0\le\gamma\le\pi$. Its boundary runs in
+increasing $\beta$ at $0$ and decreasing $\beta$ at $\pi$. Taking the degree on
+this boundary gives
+\[
+ d_\ve=\wind_\beta\frac{Z-2}{Z+2}
+ =\wind_\beta\frac{a(a-4)(a-1)^2(a-3)^2}{(a-2)^2(a^2-4a+1)^2}.
+\]
+Both $a$-contours are positively oriented. The positive interior meets the real
+axis in $(\sqrt5,\sqrt{21})$. It contains a double zero at $3$, a simple zero
+at $4$ and a double pole at $2+\sqrt3$. The negative interior contains none.
+Thus $d_+=3-2=1$ and $d_-=0$.
+
+\topic{02}{A deformation that fixes the equator}
+Let $\omega$ be the area form of the unit sphere. The signed area density
+$J_\ve$ of the original map is explicit. Writing $Z_\beta=\partial_\beta Z$,
+the scalar triple product gives
+\[
+ \N_\ve^*\omega=J_\ve\,\dd\beta\wedge\dd\gamma,\qquad
+ J_\ve=\frac{2\cos\gamma\,\Im(\overline Z Z_\beta)-4\Im Z_\beta}
+ {(|Z|^2+4-4\cos\gamma\,\Re Z)^{3/2}} .
+\]
+We deform the map to make its polar preimages accessible to a product of two
+hypergeometric functions. Put
+\[
+\begin{gathered}
+ A=a^2-13,\qquad B=aA^3,\qquad t=108/B,\qquad C=1-tZ/2,\\
+ r=te^{\ii\gamma},\quad s=te^{-\ii\gamma},\quad
+ x=\sqrt{1-r},\quad y=\sqrt{1-s},\qquad \Phi=xy-C.
+\end{gathered}
+\]
+We have $|r|=|s|\le108/(512\sqrt5)<1/10$. Use the principal roots. Replace
+the horizontal component of the unnormalized vector by linear interpolation from
+\[
+ F=Z-2\cos\gamma=\frac2t(1-t\cos\gamma-C)
+ \qquad\text{to}\qquad \Psi=\frac{2\Phi}{t}.
+\]
+The two agree at $\gamma=0,\pi$, where $r=s$. Elsewhere the height $2\sin\gamma$
+is nonzero. Normalizing the interpolated vector gives a smooth homotopy
+$\mathbf N_v$ from $\N_\ve$ to $\widetilde{\N}$, for $0\le v\le1$. We suppress
+the sheet index on the deformed map.
+
+\lead{Which points lie over the poles?} Squaring introduces a second factor. Set
+\[
+ H=\frac{1+t^2-C^2}{2t},\qquad (xy-C)(xy+C)=2t(H-\cos\gamma).
+\]
+Direct factorization gives
+\[
+\begin{aligned}
+ 2A^3(H-1)&=(a-4)^2(a-3)^2(a-1)^2(a^2-11a+27)(a^2-6a-1)^2,\\
+ 2A^3(H+1)&=(a-7)^2(a-5)^2(a-2)^2(a^2-4a+1)^2(a^2-3a-1).
+\end{aligned}\tag{2}
+\]
+The distinct roots fall into two increasing rows.
+\[
+\begin{gathered}
+ (3-\sqrt{13})/2,\quad 3-\sqrt{10},\quad 2-\sqrt3,\quad 1,\quad 2,\quad 3,\quad (3+\sqrt{13})/2,\\
+ (11-\sqrt{13})/2,\quad 2+\sqrt3,\quad 4,\quad 5,\quad 3+\sqrt{10},\quad 7,\quad (11+\sqrt{13})/2 .
+\end{gathered}
+\]
+On each row $H$ alternates between $1$ and $-1$ with no intervening pole.
+For $-1<w<1$, each of the twelve gaps contains a root of $H=w$.
+Clearing denominators gives degree twelve, so all roots are real and simple.
+Equation (2) excludes any further endpoint values inside the gaps. Hence these
+gaps constitute $H^{-1}((-1,1))$.
+
+Of the four real points $\pm\sqrt5,\pm\sqrt{21}$ on the contours, only
+$\sqrt5\in(2,3)$ and $\sqrt{21}\in(4,5)$ occur. At each there are two opposite
+angles with $\sin\gamma\ne0$. Since $xy=|x|^2$ there and
+$C(\sqrt5)>0>C(\sqrt{21})$, the first pair lies on $\Phi=0$ and the second on
+$xy+C=0$. Both intersections are transverse since $H'\ne0$ and $a_\beta$
+is nonzero and purely imaginary.
+
+\lead{The area correction.} Differentiating the pullback in $v$ and using $\dd\omega=0$ gives
+\[
+ \widetilde{\N}^{\,*}\omega-\N_\ve^*\omega=\dd\Xi,\qquad
+ \Xi=\int_0^1\det(\mathbf N_v,\partial_v\mathbf N_v,\dd\mathbf N_v)\,\dd v .
+\]
+Here $\dd$ acts only on the torus variables. We will use this identity on the last page.
+
+\topic{03}{The period pairing on the polar curve}
+Use $a,r$ as local complex coordinates and set $s=t^2/r$. The equation for
+either factor on page 2 to vanish is
+\[
+ r^2-2tHr+t^2=0 .
+\]
+We need a bilinear expression that is constant along this curve for \emph{every}
+pair of local solutions of one differential equation. This will make a pole
+disappear upon differentiation.
+
+\lead{The two roots.} Splitting the discriminant using (2) suggests the following
+square roots and rational factors.
+\[
+\begin{gathered}
+ h^2=a(a-4),\qquad z^2=W=(a^2-11a+27)(a^2-3a-1),\\
+ p=\frac{(a-7)(a-5)(a^2-6a-1)}B,\qquad
+ q=\frac{27(a-3)(a-1)T}B,\\
+ X=h(pz-q),\qquad Y=h(pz+q),\qquad R=1-X^2,\qquad S=1-Y^2.
+\end{gathered}
+\]
+Multiplication gives
+\[
+ XY=C,\qquad RS=t^2,\qquad R+S=2tH,\qquad R-S=4h^2pqz .
+\]
+Thus $R,S$ are the two roots. They are distinct along both contours because
+the zeros of $h,p,q,W$ are real and miss the four real contour points.
+Changing $z$ to $-z$ interchanges the roots.
+
+\lead{The periods.} Let $\theta_v=v\,\partial_v$ and take the solution analytic at $1$ with $K(1)=1$, namely
+\[
+ K(X)={}_2F_1\left(\tfrac13,\tfrac23;1;\tfrac{1-X}{2}\right),
+ \qquad \big((1-X^2)K'(X)\big)'=\tfrac29 K(X).
+\]
+Euler's integral defines a single branch for $\Re X>-1$. Substitution in the equation
+and normalization at zero give
+\[
+ D(r)=K(x)={}_2F_1(\tfrac16,\tfrac13;1;r),\qquad
+ E(s)=K(y)/y={}_2F_1(\tfrac56,\tfrac23;1;s).
+\]
+Each Gauss series is itself a circle average. Indeed for $|r|<|w|<1$,
+\[
+ {}_2F_1(u,v;1;r)=\sum_{j\ge0}\frac{(u)_j(v)_j}{(j!)^2}r^j
+ = [w^0](1-w)^{-u}(1-r/w)^{-v}.
+\]
+
+\lead{Choosing the coefficients.} For any two local solutions $f,g$ of the equation for $K$, try
+\[
+ L(f,g)=mR f'(X)g(Y)-\mu S f(X)g'(Y)+c f(X)g(Y).
+\]
+Here $f',g'$ differentiate the arguments, while primes on algebraic functions
+denote $\dd/\dd a$. Cancellation of $f'(X)g'(Y)$ in $\dd L/\dd a$ requires
+$mRY'=\mu SX'$. Factoring a common term out of $X'/R$ and $Y'/S$ leads to
+\[
+ M=7a^2-36a+35,\quad m=\frac{M-6z}A,\quad
+ \mu=\frac{M+6z}A,\quad c=\frac{12h(a^2-7a+13)}{A^2}.
+\]
+We have $m\mu=13$. Differentiating with $2hh'=2a-4$, $2zz'=W'$ and reducing
+by the two quadratic relations gives
+\[
+ \begin{gathered}
+ \frac{X'}R=\frac{Am}{2hz},\qquad \frac{Y'}S=\frac{A\mu}{2hz},\\
+ m'=-c\,\frac{X'}R,\qquad \mu'=c\,\frac{Y'}S,\qquad
+ c'=\tfrac29(\mu Y'-mX').
+ \end{gathered}\tag{3}
+\]
+After using the equation for $K$, the remaining coefficients in $\dd L/\dd a$
+are $m'R+cX'$, $-\mu'S+cY'$ and $c'+2(mX'-\mu Y')/9$. All vanish by (3).
+This proves the required constancy.
+
+\topic{04}{Differentiating a logarithmic form}
+On the polar curve write $D(R)=f(X)$ and $E(S)=g(Y)/Y$ locally. For instance,
+$\theta_S E=-Sg'(Y)/(2Y^2)+Sg(Y)/(2Y^3)$. Express $L$ in these coordinates,
+then let the functions and their derivatives vary off the curve, keeping
+the algebraic coefficients fixed at $R,S$. This gives
+\[
+ \mathcal B=(cY-\mu S)DE-2mC(\theta_rD)E+2\mu Y^2D(\theta_sE).
+ \tag{4}
+\]
+Here $D=D(r)$ and $E=E(s)$ are the normalized periods from page 3. For the
+differentiation argument we may equally use arbitrary local solutions of their
+respective equations.
+
+\lead{The form.} On each branch put $u=r/R$, so $s=S/u$. Write $\sum_z$ for
+the sum over the two roots of $z^2=W$. Set
+\[
+ \alpha=\sum_z\mathcal B\,\dd\log(1-u),\qquad
+ I_\ve=\frac1{(2\pi\ii)^2}\int_{\T_\ve}\dd\alpha .
+\]
+Changing $z$ to $-z$ permutes the summands and $h$ enters only through $h^2$.
+Thus $\alpha$ is single-valued off its poles. The integral uses the smooth
+extension of its exterior derivative, which we now compute.
+
+\lead{Why the pole disappears.} Since $\dd a\wedge\dd\log u=\dd a\wedge\dd\log r$,
+the coefficient of this two-form in the derivative of one summand is
+\[
+ \frac{u}{u-1}\left.\frac{\partial\mathcal B}{\partial a}\right|_u .
+\]
+At fixed $u$ the derivatives on $D,E$ act by $\ell\theta_r,k\theta_s$, with
+$\ell=R'/R$ and $k=S'/S$. Reduce the second derivatives using
+\[
+ \theta_r^2D=\frac r{1-r}\left(\tfrac1{18}+\tfrac12\theta_r\right)D,\qquad
+ \theta_s^2E=\frac s{1-s}\left(\tfrac59+\tfrac32\theta_s\right)E .
+\]
+Collect the four products of $D,\theta_rD$ with $E,\theta_sE$ in the partial
+derivative of $\mathcal B$. At $u=1$ every coefficient vanishes. Indeed, the
+derivative there is $\dd L/\dd a=0$ for arbitrary initial data at ordinary
+points. This is an identity of algebraic coefficients, so it requires no
+continuation of the normalized periods to a distant root.
+
+Subtract each coefficient's value at $u=1$. Only the two rational factors in
+the second derivatives vary with $u$, and
+\[
+ \begin{aligned}
+ \frac{u}{u-1}\left(\frac r{1-r}-\frac R{1-R}\right)
+     &=\frac{r}{(1-r)(1-R)},\\
+ \frac{u}{u-1}\left(\frac s{1-s}-\frac S{1-S}\right)
+     &=-\frac{S}{(1-s)(1-S)} .
+ \end{aligned}
+\]
+Substituting $\ell=-2XX'/R$ and $k=-2YY'/S$ gives the promised smooth form
+\[
+ \dd\alpha=\sum_z4Y\left[m\frac{X'}R(\theta_r^2D)E+
+ \mu Y'D(\theta_s+\tfrac56)(\theta_s+\tfrac23)E\right]
+ \dd a\wedge\frac{\dd r}r . \tag{5}
+\]
+The expression extends by continuity across $XY=0$ as well.
+
+\lead{Taking the diagonal.} On the torus, $\dd a\wedge\dd r/r=\ii\,\dd a\wedge\dd\gamma$.
+Uniform absolute convergence of the series and their derivatives permits
+termwise averaging in $\gamma$. This leaves $r^ns^n=t^{2n}$ and replaces each
+Euler operator by $n$. Splitting $(6n)!$ into residue classes gives
+\[
+ \frac{(1/6)_n(1/3)_n(5/6)_n(2/3)_n}{(n!)^4}\,t^{2n}
+ =\frac{(6n)!}{(2n)!(n!)^4B^{2n}} .
+\]
+
+\topic{05}{Two cubic weights from one diagonal}
+Put $F_n=(6n)!/((2n)!(n!)^4)$ and $G_n=(n+5/6)(n+2/3)$. The coefficient
+in (5) after the diagonal extraction is $F_n Q(a,n)/B^{2n+2}$, where
+\[
+ Q(a,n)=B^2\sum_z4Y\left[m\frac{X'}R\,n^2+\mu Y'G_n\right]
+       =\sum_{j=0}^{13}c_j(n)a^j .
+\]
+To compute the $c_j$, take the trace over the two branches.
+Set $U=B(pz+q)$ and let $[z]$ take the linear coefficient of the remainder
+modulo $z^2-W$. Inserting (3) and adding the branches gives
+\[
+ Q=\frac4{AB}[z]\left\{U\left[(M-6z)^2 B^2 n^2+
+ (M+6z)^2(B^2-h^2U^2)G_n\right]\right\}. \tag{6}
+\]
+After reduction the numerator is divisible by $AB$. The quotient has
+degree thirteen in $a$, with $c_{13}=340n^2$ and $\deg_n c_j\le2$.
+
+\lead{The two sheets.} The only possible pole inside either $a$-contour
+is $a=\ve\sqrt{13}$. The remaining normalized contour integral therefore gives
+\[
+ I_\ve=\sum_{n\ge0}F_n\sum_{j=0}^{13}c_j(n)
+ \Res_{a=\ve\sqrt{13}}\frac{a^{j-2n-2}\,\dd a}{(a^2-13)^{6n+6}} .
+\]
+Set $v=13-a^2$. Since $\dd a=-\dd v/(2a)$, the binomial expansion gives each residue as
+\[
+ -\frac{\ve^{j-3}}2\,
+ \frac{(n+(3-j)/2)_{6n+5}}{(6n+5)!\,13^{7n+5+(3-j)/2}} .
+\]
+Odd $j$ contribute with the same sign on both sheets. Even $j$ change sign.
+This is where the two series separate.
+
+\lead{The finite calculation.} For odd $j$ take $\lambda=1$ and for even $j$
+take $\lambda=1/2$. Let $l=\lambda+(j-3)/2$. For $n\ge1$ split the rising
+factorial as
+\[
+ \frac{(n+(3-j)/2)_{6n+5}}{(n+\lambda)_{6n}}
+ =(n+\lambda-l)_l(7n+\lambda)_{5-l},\qquad (v)_{-1}=\frac1{v-1}.
+\]
+For $n=0$ the same splitting works except at $j=13$. That original residue
+has multiplier $c_{13}(0)=0$. In the split expression one must multiply by
+$340n^2$ and cancel $7n$ \emph{before} setting $n=0$, again giving zero.
+
+For either parity the seven corresponding values of $j$ give
+\[
+ (2n+1)\sum_j 13^l c_j(n)(n+\lambda-l)_l(7n+\lambda)_{5-l}
+ =\frac{3\cdot13^{5+\lambda}}{b_\lambda}(6n+1)_5 P_\lambda(n). \tag{7}
+\]
+To check this polynomial identity, cancel the $j=0$ denominator $n+1/2$
+against $2n+1$. Each side has degree at most eight. Substitution of (6) and
+comparison of coefficients, or evaluation at $n=1,\ldots,9$, gives (7)
+with factors $507/7$ and $39$, respectively. The accompanying script checks
+both polynomial identities exactly.
+
+Combining (7) with the residues and $F_n$ now gives the real number
+\[
+ \boxed{\displaystyle I_\ve=-\frac32
+ \left(\frac{S_1}{b_1}+\ve\frac{S_{1/2}}{b_{1/2}}\right).} \tag{8}
+\]
+
+\topic{06}{Reflection leaves just two singularities}
+We now evaluate $I_\ve$ by the sphere map. The four points found on page 2
+lie over two different factors. Only one factor corresponds to the poles
+of $\widetilde{\N}$. The reflection $\iota(\beta,\gamma)=(\beta,-\gamma)$
+exchanges $r,s$ and reverses orientation. Consequently
+\[
+ \alpha_o=\tfrac12(\alpha-\iota^*\alpha),\qquad
+ \int_{\T_\ve}\dd\alpha_o=\int_{\T_\ve}\dd\alpha .
+\]
+As before, these integrals use the smooth extensions of the derivatives.
+
+\lead{The logarithmic coefficients.} At any of the four points choose $z$ so
+that $R=r,\ S=s$, then choose $h$ so that $X=x$. We have $Y=\eta y$ with
+$\eta=xy/C=\pm1$. On $r=R$ the logarithmic coefficient in (4) becomes
+\[
+ L_\eta=\eta mR K'(x)K(y)-\mu S K(x)K'(y)+\eta cK(x)K(y).
+\]
+This is the constant pairing $L$ with $f(X)=K(X)$ and $g(Y)=\eta K(\eta Y)$.
+Thus $\mathcal B-L_\eta$ vanishes along the local divisor $u=1$. It is
+divisible by $1-u$ there, so $\alpha$ differs from $L_\eta\,\dd\log(1-u)$
+by a smooth form.
+
+At the reflected point use $z\mapsto-z$ and $h\mapsto-\eta h$. These choices
+interchange $m,\mu$ and replace $c$ by $-\eta c$. The new coefficient is
+$-\eta L_\eta$. The logarithmic differentials differ by a smooth form because
+$1-s/S=-(1-u)/u$. The coefficient in $\alpha_o$ is therefore
+\[
+ \frac{1+\eta}{2}L_\eta .
+\]
+Both points on $xy+C=0$ disappear. At either point on $\Phi=0$, the identity
+\[
+ \Phi(xy+C)=-\frac{(r-R)(r-S)}r
+\]
+lets us replace $\dd\log(1-u)$ by $\dd\log\Phi$ modulo a smooth form.
+Write $L_+$ for the northern coefficient. The southern one is $-L_+$.
+
+\lead{Moving the evaluation to an endpoint.} On $0<a\le\sqrt5$ choose
+$h=\ii\sqrt{a(4-a)}$ and $z=-\ii\sqrt{-W}$. Here $W<0$ and $p>0$, so
+\[
+ X=\sqrt{a(4-a)}(p\sqrt{-W}-\ii q),\qquad
+ Y=\overline X,\qquad \Re X>0,\qquad \mu=\overline m .
+\]
+At $a=\sqrt5$ we have $t<0$ and $q<0$. Hence $\Im X>0$ and $\Im R<0$,
+which selects $\sin\gamma>0$ since $R=te^{\ii\gamma}$. Along the whole path
+$K$ stays on its branch in the right half-plane. The pairing on page 3 is constant,
+so we may compute the coefficient by letting $a\to0^+$ in
+\[
+ L_+=2\ii\Im\!\left[m(1-X^2)K'(X)\overline{K(X)}\right]+c|K(X)|^2 . \tag{9}
+\]
+Write $X=\rho e^{-\ii\varphi}$. Since $ap\to35/13^3$, $aq\to162/13^3$
+and $z\to-3\ii\sqrt3$, we have
+\[
+ \sqrt a\,X\longrightarrow\frac{2(105\sqrt3-162\ii)}{13^3},\qquad
+ m\longrightarrow-\frac{35+18\ii\sqrt3}{13}.
+\]
+Thus $\rho\asymp a^{-1/2}$, $\varphi=\varphi_0+O(a)$ and
+$m=-\sqrt{13}\,e^{\ii\varphi_0}+O(a)$, where
+\[
+ 0<\varphi_0<\pi/2,\qquad
+ e^{\ii\varphi_0}=\frac{35+18\ii\sqrt3}{13\sqrt{13}}
+ =\left(\frac{7+\ii\sqrt3}{2\sqrt{13}}\right)^3 .
+\]
+
+\topic{07}{From the Wronskian to the area form}
+The exponents of the equation for $K$ at infinity are $1/3,2/3$.
+They differ by a noninteger, and each Frobenius series proceeds in powers of
+$X^{-2}$. With principal powers, uniformly for $|\arg X|\le\pi/2$,
+\[
+ K(X)=U_0X^{-1/3}+V_0X^{-2/3}+O(|X|^{-7/3}),\qquad U_0,V_0\in\mathbb R .
+\]
+This expansion may be differentiated termwise. Only the product $U_0V_0$
+is needed. In $|\Re X|<1$, both solutions below are analytic. Their equation
+makes the weighted Wronskian constant, and evaluation at $X=\ii\rho\to\ii\infty$
+gives
+\[
+ \Wr=(1-X^2)\left(K(X)\frac{\dd}{\dd X}K(-X)-K'(X)K(-X)\right)
+ =-\tfrac13 U_0V_0 .
+\]
+
+\lead{The complementary periods.} To make the normalization explicit, write
+$H_s(w)={}_2F_1(s,1-s;1;w)$ and $\delta=w(1-w)\dd/\dd w$. For $s=1/3$
+and $w=(1-X)/2$ the same constant is
+\[
+ \Wr=2W_{1/3},\qquad
+ W_s=H_s(1-w)\,\delta H_s(w)-H_s(w)\,\delta H_s(1-w).
+\]
+The operator $\delta$ acts on the entire composite function. This is the
+pairing used in \emph{Nine series for $1/\pi^2$}, page 2. For completeness,
+Stirling's formula and gamma reflection give
+\[
+ [w^j]H_s(w)=\frac{\sin(\pi s)}{\pi j}+O(j^{-2}),\qquad 0<s<1 .
+\]
+As $w\uparrow1$, multiplying the differentiated series by $w(1-w)$ gives
+$\delta H_s(w)\to\sin(\pi s)/\pi$. The error is $O((1-w)|\log(1-w)|)$.
+Since $H_s(w)=O(1+|\log(1-w)|)$ and $\delta H_s(1-w)=O(1-w)$,
+we obtain $\Wr=2\sin(\pi/3)/\pi=\sqrt3/\pi$.
+
+\lead{The northern coefficient.} The expansion at infinity gives
+\[
+ (1-X^2)K'(X)\overline{K(X)}
+ =\tfrac13\left[U_0^2\rho^{1/3}e^{-\ii\varphi}
+ +U_0V_0(e^{-4\ii\varphi/3}+2e^{-2\ii\varphi/3})\right]+o(1).
+\]
+The leading term contributes nothing in the limit in (9), since
+$\Im(me^{-\ii\varphi})=O(a)$. Also $c=O(\sqrt a)$. Using the cube on
+page 6, $\sin(\varphi_0/3)=\sqrt3/(2\sqrt{13})$, so
+\[
+ L_+=-\tfrac{2\ii}3 U_0V_0\sqrt{13}\sin(\varphi_0/3)
+ =\ii\sqrt3\,\Wr=\frac{3\ii}{\pi}.
+\]
+
+\lead{The exact correction.} Let $\widetilde n_3$ be the height of
+$\widetilde{\N}$. The singular parts of $\Re\alpha_o$ at the north and
+south poles are $\mp(3/\pi)\dd\arg\Phi$. It follows that
+\[
+ \Lambda=\Re\alpha_o+\frac3\pi\left(\widetilde n_3\,\dd\arg\Psi+\Xi\right)
+\]
+is smooth everywhere. Indeed $\widetilde n_3\mp1$ is a smooth multiple of
+$|\Phi|^2$ near the respective poles. This cancels the denominator in
+$\dd\arg\Phi=\Im(\overline\Phi\,\dd\Phi)/|\Phi|^2$, and
+$\dd\arg\Psi-\dd\arg\Phi=-\dd\arg t$ is smooth.
+Using $\widetilde{\N}^{\,*}\omega=\dd\arg\Psi\wedge\dd\widetilde n_3$
+and the homotopy on page 2 yields
+\[
+ \boxed{\displaystyle \Re\dd\alpha_o=
+ \frac3\pi\,J_\ve\,\dd\beta\wedge\dd\gamma+\dd\Lambda .}
+\]
+By (8), $I_\ve$ is real. The exact term integrates to zero on the torus. Hence
+\[
+ I_\ve=\frac{(3/\pi)\,4\pi d_\ve}{(2\pi\ii)^2}=-\frac{3d_\ve}{\pi^2}.
+\]
+Taking the sum and difference in (8) proves (1). The winding counts on page 1
+now give both evaluations. \hfill$\square$
+\end{document}

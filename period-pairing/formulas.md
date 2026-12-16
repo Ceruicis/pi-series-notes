@@ -1,8 +1,8 @@
-# Ten series from period pairing
+# Twelve series from period pairing
 
-[Reading guide](README.md) · [Nine series for $1/\pi^2$](nine-series.pdf) · [Gourevitch and Au](gourevitch-au/gourevitch-au.pdf)
+[Reading guide](README.md) · [Nine series for $1/\pi^2$](nine-series.pdf) · [Gourevitch and Au](gourevitch-au/gourevitch-au.pdf) · [N08 and N09](sphere-degree/n08-n09.pdf)
 
-Write $(a_1,\ldots,a_k)_n=\prod_i(a_i)_n$ and $(a)_n=\prod_{j=0}^{n-1}(a+j)$. Each weight $P(n)$ belongs only to the immediately preceding sum. The first nine entries are ordered by decreasing absolute geometric ratio.
+Write $(a_1,\ldots,a_k)_n=\prod_i(a_i)_n$ and $(a)_n=\prod_{j=0}^{n-1}(a+j)$. Each weight $P(n)$ belongs only to the immediately preceding sum. The eleven series for $1/\pi^2$ are ordered by nonincreasing absolute geometric ratio.
 
 ## Series for $1/\pi^2$
 
@@ -85,6 +85,34 @@ $$
 $$
 
 [Proof, page 8](nine-series.pdf#page=8)
+
+### N08
+
+$$
+\sum_{n\ge0}\left(\frac{7^7}{4\cdot13^7}\right)^n
+\frac{(1/7,2/7,3/7,4/7,5/7,6/7)_n}{(1)_n^5(3/2)_n}
+P(n)=\frac{199927}{\pi^2}.
+$$
+
+$$
+P(n)=4043160n^3+2748768n^2+402864n+20160.
+$$
+
+[Proof by sphere degree and period pairing](sphere-degree/n08-n09.pdf) · [Checks](sphere-degree/verify.py)
+
+### N09
+
+$$
+\sum_{n\ge0}\left(\frac{7^7}{4\cdot13^7}\right)^n
+\frac{(1/14,3/14,5/14,9/14,11/14,13/14)_n}{(1)_n^5(3/2)_n}
+P(n)=\frac{28561\sqrt{13}}{\pi^2}.
+$$
+
+$$
+P(n)=4043160n^3+2564988n^2+294126n+10395.
+$$
+
+[Proof by sphere degree and period pairing](sphere-degree/n08-n09.pdf) · [Checks](sphere-degree/verify.py)
 
 ## Series for $1/\pi^3$
 

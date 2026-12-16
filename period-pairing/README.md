@@ -1,8 +1,8 @@
 # Period pairing for Ramanujan-type series
 
-[Formula list](formulas.md) · [Nine series for $1/\pi^2$](nine-series.pdf) · [Gourevitch and Au](gourevitch-au/gourevitch-au.pdf)
+[Formula list](formulas.md) · [Nine series for $1/\pi^2$](nine-series.pdf) · [Gourevitch and Au](gourevitch-au/gourevitch-au.pdf) · [N08 and N09](sphere-degree/n08-n09.pdf)
 
-This directory contains two independent notes. Each includes its definitions, endpoint arguments and evaluation of the multiplicative constants. The PDFs can be read offline. The optional references at the end of this page are for historical context.
+This directory contains three independent notes. Each includes its definitions, endpoint arguments and evaluation of the multiplicative constants. The PDFs can be read offline. The optional references at the end of this page are for historical context.
 
 ## Reading the proofs
 
@@ -21,22 +21,32 @@ The first note treats nine geometrically convergent series with a single Pochham
 
 The [second note](gourevitch-au/README.md) gives a direct proof of Gourevitch's $1/\pi^3$ series and a proof of Au's three-parameter identity. W1.1 and Gourevitch's series share the ratio $1/64$. In one case the beta integral divides a first-order Wronskian by a multiple of $\pi$. In the other it divides a multiple of the squared Wronskian by a multiple of $\pi$.
 
+The [third note](sphere-degree/) combines period pairing with [sphere degree](../sphere-series/). In N08 and N09, a pairing of two solutions stays constant along an algebraic curve. Its value determines the logarithmic residues at the two poles of a map to $S^2$. Reversing the orientation of one torus selects a different cubic weight.
+
 ## Checks and source files
 
-Run both commands from this directory with Python 3.9 or newer. Neither check needs third-party modules.
+For the first two notes, run these commands from this directory with Python 3.9 or newer. Both use only the standard library.
 
     python verify.py
     python gourevitch-au/verify.py
 
 The first script uses [series.json](series.json). In each row, the upper and lower lists include repetitions, the polynomial coefficients are in descending order, and the right side is the coefficient times the square root of the radicand divided by the specified power of $\pi$. For each of the nine series the script compares the first 16 terms exactly with a separate calculation from the proof. It then compares the first 480 terms with the stated value using 85-digit decimal arithmetic. These finite tests check transcription and algebra. The proofs justify convergence and the infinite sums.
 
-To rebuild the notes, compile [nine-series.tex](nine-series.tex) in this directory and [gourevitch-au.tex](gourevitch-au/gourevitch-au.tex) inside its own directory. With a standard TeX installation, run XeLaTeX twice per file. Tectonic with a local bundle also works. The second note's vector figure is included.
+For N08 and N09, use Python 3.10 or newer and [the separate verification script](sphere-degree/verify.py). It checks the polynomial identities and encloses both sides of each formula in rational intervals.
+
+    python -m pip install sympy==1.14.0
+    python sphere-degree/verify.py
+
+To rebuild the notes, run XeLaTeX twice on each source file in its own directory. The first two notes also build with Tectonic and a local bundle. The second note's vector figure is included.
 
     xelatex nine-series.tex
     xelatex nine-series.tex
     cd gourevitch-au
     xelatex gourevitch-au.tex
     xelatex gourevitch-au.tex
+    cd ../sphere-degree
+    xelatex n08-n09.tex
+    xelatex n08-n09.tex
 
 ## Further reading
 
