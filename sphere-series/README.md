@@ -2,6 +2,8 @@
 
 [Collected paper · 26 pages](sphere-series.pdf) · [Self-contained LaTeX](sphere-series.tex) · [Exact checks](checks/) · [Build and verify](#build-and-verify)
 
+The companion paper [Four series from sphere degrees](atlas/) treats N15 and C on $S^4$, and N18 and D on $S^5$. It includes a [standalone PDF](atlas/four-series.pdf) and exact checks.
+
 Each proof evaluates a torus integral twice. The degree is an integer. In Chow V, a short tail estimate determines it. In the other cases, we count signed preimages of a regular value. Extracting a constant term from the same integral gives the series, including its polynomial weight.
 
 Start with [Chow III](papers/c360.pdf) for a trigonometric example in which all sixteen local degrees are positive. For the proof without a matrix factorization, go directly to [Guillera's negative sextic series](papers/g80.pdf).

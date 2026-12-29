@@ -1,6 +1,11 @@
 # pi-series-notes
 
-A collection of geometric and analytic proofs of Ramanujan-type series for $1/\pi$, $1/\pi^2$ and $1/\pi^3$. Some proofs evaluate torus integrals in two ways using contour integration, Stokes’ theorem or the degree of a map. Others expand complementary periods and recover the polynomial weights from beta integrals.
+A collection of geometric and analytic proofs of Ramanujan-type series for $1/\pi$, $1/\pi^2$ and $1/\pi^3$. Methods include contour integration, Stokes’ theorem, sphere degrees, complementary periods and Wilf–Zeilberger identities.
+
+## Proofs for the $1/\pi^2$ atlas
+
+- [Four series from sphere degrees](sphere-series/atlas/) proves N15, N18, C and D. The [paper](sphere-series/atlas/four-series.pdf) gives each map and its degree. The [N15 check](sphere-series/atlas/n15.py) and [other three checks](sphere-series/atlas/jacobians.py) recover the weights from the determinants.
+- [A quintic WZ family](quintic-wz/) proves F±, H−, I±, L− and P± in the [original atlas](https://ceruicis.github.io/reciprocal-of-pi-atlas/#pi2). The [paper](quintic-wz/quintic-wz.pdf) derives the general formula. The [generator](quintic-wz/generate.py) and [independent checks](quintic-wz/verify.py) reproduce all 36 examples with $a\le6$, including the [28 additional examples](https://ceruicis.github.io/reciprocal-of-pi-atlas/#pi2/quintic) listed separately.
 
 ## Two proofs to start with
 

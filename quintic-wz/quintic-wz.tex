@@ -1,0 +1,431 @@
+% Self-contained. Compile twice with XeLaTeX or run Tectonic.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=24mm,headheight=15pt,headsep=11pt,footskip=26pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\definecolor{ink}{RGB}{22,56,76}
+\definecolor{sea}{RGB}{0,100,92}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,
+  pdftitle={A quintic WZ family for 1/pi squared},pdfdisplaydoctitle=true]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newcommand{\dd}{\mathrm d}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\lead}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\enspace}
+\newcommand{\topic}[2]{\clearpage\hypertarget{part#1}{}\pdfbookmark[1]{#2}{page#1}%
+  {\color{sea}\sffamily\bfseries #1}\quad{\color{ink}\LARGE\bfseries #2}\par\smallskip}
+\newcommand{\avg}[1]{\left\langle #1\right\rangle}
+\DeclareMathOperator{\CT}{CT}
+\DeclareMathOperator{\vol}{vol}
+\makeatletter
+\def\ps@notes{\def\@oddhead{\small\sffamily\bfseries\color{sea}PI SERIES NOTES\hfill A QUINTIC WZ FAMILY}\let\@evenhead\@oddhead
+\def\@oddfoot{\small\sffamily\color{ink}Ramanujan-type series for $1/\pi^2$\hfill\thepage}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{notes}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{4pt plus 1pt}
+\pdfbookmark[1]{A quintic WZ family for 1/pi squared}{start}
+
+{\color{ink}\huge\bfseries A quintic WZ family for $1/\pi^2$}\par\smallskip
+One closed lattice form proves eight previously conjectural evaluations in the
+\href{https://ceruicis.github.io/reciprocal-of-pi-atlas/\#pi2}{Pi Atlas}
+and infinitely many more. The two signs give conjugate ratios.
+Their sums require separate normalizations, which we compute by residues.
+Along each primitive ray the result is a single Pochhammer quotient with
+a polynomial weight.
+
+\lead{Theorem.} Write $(z)_n=\prod_{i=0}^{n-1}(z+i)$. Choose coprime
+integers $a\ge1$, $b\ge0$, put $u=b/a$ and take
+\[
+ 0\le u<u_*=\sqrt{2\sqrt5-1},\qquad
+ s=\epsilon\sqrt5,\quad\epsilon=\pm1,\qquad
+ c=\frac{625-275s}{2}=\left(\frac{5-s}2\right)^5 .
+\]
+In the signed list below omit zero and cancel opposite entries in pairs.
+Set
+\[
+\begin{aligned}
+ M&=(5a,5(a+b),5(a-b),-a,-(a+b),-(a-b),\\
+   &\hspace{40mm}-2a,-2a-b,-2a+b,-3a-b,-3a+b),\\
+ q&=\left(\frac{c}{5^{15}}\right)^a\prod_{m\in M}|m|^m.
+\end{aligned}
+\]
+For each $m$ list the fractions $j/|m|$, $1\le j\le |m|$, above the
+line if $m>0$ and below if $m<0$. Cancel equal entries with multiplicity.
+The lists that remain are $A$ above and five ones together with a
+multiset $U$ below. Write $r=|A|=5+|U|$.
+
+If $q<1$, then for the explicit polynomial $P$ of
+\hyperlink{part3}{equation (7)} we have
+\[
+ \boxed{\displaystyle
+ \sum_{n\ge0}\frac{\prod_{\alpha\in A}(\alpha)_n}
+ {(1)_n^5\prod_{t\in U}(1+t)_n}\,q^n P(n)=\frac1{\pi^2},
+ \qquad P\in\Q(\sqrt5)[n],\quad \deg P=r-3.} \tag{1}
+\]
+The condition $q<1$ is automatic for $\epsilon=1$.
+The following table converts the normalization of (1) to the original
+atlas weights by multiplying both sides by $C$. Paired signs in each
+row correspond in order.
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{lccrrr}
+\hline
+Atlas ID & $(a,b)$ & $\epsilon$ & $r$ & $\deg P$ & $C$\\\hline
+I$-,+$ & $(1,0)$ & $+,-$ & 12 & 9 & $19531250\sqrt5$\\
+H$-$ & $(1,1)$ & $+$ & 12 & 9 & $29296875$\\
+F$-,+$ & $(2,1)$ & $+,-$ & 16 & 13 & $137329101562500\sqrt5$\\
+L$-$ & $(2,3)$ & $+$ & 24 & 21 & $51910400390625000000000$\\
+P$-,+$ & $(3,1)$ & $+,-$ & 24 & 21 & $\pm5280598998069763183593750$\\\hline
+\end{tabular}
+\end{center}
+The sign of $C$ for P$+$ is negative. The accompanying files
+\texttt{verify.py} and \texttt{generate.py} give two exact calculations
+of all 36 convergent examples with $a\le6$. A pair $(p,p')$ in the
+data encodes $p+p'\sqrt5$ with the positive square root throughout.
+
+\topic{1}{The closed lattice form}
+Define
+\[
+ B(t)=\prod_{j=1}^4\frac{\Gamma(t+j/5)}{\Gamma(j/5)},\qquad
+ S(t)=\prod_{j=1}^4(t+j/5),\qquad
+ \mathcal L=(2x,2x+y,2x-y,3x+y,3x-y).
+\]
+Then $S(-t-1)=S(t)$, $B(t+1)=S(t)B(t)$, and for integers $m\ge0$,
+\[
+ B(m)=\frac{(5m)!}{5^{5m}m!},\qquad B(-m)=1/B(m).
+\]
+These identities explain the three groups of fifths in $M$. Put
+\[
+\begin{aligned}
+ K(x,y)&=c^x\frac{B(x)B(x+y)B(x-y)}{\prod_{L\in\mathcal L}\Gamma(1+L)},\\
+ D(x,y)&=(2x+1)\prod_{\delta=\pm1}
+ (2x+\delta y+1)(3x+\delta y+1)(3x+\delta y+2),\\
+ Q(x,y)&=-\frac{2y+1}{125}
+ \big(100(1+2s)x^2-60sx+100y(y+1)+20+4s\big).
+\end{aligned}
+\]
+
+\lead{Four-point prescription.} Let $y_j=-x-j/5$, $z_j=y_j^2$ and
+\[
+ E_j=\frac{2x(2x-y_j)(3x-y_j)D(x,y_j)Q(x,y_j)}{S(y_j-x)},
+\]
+\[
+ W(x,y)=\frac85(2x+1)\prod_j(y^2-z_j)
+ +\sum_j E_j\prod_{k\ne j}\frac{y^2-z_k}{z_j-z_k}.
+\]
+Here and below $j,k$ in this prescription run from 1 to 4. Simplify
+before specializing. In particular cancel $-2x$ in $S(y_j-x)$ at $x=0$.
+The result is an even polynomial in $y$ of total degree nine.
+The forward edge values are
+\[
+ F=K\,W/D,\qquad
+ H=K\,\frac{2x(2x-y)(3x-y)Q(x,y)}{S(y-x)}.
+\]
+They satisfy the Wilf--Zeilberger identity
+\[
+ F(x,y+1)-F(x,y)=H(x+1,y)-H(x,y). \tag{2}
+\]
+In fact set $L_0=(2x-y+1)(3x-y+2)$, $R_0=(2x+y+2)(3x+y+3)$.
+After cancelling the kernel, (2) reads
+\[
+\begin{aligned}
+ &S(x+y)L_0W(x,y+1)-S(y-x)R_0W(x,y)\\
+ &\qquad=cS(x)S(x+y)S(y-x)Q(x+1,y)
+       -D R_0\,2x(2x-y)(3x-y)Q(x,y).
+\end{aligned}\tag{3}
+\]
+One can check (3) directly by expansion. Alternatively, use the 30
+integer pairs in \texttt{verify.py} as the coefficients of $5^8W$ in
+$x^i y^{2j}$ for $i+2j\le9$. The script checks (3) on the triangle
+$x,y\ge0$, $x+y\le15$ of integer points. This suffices by the binomial
+basis for polynomials of total degree at most 15. Putting $y=y_j$ in
+(3) recovers $E_j$, and comparing $y^{13}$ gives
+$[y^8]W=\frac85(2x+1)$. This also proves the prescription is polynomial.
+
+\topic{2}{Four residues determine the sum}
+At factorial boundaries it is convenient to write the edges as
+\[
+\begin{aligned}
+ F(x,y)&=\frac{c^x B(x)B(x+y)B(x-y)W(x,y)}
+              {\prod_{L\in\mathcal L}\Gamma(L(x+1,y))},\\
+ H(x,y)&=\frac{c^x B(x)B(x+y)B(x-y-1)Q(x,y)}
+ {\Gamma(2x)\Gamma(2x-y)\Gamma(3x-y)\Gamma(1+2x+y)\Gamma(1+3x+y)}.
+\end{aligned}
+\]
+In particular both edges are defined on the whole integer lattice.
+Set $f(y)=\sum_{n\ge0}F(n,y)$. The tails converge normally on compact
+sets since the kernel ratio tends locally uniformly to
+$c/(2^6 3^6)<1$ and the factors outside the kernel grow at most
+polynomially. For fixed $y$ away from poles, $H(n,y)\to0$.
+Also $H(0,y)=0$ meromorphically. Summing (2) proves that $f$ is
+one-periodic. It is even by construction.
+
+\lead{Vertical decay.}
+Let $y=h+\ii t$, $|h|\le1/2$. For $v>0$ the product
+\[
+ \frac{|\Gamma(v+\ii t)|}{\Gamma(v)}
+   =\prod_{k\ge0}\left(1+\frac{t^2}{(v+k)^2}\right)^{-1/2}
+\]
+increases with $v$. For each sign and $n\ge1$, two of the four
+numerator factors with real parts $n\pm h+j/5$ therefore control
+the corresponding denominator factors at $2n+2\pm h,3n+3\pm h$.
+In each of the four remaining products keep the first three terms.
+Together they contribute $O((n/(n+|t|))^{12})$, which absorbs the
+growth of $W(n,y)$ in $t$ and tends to zero for each fixed $n$.
+Stirling's estimate for the real gamma factors gives a summable majorant
+uniform in $h$. The first term also tends to zero, as seen below.
+
+\lead{Principal parts.}
+For $0\le\Re y<1$, every term with $n\ge1$ is holomorphic.
+Multiplication and reflection of gamma factors give
+\[
+ F(0,y)=\frac{5\sin^3(\pi y)}{\pi^2\sin(5\pi y)}
+ \frac{W(0,y)}{y^2(1-y^2)^2(4-y^2)} .
+\]
+The singularity at $0$ is removable. At $y=j/5$ the rational factor
+has the four values
+\[
+ d_1=d_4=\frac{2(1+s)}5,\qquad d_2=d_3=\frac{2(1-s)}5.
+\]
+Thus $f$ has four simple poles per period, of residues
+$r_j=(-1)^j\sin^3(j\pi/5)d_j/\pi^3$.
+Since $r_{5-j}=-r_j$, the sum $\pi\sum_j r_j\cot(\pi(y-j/5))$
+also decays at both ends of a vertical strip. Its difference from $f$
+is bounded and entire, hence zero. At the origin use
+$\sin^2(j\pi/5)\cos(j\pi/5)=\sqrt5/8$ for $j=1,2$ to obtain
+\[
+ \boxed{f(0)=\frac{\sqrt5}{4\pi^2}(d_1-d_2)=\frac{\epsilon}{\pi^2}.}
+ \tag{4}
+\]
+
+\topic{3}{From a path to a weight}
+For $0\le v\le u_*$ put
+\[
+\begin{aligned}
+ E(v)&=\frac{c(1+v)^{4(1+v)}|1-v|^{4(1-v)}}
+ {4(2+v)^{2+v}(2-v)^{2-v}(3+v)^{3+v}(3-v)^{3-v}},\\
+ X(v)&=\frac{c(1-v^2)^4}{4(9-v^2)^3(4-v^2)^2},\qquad
+ Y(v)=\frac{(1+v)^4(3-v)(2-v)}{(1-v)^4(3+v)(2+v)} .
+\end{aligned}
+\]
+Take $E(1)$ by continuity. We have $q=E(u)^a$, and for $v\ne1$,
+$E=XY^v$ and $(\log E)'=\log Y$. Subtracting the denominator of $Y$
+from its numerator gives $2v(19-2v^2-v^4)$. Thus $E$ increases
+strictly on the whole interval. For $\epsilon=1$, substitution yields
+$X(u_*)=Y(u_*)=1$. This proves the automatic convergence assertion.
+
+\lead{Moving boundary.} For nonnegative integers $x,y$ put
+$\mathcal T(x,y)=\sum_{j\ge0}F(x+j,y)$. Equation (2) gives
+\[
+ \mathcal T(x,y)-\mathcal T(x+1,y)=F(x,y),\qquad
+ \mathcal T(x,y)-\mathcal T(x,y+1)=H(x,y).
+\]
+For $m\ge aN$, $y=bN$ and $N\ge1$, Stirling's formula gives uniformly
+\[
+ |F(m,y)|\ll (1+m)^9 E(y/m)^m\le (1+m)^9 E(u)^m.
+\]
+Indeed $B(j)\asymp(j/e)^{4j}$ for positive integers, $B(-j)=1/B(j)$
+and $B(0)=1$. Consequently $\mathcal T(aN,bN)\to0$.
+Take $a$ horizontal and then $b$ vertical steps at a time.
+With $z$ a variable define the rational function
+\[
+ R(z)=\frac{\displaystyle
+     \sum_{i=0}^{a-1}F(az+i,bz)+\sum_{j=0}^{b-1}H(az+a,bz+j)}
+     {K(az,bz)} .\tag{5}
+\]
+All shifts reduce by gamma recurrence. By (4) and telescoping,
+$\sum_{n\ge0}K(an,bn)R(n)=\epsilon/\pi^2$.
+
+\lead{A single quotient.} Using the integer values of $B$ we find
+\[
+ K(an,bn)=\left(\frac{c}{5^{15}}\right)^{an}
+ \prod_{m\in M}((|m|n)!)^{\operatorname{sgn}(m)}
+ =q^n\frac{\prod_{\alpha\in A}(\alpha)_n}
+ {(1)_n^5\prod_{t\in U}(t)_n} .\tag{6}
+\]
+The five ones follow from the five denominator gamma factors,
+since each pair $5j,-j$ contributes no net copy of $1$.
+Raising every other lower parameter by one gives exactly (1) with
+\[
+ \boxed{\displaystyle P(z)=\epsilon R(z)\prod_{t\in U}\frac{z+t}{t}.}
+ \tag{7}
+\]
+The remaining issue is why these factors clear every pole, even
+when $b>a$ and the third block $B(x-y)$ has a negative index.
+
+\topic{4}{Clearing the poles}
+By (2) the numerator of (5) can be computed along any lattice path
+between its endpoints, reversing signs on backward steps.
+Its quotient by $K$ can have poles only at real points by the shift
+formulas. Fix $z=-t$ and count orders positively for zeros.
+At a vertex $x=-at+i$, $y=-bt+j$ mark each $L\in\mathcal L$
+whose value is integral. Let $d$ be their number. Of the three forms
+$T=x,x+y,x-y$, mark those lying in $\frac15\Z\setminus\Z$.
+Let $r_+,r_-$ count them according as $T(a,b)>0$ or $<0$.
+These markings are independent of the vertex. A zero slope gives
+no mark and $r_-\le1$.
+
+The gamma formulas on page 3 bound the order of a horizontal edge below by
+\[
+ \#\{L\text{ marked}:L(x+1,y)\le0\}
+ -\#\{T\text{ marked}:T(x,y)<0\}.
+\]
+For a vertical edge use its five displayed denominator arguments
+and $x,x+y,x-y-1$ at the lower endpoint.
+
+\lead{Outside the unit interval.}
+For $t\le0$ go far right from both ends and join vertically.
+On either horizontal piece no new numerator poles appear, and a
+possible pole at the endpoint $z+1$ is already present at $z$.
+For $t\ge1$ and $r_-=0$ go far left instead. All marked denominators
+give zeros, so the order is at least $d-r_+$.
+For $t>1$ and $r_-=1$, both endpoints have $x-y>0$.
+From each repeat a step down followed by a step left. Each marked $L$
+starts at a negative integer, increases at most to zero on a down step
+and decreases on the next step. The marked $x-y$ stays positive.
+Join vertically at a common far-left abscissa, preserving these properties.
+In every case the order is at least that of the initial kernel.
+
+\lead{Inside the interval.} For $0<t<1$ the endpoint kernels have
+orders $d-r_+$ and $-r_-$. We claim that every edge on a suitable path
+has order at least $m_0=\min(d-r_+,-r_-)$. If $d=0$ go far right
+as above. With no marked $T$ any path suffices.
+
+Suppose both kinds occur and put $r'=r_++r_-$. Two marked $L$'s
+are possible only for $2x+\delta y,3x-\delta y$ with $\delta=\pm1$,
+since the other pairwise determinants have no factor of five.
+Then $5x\in\Z$, $y\equiv-2\delta x\bmod1$, and all three $T$'s are
+marked. Conversely, three marked $T$'s imply $y\equiv0,\pm2x\bmod1$,
+giving $d=0$ or $2$. Thus $(d,r')=(1,1),(1,2)$ or $(2,3)$,
+and $d-r'\ge m_0$.
+
+Go far left from the start and far right from the end. Adjust both
+heights there, then connect horizontally. On the left all $d$ zeros
+persist, and on the right at most $r_-$ poles occur. For the middle
+crossing pair a marked $T=x+\eta y$ with a marked $L=kx+\delta y$.
+Choose the height in its residue class so $(k\eta-\delta)y\ge k$.
+Whenever $T<0$, then $L(x+1,y)=k(T+1)-(k\eta-\delta)y\le0$.
+For $d=1$ the forms cannot be proportional. For $d=2$ take $y$ large
+positive and match $x+y$ with the $+y$ form and $x$ with the $-y$ form.
+Fix this height before choosing the extreme abscissae. This gives
+the bound $d-r'$ in the middle and proves the claim.
+
+The pole order of $R$ is therefore at most
+$\max(0,d-r_++r_-)$, precisely the multiplicity of $t$ in $U$ by
+(6) and the fractional lists. Hence (7) is a polynomial.
+
+\topic{5}{Degree and primitivity}
+For $u\ne1$ the ratios of successive horizontal and vertical kernels
+along the ray tend to $X(u)$ and $Y(u)$, also after bounded shifts.
+The leading homogeneous terms in the two edge numerators give
+\[
+\begin{aligned}
+ \lim_{x\to\infty}\frac{F(x,ux)}{K(x,ux)x^2}&=(1-X(u))L_s(u),\\
+ \lim_{x\to\infty}\frac{H(x,ux)}{K(x,ux)x^2}&=(1-Y(u))L_s(u),\\
+ L_s(u)&=\frac{8(4-u^2)(9-u^2)}{5(2s-1-u^2)} .
+\end{aligned}
+\]
+Here the limits are of rational quotients. Adding the two finite
+geometric sums in (5) gives the factor $1-X(u)^a Y(u)^b=1-q$.
+When $u=1$ we have $a=b=1$. Cancelling $S(0)$ directly gives
+\[
+ R(z)=\frac{W(z,z)}{D(z,z)}
+ +\frac{cS(z)S(2z)Q(z+1,z)}{D(z,z)(3z+2)(4z+3)} .
+\]
+Its two terms have at most quadratic growth. Taking the leading
+terms gives the same answer as above. Thus
+\[
+ P(z)\sim\frac{\epsilon a^2(1-q)L_s(u)}{\prod_{t\in U}t}\,z^{r-3}
+ \qquad(z\to+\infty).
+\]
+This coefficient never vanishes. By complementary pairing the sum of
+the lower parameters in (1) exceeds that of the upper parameters by
+$r-5/2$. The summand is therefore asymptotic to a nonzero multiple
+of $q^n/\sqrt n$.
+
+\lead{Why the series are primitive.}
+After cancellation $\gcd(M)=1$. For $b>a$ both $-a$ and $-(a+b)$
+survive. For $0<b<a$, $-(a-b)$ survives and $-a$ can disappear only
+if $5(a-b)=a$, forcing $a-b=1$. For $b=0$ or $b=a$ we have $a=1$
+and a surviving $-1$.
+
+If a series comes from collecting consecutive blocks of $h\ge2$
+terms of a hypergeometric series, the divisor of its consecutive
+term ratio modulo integer shifts is invariant under translation by
+$1/h$. Indeed a ratio $g(z+1)/g(z)$ in the original series contributes
+all $h$ factors at $hz+j$ for $0\le j<h$. The rational prefactor
+from summing a block contributes a ratio $R_1(z+1)/R_1(z)$ of
+rational functions, whose divisor cancels modulo integers.
+For (6) the asserted symmetry would make
+\[
+ \prod_{m\in M}(1-T^{|m|})^{\operatorname{sgn}(m)}
+ =\prod_{j\ge1}(1-T^j)^{e_j}
+\]
+invariant under $T\mapsto e^{2\pi\ii/h}T$, since the divisor determines
+this function up to its value $1$ at zero. The negative logarithmic
+derivative times $T$ has coefficient $\sum_{j\mid k}j e_j$ in degree $k$.
+For $h\nmid k$ this must vanish. Induction forces $e_k=0$ for every
+such $k$, contradicting $\gcd(M)=1$.
+
+\topic{6}{The two branches and their ratios}
+Put $\varphi=(1+\sqrt5)/2$ and let $\sigma$ denote conjugation in
+$\Q(\sqrt5)$. Then
+\[
+ q=\frac{\varphi^{-5a\epsilon}}{5^{25a/2}}\prod_{m\in M}|m|^m,
+ \qquad \frac{\sigma(q)}q=\varphi^{10a\epsilon}.
+\]
+In particular $q$ is quadratic irrational. If $q_1^h=q_2^k$ for positive
+integers $h,k$, then $ha_1\epsilon_1=ka_2\epsilon_2$. The signs agree
+and $ha_1=ka_2$. Strict increase of $E$ now forces $b_1/a_1=b_2/a_2$,
+so the triples coincide.
+
+\lead{How fast can the series converge?}
+Fix $b=1$, $\epsilon=1$ and let $a$ grow. We have $E(1/a)\to c/46656<1$,
+so $q\to0$. The primitive $5(a+1)$-st roots of unity all survive
+in the signed product, so the orders grow without bound.
+
+The ratios with $\epsilon=1$ are in fact dense in $(0,1)$.
+For $\ell(v)=\log E(v)$ we have $\ell(u_*)=\ell'(u_*)=0$ and
+\[
+ \ell''(u_*)=\frac8{1-u_*^2}-\frac6{9-u_*^2}-\frac4{4-u_*^2}
+ =-\frac{23+11\sqrt5}4=-2\kappa .
+\]
+For any $0<\rho<1$ let $a$ tend to infinity through primes and take
+\[
+ b=\left\lfloor au_*-\sqrt{a\log(1/\rho)/\kappa}\right\rfloor .
+\]
+Eventually $a<b<2a$, so $\gcd(a,b)=1$. Taylor expansion gives
+$\log q=a\ell(b/a)=\log\rho+O_\rho(a^{-1/2})$.
+
+\lead{Example with a negative index.}
+Take $(a,b,\epsilon)=(3,5,1)$. The factor $B(x-y)$ in the kernel is
+$B(-2n)$ and inverts a block. Here
+\[
+\begin{aligned}
+ M&=(2,15,40,-14,-11,-10,-8,-6,-4,-3,-1),\\
+ q&=\frac{2^{60}3^6 5^7(1525-682\sqrt5)}{7^{14}11^{11}} .
+\end{aligned}
+\]
+The fractional lists give $r=36$ and the weight has degree $33$.
+The command \texttt{python generate.py 3 5 1} returns all 34
+coefficient pairs in order of increasing degree.
+
+\lead{Reading the files.} To pass from (1) to \texttt{examples.json},
+multiply both sides by the unique positive rational $C$ for which
+all pairs of coefficients are integers of collective gcd one.
+The lower parameters are five ones and $1+t$ for each listed $t\in U$.
+The eight entries on page 1 retain their original normalizations in
+the main atlas. The other 28 form the
+\href{https://ceruicis.github.io/reciprocal-of-pi-atlas/\#pi2/quintic}{separate quintic supplement}.
+\end{document}

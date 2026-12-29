@@ -1,0 +1,687 @@
+% Self-contained. Compile twice with XeLaTeX or run Tectonic.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=24mm,headheight=15pt,headsep=11pt,footskip=26pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\definecolor{ink}{RGB}{22,56,76}
+\definecolor{sea}{RGB}{0,100,92}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,
+  pdftitle={Four series from sphere degrees},pdfdisplaydoctitle=true]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newcommand{\dd}{\mathrm d}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\lead}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\enspace}
+\newcommand{\topic}[2]{\clearpage\hypertarget{part#1}{}\pdfbookmark[1]{#2}{page#1}%
+  {\color{sea}\sffamily\bfseries #1}\quad{\color{ink}\LARGE\bfseries #2}\par\smallskip}
+\newcommand{\avg}[1]{\left\langle #1\right\rangle}
+\DeclareMathOperator{\CT}{CT}
+\DeclareMathOperator{\vol}{vol}
+\makeatletter
+\def\ps@notes{\def\@oddhead{\small\sffamily\bfseries\color{sea}PI SERIES NOTES\hfill SPHERE DEGREES   /   N15, N18, C AND D}\let\@evenhead\@oddhead
+\def\@oddfoot{\small\sffamily\color{ink}Ramanujan-type series for $1/\pi^2$\hfill\thepage}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{notes}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{4pt plus 1pt}
+\pdfbookmark[1]{Four series from sphere degrees}{start}
+
+{\color{ink}\huge\bfseries Four series from sphere degrees}\par\smallskip
+A rational surface determines the polynomial weight in each of the following
+four series. For N15 and C we make a function a square on that surface.
+For N18 and D we make a sum of six monomials constant there. In each
+case, expanding the pullback of a sphere volume form recovers every
+coefficient of the weight. Its integral fixes the normalization.
+
+\lead{The four identities.} Use the labels of
+\href{https://ceruicis.github.io/reciprocal-of-pi-atlas/\#pi2}{Pi Atlas}.
+Write $(t)_n=\prod_{k=0}^{n-1}(t+k)$ and
+$\mathcal R_d=\{k/d:1\le k<d,\ \gcd(k,d)=1\}$.
+All parameter lists count repetitions.
+For each row we prove
+\[
+ \boxed{\displaystyle S=\sum_{n\ge0}
+ \frac{\prod_{\alpha\in A}(\alpha)_n}{(1)_n^5\prod_{\beta\in B}(\beta)_n}
+ \rho^n P(n)=\frac{C_*}{\pi^2}.}
+\]
+\begin{center}
+\renewcommand{\arraystretch}{1.46}
+\begin{tabular}{lccrrl}
+\hline
+Series & $\rho$ & $C_*$ & $\deg P$ & Degree & Proof\\\hline
+N15 & $5^3/2^{12}$ & $2048\sqrt5$ & 5 & $-2$ & \hyperlink{part1}{pp.\ 2--4}\\
+C   & $13^{13}/(2^6 3^3 5^{18})$ & $160000000000\sqrt5$ & 9 & $2$ & \hyperlink{part4}{pp.\ 5--6}\\
+N18 & $5^{10}/(2^4 3^{13})$ & $43740$ & 5 & $2$ & \hyperlink{part7}{pp.\ 8--9}\\
+D   & $7^{21}/(3^{31}5^5)$ & $819904241585802240$ & 15 & $-2$ & \hyperlink{part9}{pp.\ 10--11}\\\hline
+\end{tabular}
+\end{center}
+The last numerical column refers to the oriented map to $S^4$ for the first
+two rows and to $S^5$ for the last two. The common five-sphere calculation
+is on \hyperlink{part6}{page 7}. The polynomials are given at the start of
+each proof. The parameter lists are
+\[
+\begin{array}{c|l|l}
+ & A & B\\ \hline
+ {\rm N15} &\mathcal R_4\cup\mathcal R_5\cup\mathcal R_6 &4/3,3/2,5/3\\
+ {\rm C} &\mathcal R_{26}& 3/2,4/3,5/3,6/5,7/5,8/5,9/5\\
+ {\rm N18} &\mathcal R_5\cup\mathcal R_{10}&4/3,3/2,5/3\\
+ {\rm D} &\mathcal R_{14}\cup\mathcal R_{28}
+ &\bigcup_{d\in\{3,5,8\}}\{1+j/d:1\le j<d\}.
+\end{array}
+\]
+\lead{Conventions.} Orient each torus by its listed angles and a finite
+cover by pullback. Use the boundary orientation on real unit spheres.
+The angular average $\avg{\cdot}$ integrates each circle with
+$\dd z/(2\pi\ii z)$ and equals the Laurent constant term $\CT$ on
+the indicated circles. A trace over a cover sums all sheets.
+We use the degree formula
+$\int_M\Phi^*\omega_d=\deg(\Phi)\vol(S^d)$ for the standard volume form.
+For negative shifts write $(t)_{-k}=1/(t-k)_k$.
+Factorial conversions follow from
+$(dn)!=d^{dn}\prod_{j=1}^d(j/d)_n$.
+
+\lead{Finite checks.} The companion programs \texttt{n15.py} and
+\texttt{jacobians.py} use only the Python standard library. They start
+from the displayed maps and compute the determinants, coefficients and
+rational identities with exact arithmetic. The degree arguments and
+the convergence justifications are given here.
+
+\topic{1}{N15. A square on a rational surface}
+Put
+\[
+ P(n)=376200n^5+630750n^4+376975n^3+97400n^2+10665n+450 .
+\]
+With $c_m=(1/2)_m/m!$, comparison of successive terms gives
+\[
+ S=\sum_{n\ge0}B_n p(n),\quad
+ B_n=\frac{c_n c_{2n}^2c_{3n}}{400^n}\binom{5n}n,\qquad
+ p(n)=\frac{2P(n)}{(3n+1)(2n+1)(3n+2)}.
+\]
+Take $u,v,s,w$ in this order, with
+$|u|=|v|=|w|=3/4$ and $|s|=1/5$. Define
+\[
+ a=\frac{1}{400u^2v^2w^3s(1-s)^4},\qquad
+ \mathcal B=(1-a)(1-u)(1-v)(1-w).
+\]
+Since $|a|\le500/2187$, the binomial branches at zero converge uniformly
+and absolutely. Thus
+\[
+ \avg{\frac1{(1-s)\sqrt{\mathcal B}}}=\sum_{n\ge0}B_n.
+\]
+Indeed, $a^n$ selects indices $2n,2n,3n$ in $u,v,w$ and
+$[s^n](1-s)^{-4n-1}=\binom{5n}n$.
+
+\lead{A quadratic cover.} Change variables by
+\[
+ x=w(1-s),\qquad r=ws,\qquad t=4vw(1-s)^2,\qquad
+ u=-\frac{y^2-y-1}{5(y+1)}.
+\]
+Set
+\[
+ B=y+1,\quad H=y^2-y-1,\quad A=B-t,\quad
+ C=yHt-(4y-5)B,\quad D=tB(y-1)^2.
+\]
+Then $w=x+r$, $v=tw/(4x^2)$, $a=B^2/(t^2H^2 r)$ and
+$1-u=(y+2)^2/(5B)$. Consequently
+\[
+ L=16B(1-x-r)(4x^2-t(x+r))(t^2H^2r-B^2),\qquad
+ rL=5\left(\frac{8tHBxr}{y+2}\right)^2\mathcal B. \tag{1}
+\]
+
+\lead{Pairing the factors.} Take
+$F=4x(x-1)+Cr$, $G=Dr-A(x-1)$.
+Away from $x=1,r=0$, their common zero set is given generically by
+\[
+ x_0=-\frac{AC}{4D},\qquad r_0=\frac{A(x_0-1)}D,\qquad w_0=x_0+r_0.
+\]
+Write $I=y^3+2y^2-2y-3-Ht$, $J=C+2(y-1)t$ and $K=4D+AC$.
+Substitution gives
+\[
+\begin{aligned}
+ r_0&=-\frac{AK}{4D^2},&
+ 1-w_0&=\frac{(D+A)K}{4D^2},\\
+ 4x_0^2-tw_0&=\frac{BAJ^2}{4D^2},&
+ t^2H^2r_0-B^2&=-\frac{t^2(D+A)I^2}{4D^2}.
+\end{aligned}
+\]
+Thus $r_0 L(x_0,r_0)=r_0^2[tB(D+A)IJ/D^2]^2$. We now extend
+this square root off the surface.
+
+\topic{2}{N15. From the surface to the four-sphere}
+A linear extension in $x,r$ is
+\[
+\begin{aligned}
+ Q={}&-t^2yH+t(y^4+2y^3+4y^2-13)-4y^3-11y^2+7\\
+     &-4\big(t(y^2+y-3)+B\big)x-4tB(3y-4)r .
+\end{aligned}
+\]
+Indeed $D^2Q(x_0,r_0)=tB(D+A)IJ$. Divide $L-rQ^2$ by $F$ in $x$
+and write the remainder as $v_0+v_1(x-1)$. Put
+\[
+\begin{aligned}
+ E&=r(4D^2r+AK),\\
+ N&=\frac{4(Dr+A)v_0-ACrv_1+4(Av_0+Drv_1)(x-1)}{E},\\
+ M&=(L-rQ^2-GN)/F.
+\end{aligned}
+\]
+These exact polynomial divisions give $\boxed{L=rQ^2+FM+GN}$.
+One obtains $N$ by reducing $GN$ with $(x-1)^2=-(x-1)-Cr/4$
+modulo $F$. The function \texttt{vector} in \texttt{n15.py} checks both
+remainders. Use the polynomial quotients even at zeros of $E$ and $F$.
+
+\lead{The degree integral.} Set
+\[
+ \mathbf d=(F,rM,G,rN,-rQ)^{\mathsf T},\quad
+ \mathcal J=\det(\mathbf d,\partial_x\mathbf d,\partial_r\mathbf d,
+                              \partial_t\mathbf d,\partial_y\mathbf d).
+\]
+Let $T$ replace the first and second pairs $(f,m)$ by
+$((f+m)/2,(f-m)/(2\ii))$ and leave the last coordinate unchanged.
+Equation (1) gives
+\[
+ Z=\frac{T\mathbf d}{\sqrt5\,(8tHBxr/(y+2))\sqrt{\mathcal B}},
+ \qquad \sum_{j=0}^4 Z_j^2=1.
+\]
+The discriminant of $y^2=(1-5u)(y+1)$ is $5(1-u)(1-5u)$.
+It does not vanish on our torus, and neither does the denominator of $Z$.
+Use both roots to form the compact oriented double cover $\widetilde T$.
+Write $d$ for the degree of $\Re Z/|\Re Z|$ on this cover.
+
+On the complex quadric use the closed holomorphic top form
+$\Omega_Z(h_1,\dots,h_4)=\det(Z,h_1,\dots,h_4)$.
+For $Z=\xi+\ii\eta$ one has $\xi\cdot\eta=0$ and $|\xi|^2=1+|\eta|^2$.
+The map
+$\sqrt{1+\tau^2|\eta|^2}\,\xi/|\xi|+\ii\tau\eta$ deforms $Z$ to
+the real sphere as $\tau$ decreases from one to zero. There $\Omega$ is
+the volume form. Stokes' theorem gives
+\[
+ \frac1{(2\pi)^4}\int_{\widetilde T} Z^*\Omega
+ =\frac{d\,\vol(S^4)}{(2\pi)^4}=\frac{d}{6\pi^2}. \tag{2}
+\]
+
+\lead{Trace over the two sheets.} Write $[y]_{\rm red}$ for the coefficient
+of $y$ after reduction by the quadratic equation. Since $B^{-1}=2-5u-y$,
+the expression
+\[
+ \Psi=\frac{[y]_{\rm red}\big((y+2)^5B^{-9}\mathcal J\big)}
+ {8^5 5^6 (ut)^4(xr)^5}=\sum_{i,b,k,l}\lambda_{ibkl}u^it^bx^kr^l
+\]
+is a Laurent polynomial. We compute its integral next.
+
+\topic{3}{N15. A rational difference certificate}
+As $\det T=-1/4$, the determinant for $Z$ is $-\mathcal J/4$
+divided by the fifth power of the normalizing scalar. Derivatives of
+that scalar add multiples of the first column. Also,
+\[
+ \dd x\wedge\dd r\wedge\dd t\wedge\dd y
+ =\frac{utw^2s}{u'(y)}
+ \frac{\dd u}u\wedge\frac{\dd v}v\wedge\frac{\dd s}s\wedge\frac{\dd w}w.
+\]
+Since $u'=-(2y+5u-1)/(5B)$, we have
+$\sum_y f(y)/u'(y)=-5[y]_{\rm red}(Bf(y))$. Using $H=-5uB$ in (2) yields
+\[
+ \avg{\frac{w^2s\Psi}{\mathcal B^{5/2}}}=-\frac{2\sqrt5}{3\pi^2}d.
+\]
+Write $C_m=(5/2)_m/m!$ for $m\ge0$ and $C_m=0$ otherwise. The
+contribution of $a^n$ to the left side is
+\[
+ T_n=\frac{C_n}{400^n}\sum 4^b\lambda_{ibkl}
+  C_{2n-i}C_{2n-b}C_{3n-2-b-k-l}\binom{5n-2b-k-l-2}{n-1-l}.
+\]
+The last factor is $[s^{n-1-l}](1-s)^{-4n+2b+k}$, with a negative
+coefficient index giving zero. The needed identity is
+\[
+ T_n=B_np(n)/1536+B_{n+1}g(n+1)-B_ng(n),\qquad g(0)=0. \tag{3}
+\]
+\lead{Exact verification.} Define $\Delta V_m=V_{m+1}-V_m$ and
+\[
+\begin{gathered}
+ D_*(n)=(n+1)^4(n+2)^2(2n+1)(2n+3)(5n-1)
+ \prod_{j=1,2,4,5}(3n+j)\prod_{j=1,3,5,7}(4n-j),\\
+ V_m=\frac{D_*(m)}{B_m}\sum_{0\le n<m}\big(T_n-B_np(n)/1536\big),\qquad
+ g(n)=\frac{\sum_{j=0}^{22}\binom nj\Delta^j V_0}{D_*(n)} .
+\end{gathered}
+\]
+Expanding gives 2,261 terms in $\mathcal J$ and 1,359 in $\Psi$,
+with $-4\le i\le7$, $-4\le b\le3$, $-5\le k\le0$, $-3\le l\le3$.
+Direct rational arithmetic gives $\Delta^{23}V_m=0$ for $0\le m\le90$.
+Thus (3) holds through $n=112$ by Newton interpolation.
+
+For $n\ge4$ all factorial indices are nonnegative. Use
+\[
+ \frac{C_{m+e}}{c_m}=\frac{4(m+1/2)_{e+2}}{3(m+1)_e},\qquad
+ \frac{\binom{5n+\alpha+\beta}{n+\beta}}{\binom{5n}n}
+ =\frac{(5n+1)_{\alpha+\beta}}{(4n+1)_\alpha(n+1)_\beta}.
+\]
+For $-p\le e\le q$ the first ratio has common denominator degree at most
+$q+\max(0,p-2)$, giving $0,9,5,16$ for the four factors.
+Here $\alpha=-2b-k-1\in[-7,12]$ and $\beta=-l-1\in[-4,2]$ give
+another $11+12+2=25$. After division by $B_n$ the two sides of (3)
+have common denominator degree at most $55+3+8+17+17=100$ and growth
+at most $O(n^8)$. The 109 tests at $4,\ldots,112$ therefore suffice.
+
+\lead{Conclusion.} As $B_{n+1}/B_n\to125/4096$, summation gives
+$S=-1024\sqrt5\,d/\pi^2$. The first two terms are $450$ and
+$111933/8192<14$. The next-term ratio for $n\ge1$ is at most
+$(125/4096)(1+1/n)^5$, below $1$ at $n=1$ and below $1/4$ thereafter.
+Thus $450<S<483$. Since $9<\pi^2<10$ and $2<\sqrt5<9/4$, we get
+$1<-d<3$, so $d=-2$.
+
+\topic{4}{C. Splitting a quadratic cover}
+The polynomial for C is
+\[
+\begin{aligned}
+ P(n)={}&3357589098461696n^9+12039711752641792n^8\\
+ &+18236599741032704n^7+15186008965273088n^6\\
+ &+7572956341190784n^5+2306693490905248n^4\\
+ &+418682826993776n^3+42056987420672n^2\\
+ &+2015359608990n+35137127025 .
+\end{aligned}
+\]
+Pairing $(26n)!$ with $(13n)!$ gives a four-dimensional model. Indeed,
+\[
+ F_0=(2n+1)(3n+1)_2(5n+1)_4,\quad
+ B_n=\frac{(1/2)_{13n}}{(4\cdot5^{13})^n n!(2n)!^2(3n)!(5n)!},
+ \qquad S=\sum_{n\ge0} B_n\frac{48P(n)}{F_0}.
+\]
+Use four variables $U,X,w,V$ in this order and set
+\[
+ \boldsymbol X=\left(-\frac UV,\frac{UX}V,-\frac{U^2}{16Xw^2},
+                  -\frac{4V}{U^4w^2},Uw^2\right),\qquad L=5-\sum X_i .
+\]
+For $m=(1,2,2,3,5)$ the product $\boldsymbol X^m$ equals $1/4$.
+With radii $(3,2,2/3,9)$ the sum of the moduli is $1523/384<5$.
+On the double cover $r^2=1-U$ we will write $w^2L$ as a square plus
+two products. The cover is unramified on these circles.
+
+\lead{Constructing the square.} The expression
+\[
+ w^2 L=\left(5+\frac{U(1-X)}V\right)w^2-Uw^4
+                +\frac{U^2}{16X}+\frac{4V}{U^4}
+\]
+suggests $V=c=T^2(1-X)$ and $w=b=1-r/T$.
+Put $K=5+U/T^2$. Comparing powers of $T$ gives
+\[
+ q=\frac{Ur}{T^2}+\frac{1-2U}{T}+\frac{r(2-U)}U-\frac{2T}{U^2},
+ \qquad
+ q^2=Kb^2-Ub^4+\frac{4T^2}{U^4}-\frac{4r(2-U)T}{U^3}.
+\]
+To match the last term with $U^2/(16X)-4T^2X/U^4$, set $Z=8TX/U$.
+The equation becomes $Z-U^4/Z=8r(2-U)$. The two expressions
+$(1+r)^4$ and $(1-r)^4$ have exactly this difference and product $U^4$.
+Thus take
+\[
+ T=\frac{U(1+r)^4}{8X},\qquad T^{-1}=\frac{8X(1-r)^4}{U^5}.
+\]
+Back in the ambient variables, take successive differences in $V,w$.
+They give
+\[
+ \boxed{w^2L=q^2+fY+gZ_2},\qquad
+ \begin{aligned}
+ f&=w-b,& g&=V-c,\\
+ Y&=(w+b)[K-U(w^2+b^2)],&
+ Z_2&=\frac4{U^4}-\frac{Uw^2}{VT^2}.
+ \end{aligned}
+\]
+All the expressions are Laurent polynomials modulo $r^2=1-U$.
+
+\topic{5}{C. The Jacobian and the ninth-degree weight}
+On $\C^5$ in coordinate order $(z_1,z_2,h,y_1,y_2)$ put
+$\ell=h^2+z_1y_1+z_2y_2$. Write $\Omega$ for the coordinate volume form.
+On $\Re\ell>0$ the form
+\[
+ \eta=\frac{\iota_W\Omega}{4\ell^{5/2}},\qquad W=(0,0,h,2y_1,2y_2)
+\]
+is closed since $\operatorname{div}W=5$ and $W(\ell)=2\ell$.
+Choose the square root with positive real part. On $y=\bar z$ and
+$h$ real, $\Omega$ is four times real volume in the order
+$(\Re z_1,\Im z_1,\Re z_2,\Im z_2,h)$.
+The difference of $W$ and the radial vector is $\ii$ times the tangent
+to simultaneous rotation of $z_1,z_2$. Thus $\eta$ restricts to sphere volume.
+
+Put $Q=q/w$ and move $(f,g,Q,Y/w^2,Z_2/w^2)$ linearly to
+$(f,g,\Re Q,\bar f,\bar g)$. At time $t$ the real part of $\ell$ is
+\[
+ (1-t)\Re L+t\big(|f|^2+|g|^2+(\Re Q)^2\big)+t(1-t)(\Im Q)^2>0.
+\]
+Indeed a zero of all three real-slice coordinates would give $L=Q^2\le0$.
+Normalize radially and denote the resulting degree by $d$.
+Stokes' theorem gives integral $8\pi^2 d/3$.
+
+\lead{Two sheets.} Set $D=(f,g,q,Y,Z_2)$ and form the determinant with rows
+\[
+ J=\det\big((0,0,q,2Y,2Z_2),D_r,D_X,D_w,D_V\big),\quad
+ J=J_0+rJ_1,\qquad N=-UXVJ_1/w^4 .
+\]
+Here $\partial_r U=-2r$ and reduction uses $r^2=1-U$.
+Differentiating the powers of $1/w$ adds multiples of the first row.
+This leaves $J/(4w^5L^{5/2})$ in the coordinates $(r,X,w,V)$.
+The two sheets give $\sum_r-J/(2r)=-J_1$ via $\dd r=-\dd U/(2r)$.
+Taking logarithmic differentials gives
+\[
+ \frac{2d}{3\pi^2}=\CT\frac{N}{L^{5/2}}
+ =\frac4{75\sqrt5}\sum_{n\ge0}B_n W(n).
+\]
+For clarity, the following extraction rule also applies to N18 and D.
+Write $X_i=\lambda_i z^{M_i}$ with columns $M_i$.
+The minor omitting column one has absolute value $2$ here and $Mm=0$.
+For each $\nu z^a$ of $N$, solve $Mv=-a$, $v_1=0$.
+Discard nonintegral solutions since $m_1=1$. Otherwise put
+$e=v+\lfloor(9-|v|)/13\rfloor m$, $j=|e|$, $c_e=\nu\lambda^e$,
+where $|v|=\sum v_i$. All contributing indices have the form $nm+e$,
+$n\ge0$. Expand by the multinomial theorem to obtain
+\[
+ W(n)=\sum_e\frac{c_e(13n+1/2)_{j+2}}{5^j\prod_i(m_i n+1)_{e_i}}
+ =\frac{75P(n)}{10^{10}F_0}. \tag{4}
+\]
+Here $(5/2)_{13n+j}=\frac43(1/2)_{13n}(13n+1/2)_{j+2}$.
+Reciprocal rising factorials kill terms with negative indices.
+Of the 271 monomials of $N$, 92 give integral shifts.
+Clearing the linear factors gives (4) by coefficient comparison
+(\texttt{jacobians.py C}). Thus $S=8\cdot10^{10}\sqrt5\,d/\pi^2$.
+
+The coefficients of $P(n)\prod_{\beta\in B}(n+\beta)(n+1)^5-
+ P(n+1)\prod_{\alpha\in A}(n+\alpha)$ are positive.
+Thus successive terms have ratio below $\rho<1/20$, so
+$35\cdot10^9<P(0)<S<20P(0)/19<40\cdot10^9$. This gives $1<d<3$ and $d=2$.
+
+\topic{6}{A common five-sphere calculation}
+For the next two identities suppose $L=\lambda-\sum_{i=1}^6 X_i$
+with $\lambda>\sum |X_i|$ and $X_i=\lambda_i z^{M_i}$ Laurent
+monomials in five variables. Let $\delta=\prod z_j$.
+Find triples $F,Y$ satisfying the bilinear identity
+\[
+ F\cdot Y=\delta L.
+\]
+The map $\Phi=F/\|F\|$ is defined everywhere on the torus or its
+chosen finite cover. Orient $S^5$ by identifying $\C^3$ with $\R^6$
+in alternating real and imaginary coordinates.
+
+\lead{A closed form.} On $\C^6$ in the order $(z_1,z_2,z_3,b_1,b_2,b_3)$
+use the coordinate volume form $\Omega$, the pairing $\ell=z\cdot b$
+and $V=(0,b)$. The form
+\[
+ \eta=\frac{\ii\,\iota_V\Omega}{4\ell^3}
+\]
+is closed away from $\ell=0$ since $\operatorname{div}V=3$
+and $V(\ell)=\ell$. On $b=\bar z$, the form $\Omega$ becomes
+$-(-2\ii)^3=-8\ii$ times real volume. The vector $V$ equals
+$(z,\bar z)/2+(\ii/2)(\ii z,-\ii\bar z)$ there. Its second term
+is a complex multiple of a sphere tangent. Thus $\eta$ on the unit
+sphere is its volume form. Deform $(F,Y/\delta)$ linearly to
+$(F,\bar F)$ in the last three coordinates, then normalize radially.
+Throughout, $\Re\ell>0$. By Stokes' theorem the integral is
+$\pi^3 d$, where $d=\deg\Phi$.
+
+Write $Z=(F,Y)$. In local coordinates $\xi_1,\ldots,\xi_5$ set
+\[
+ \mathcal J=\det\big((0,Y), Z_{\xi_1},\ldots,Z_{\xi_5}\big)
+ \quad\text{with these six rows in order}.
+\]
+Derivatives of $1/\delta$ add multiples of the first row.
+The integral is $(\ii/4)\int \mathcal J\,\dd^5\xi/(\delta^3 L^3)$.
+Let $N$ be the sum over the sheets of
+$\mathcal J\,\det(\partial\xi/\partial z)/\delta^2$.
+Passing to logarithmic differentials gives
+\[
+ \boxed{\displaystyle\CT\frac{N}{L^3}=-\frac{d}{8\pi^2}},
+ \qquad \frac{\ii}{4}(2\pi\ii)^5=-8\pi^5. \tag{5}
+\]
+
+\lead{Reading off the weight.} Suppose $Mm=0$ for a positive integer
+vector with $m_1=1$ and the minor omitting the first column is nonzero.
+For each monomial of $N$ take $v,e,j,c_e$ as on page 6, now choosing
+$e=v+\lfloor(k_{\max}-|v|)/|m|\rfloor m$.
+With $k_{\max}<|m|$, all contributing indices are $nm+e$ for $n\ge0$.
+The absolutely convergent expansion of $L^{-3}$ gives
+\[
+ \CT\frac N{L^3}=\sum_{n\ge0}B_n T(n),\qquad
+ B_n=\frac{(|m|n)!(\boldsymbol\lambda^m)^n}
+ {\lambda^{|m|n}\prod_i(m_i n)!},\quad
+ T(n)=\sum_e\frac{c_e(|m|n+1)_{j+2}}
+ {2\lambda^{j+3}\prod_i(m_i n+1)_{e_i}}. \tag{6}
+\]
+Indeed $X^\alpha$ occurs with coefficient
+$(|\alpha|+2)!/(2\lambda^{|\alpha|+3}\prod_i\alpha_i!)$.
+For $j=-3$ in D, cancel the factor $|m|n$ before evaluating at zero.
+
+\topic{7}{N18. A split pair of unit weights}
+Put
+\[
+ \begin{aligned}
+ P(n)&=2679752n^5+4514108n^4+2720602n^3+710953n^2+78525n+3150,\\
+ S&=\sum_{n\ge0}\frac{2(10n)!\,P(n)}
+ {6^{10n}(n!)^3(2n)!(2n+1)!(3n+2)!}.
+ \end{aligned}
+\]
+The factorials suggest $m=(1,1,1,2,2,3)$. Merge two unit weights
+to obtain $(1,2,2,2,3)$. For parameters $r,w$ put
+\[
+ U=1+r,\qquad H=1+Uw,\qquad V=rH-1,\qquad s=w(w+1),\qquad K=V/w^3 .
+\]
+Consider the five functions
+\[
+ (A,B,D,E,G)=\left(-\frac{rU^2w^3}{HV},\frac{(1-r^4)w^2}{U(w+1)V},
+ -\frac1s,\frac{H^2}{rs},\frac{(w+1)^2V}{rwH}\right).
+\]
+Their sum is $6$, and
+\[
+ M_0=AB^2D^2E^2G^3=-\frac{(1-r^4)^2}{r^4},\qquad
+ 1-\frac4{M_0}=\left(\frac{1+r^4}{1-r^4}\right)^2 .
+\]
+Thus two terms with sum $B$ and product $B^2/M_0$ are
+$1/(sUK)$ and $-r^4/(sUK)$. The resulting six functions have
+weighted product $1$.
+
+\lead{The map.} Free $U,K,H$ to become independent variables $u,k,h$.
+Use the order $z=(r,u,k,h,s)$ with radii $(1,6/5,3/2,1,10/9)$.
+Adjoin the two roots of $w(w+1)=s$ and orient by pullback.
+The branch value $-1/4$ misses the circle. Set
+\[
+ \boldsymbol X=\left(-\frac{ru^2}{kh},\frac1{sku},-\frac{r^4}{sku},
+ -\frac1s,\frac{h^2}{rs},\frac{s^2k}{rh}\right),\quad
+ L=6-\sum_i X_i,\quad
+ F=(u-U,h-H,kw^3-rH+1).
+\]
+The sum of the moduli is $24/25+1+9/5+50/27<6$.
+Put $C=r(6s+1)$ and take
+\[
+ \begin{aligned}
+ Y_1&=kh(C-h^2)-k^2s^3+r^2s(u^2+uU+U^2),\\
+ Y_2&=U[k(C-h^2-hH-H^2)+r(r-1)(r^2+1)],\\
+ Y_3&=-U[k(w+1)^3+r(r^2+H)] .
+ \end{aligned}
+\]
+Expansion gives
+\[
+ F\cdot Y=ukh(C-h^2)+hr(r^4-1)-k^2us^3+r^2u^3s=\delta L.
+\]
+This polynomial identity also covers the exceptional parameters of the
+rational parametrization. We can therefore apply (5) on the entire cover.
+
+\topic{8}{N18. Two positive crossings}
+To compute the degree of $F/\|F\|$, take a regular value
+$(0,0,e^{\ii\gamma})$. A positive local chart consists of the first
+two complex coordinates and the argument of the last. The first two
+equations are independent of $k$, so the contribution is their local
+sign times the winding number of $F_3$ as $k$ runs round its circle.
+Moving $k$ to the end preserves orientation.
+
+At $F_1=F_2=0$ write $r=e^{2\ii t}$, $u=(6/5)e^{\ii t}$,
+$h=e^{\ii\alpha}$. Then $\cos t=3/5$, $\sin t=4\epsilon/5$ with
+$\epsilon=\pm1$. From $w=(h-1)/u$ we get
+\[
+ s=\frac{(h-1)(h+r)}{u^2}
+ =\frac{2\ii e^{\ii(\alpha-t)}}{(6/5)^2}
+ \big(\sin(\alpha-t)+\sin t\big).
+\]
+Taking moduli gives $\sin(\alpha-t)=0$, since $|-2\sin t|>1$.
+Thus $h=\sigma e^{\ii t}$,
+$w=(-3+5\sigma+4\epsilon\ii)/6$ and $s=\sigma\epsilon\,10\ii/9$,
+where $\sigma=\pm1$. The last component travels on a circle with
+radius $(3/2)|w|^3$ and center $1-rh$. As $\cos3t=-117/125$,
+\[
+\begin{array}{c|ccc}
+ \sigma & |w|^2&|rh-1|^2 &\text{winding number}\\\hline
+ +1&5/9&484/125&0\\
+ -1&20/9&16/125&1
+\end{array}
+\]
+The first four real coordinates give a block triangular Jacobian. Its
+diagonal determinants, using $\dd w=\dd s/(2w+1)$, are
+\[
+ \Im(\overline{-\ii r}\,\ii u)=24\epsilon/25,\qquad
+ \Im\left(\overline{\ii h}\frac{-\ii Us}{2w+1}\right)
+ =-20\sigma\epsilon/41.
+\]
+Normalization contributes positive factors. Both points with
+$\sigma=-1$ contribute $+1$, so $d=2$.
+
+\lead{Trace and shifts.} Compute $\mathcal J$ in $(r,u,k,h,w)$ and
+reduce it to $J_0+wJ_1$ using $w^2=s-w$.
+The trace $\sum_w\mathcal J/(2w+1)=J_1$ gives $N=J_1/\delta^2$.
+In (6) use $\lambda=6$, $\boldsymbol\lambda^m=1$ and $k_{\max}=7$.
+The minor has absolute value 8. Of the 425 monomials, the counts at
+$j=-2,\ldots,7$ are $7,5,1,12,9,4,6,11,5,1$.
+Substitution gives
+\[
+ T(n)=-\frac{A(n)}{174960}+
+ \frac65\left((n+1)^2\frac{B_{n+1}}{B_n}-n^2\right),\qquad
+ A(n)=\frac{2P(n)}{(2n+1)(3n+1)(3n+2)}. \tag{7}
+\]
+The script \texttt{jacobians.py N18} verifies (7) over the rationals.
+After multiplication by $B_n$ the difference sums to zero because
+$B_{n+1}/B_n\to\rho<1$. Since $S=\sum B_n A(n)$, we obtain
+\[
+ -\frac{S}{174960}=-\frac{2}{8\pi^2},\qquad
+ \boxed{S=\frac{43740}{\pi^2}} .
+\]
+
+\topic{9}{D. Splitting weights three and five}
+Use $P(n)=\sum_{j=0}^{15}c_j n^j$ with the following coefficients.
+\[
+\begin{array}{r|r@{\qquad}r|r}
+ j&c_j&j&c_j\\ \hline
+ 0&71223834907850625&8&20306123508529395310212096 \\
+ 1&5935091351486497200&9&43377779526024356391511040 \\
+ 2&202552763118641400780&10&68503614513753454562918400 \\
+ 3&3756685299022442494656&11&78891954480519499261591552 \\
+ 4&43203644905740142524528&12&64372155300217117502078976 \\
+ 5&332724528243838418428736&13&35240912728109746952863744 \\
+ 6&1799934275356184297090880&14&11605001835258229272084480 \\
+ 7&7046295288861982560846848&15&1736832479355464354627584
+\end{array}
+\]
+For $m=(1,3,4,5,7,8)$ the conversion on page 1 gives
+\[
+ S=241920\sum_{n\ge0}\frac{B_nP(n)}{F_0(n)},\quad
+ B_n=\frac{(28n)!}{(2^{24}3^{28})^n\prod_i(m_i n)!},\quad
+ F_0(n)=(3n+1)_2(5n+1)_4(8n+1)_7 .
+\]
+The factor is $F_0(0)=2!\,4!\,7!$. Merging weights three and five
+gives $(1,8,4,7,8)$. With $r=2x-1$ consider
+\[
+ (A,H,C,E,F)=\left(\frac{a(z-x)^3}{z(z-1)},\frac{b(z-x)^2}{z},
+ \frac{c(z-1)^2}{z-x},\frac{e}{z(z-1)(z-x)},\frac{l z^2}{z-x}\right).
+\]
+These powers cancel at $0,1,x,\infty$ in the weighted product.
+Matching coefficients to make the sum $3$ gives
+\[
+ a=\frac{x^2}{(x-1)^2 r},\quad b=-\frac{2x^2-2x+1}{x(x-1)^2},
+ \quad c=\frac{x^2}{(x-1)r},\quad e=-\frac{x^2(x-1)^2}{r},
+ \quad l=-\frac{(x-1)^2}{xr}.
+\]
+Then $AH^8C^4 E^7F^8=-(1-r^4)^8/(2^{24}r^{20})$.
+Split $H$ into $H/(1-r^4)$ and $-r^4H/(1-r^4)$.
+Their weighted product replaces $H^8$ by $-r^{20}H^8/(1-r^4)^8$.
+
+\lead{Free coordinates.} Set $p=x^5(x-1)$, $q=z/x^3$,
+$w=(z-x)/(x-1)$ and $y=x(1+w)$. Now allow $r,p,q,y,w$ to vary
+independently in that order, keeping $x=(1+r)/2$. The six functions are
+\[
+ \boldsymbol X=\left(\frac{w^3}{rqy},\frac{w^2}{8pq},\frac{y^2}{rw},
+ -\frac{r^4w^2}{8pq},-\frac1{rqyw},-\frac{pq^2}{rw}\right).
+\]
+Their weighted product is still $2^{-24}$. Use radii
+$(1,\sqrt3/64,4,1/2,1/\sqrt3)$.
+Then $\sum |X_i|=(3+5\sqrt3)/4<3$. Put $L=3-\sum X_i$ and
+\[
+ p_0=x^5(x-1),\quad d_0=x(1+w),\quad j=d_0-w,\quad t=x^3q,\qquad
+ \mathbf f=(p-p_0,y-d_0,t-j).
+\]
+Writing $a_0=x(x-1)$ and $W=1-w^4+3rqyw-qy^3$, take
+\[
+\begin{aligned}
+ Y_1&=W+(p+p_0)q^3y,\\
+ Y_2&=-xa_0[jy(y+d_0)+x^2(1-w)(1+w^2)],\\
+ Y_3&=a_0y[x(3rw-y^2)+(x-1)(t^2+tj+j^2)].
+\end{aligned}
+\]
+Expansion gives $\mathbf f\cdot Y=rpqyw L$ even at $x=0,1$.
+
+\topic{10}{D. A degree of minus two}
+Compute the degree of $\mathbf f/\|\mathbf f\|$ by the chart of page 9,
+now letting $q$ traverse its circle. Write $r=e^{\ii\theta}$,
+$w=e^{\ii\varphi}/\sqrt3$, $s=|x|^2=(1+\cos\theta)/2$.
+Solving the first two equations $p=p_0$, $y=d_0$ requires
+\[
+ s^5(1-s)=\frac3{4096},\qquad |1+w|=\frac1{2\sqrt s}.
+\]
+The first function increases up to $s=5/6$ and then decreases.
+One root is $1/4$, the other is in $(5/6,1)$. Each gives two
+conjugate values of $r$. For each of these we get two conjugate $w$,
+since $1/(2\sqrt s)$ lies strictly between $1-1/\sqrt3$ and
+$1+1/\sqrt3$. The values of $p,y$ then follow uniquely.
+
+Changing the angle order to $(r,p,w,y,q)$ gives one minus sign.
+Dividing the differentials of the first two components by $p,y$
+preserves orientation. Their two diagonal blocks have determinants
+\[
+ -\partial_\theta\log|p_0|=\frac{\sin\theta}{4}
+ \left(\frac5s-\frac1{1-s}\right),\qquad
+ -\partial_\varphi\log|d_0|=\frac{\Im w}{|1+w|^2}.
+\]
+For $s>5/6$ the last component has radius $4s^{3/2}$ and
+$|j|\le1+1/\sqrt{18}<4s^{3/2}$. Both circles wind once and the
+opposite signs of $\Im w$ cancel. For $s=1/4$ we have
+\[
+ x=\frac{1+\ii\epsilon\sqrt3}{4},\qquad
+ w=\frac{-1+\ii\sigma\sqrt{11}}6,\qquad
+ |j|^2=\frac12-\frac{\epsilon\sigma\sqrt{33}}{12},
+ \qquad\epsilon,\sigma=\pm1 .
+\]
+The squared radius is $1/4$, so only $\epsilon\sigma=1$ contributes.
+Each of these two points has sign $-\epsilon\sigma=-1$ after the
+permutation. Thus $d=-2$.
+
+\lead{The last weight.} Here $N=\mathcal J/(rpqyw)^2$ in (5).
+Use $\lambda=3$ and $k_{\max}=24$ in (6). The minor has absolute
+value four. There are 2,710 terms in $N$, of which 686 survive.
+For $j=-3$ every surviving shift has at least two negative coordinates,
+so the factor $1/(28n)$ cancels and the term vanishes at zero.
+Clearing denominators gives
+\[
+ T(n)=\frac{P(n)}{16\cdot3^{25}F_0(n)}
+ +\frac{B_{n+1}}{B_n}G(n+1)-G(n),\qquad G(n)=\frac{n^2(201n-24)}{n+1}.
+\]
+For a reproducible check, \texttt{jacobians.py D} differentiates the
+six polynomials, expands the determinant, solves the exponent equations
+and compares coefficients through degree 29 after cancellation.
+Since $G(0)=0$ and $B_{n+1}/B_n\to\rho<1$, the difference
+sums to zero after multiplication by $B_n$. Therefore
+\[
+ \frac{S}{241920\cdot16\cdot3^{25}}
+ =\CT\frac N{L^3}=-\frac{-2}{8\pi^2},\qquad
+ \boxed{S=\frac{819904241585802240}{\pi^2}}.
+\]
+\end{document}
