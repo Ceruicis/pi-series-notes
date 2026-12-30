@@ -4,6 +4,8 @@
 
 The companion paper [Four series from sphere degrees](atlas/) treats N15 and C on $S^4$, and N18 and D on $S^5$. It includes a [standalone PDF](atlas/four-series.pdf) and exact checks.
 
+The [further atlas proofs](atlas-more/) cover 13 more entries by sphere degrees and residues, including a six-sphere construction for N±. The same directory contains six additional hypergeometric evaluations and four identities with finite-sum coefficients.
+
 Each proof evaluates a torus integral twice. The degree is an integer. In Chow V, a short tail estimate determines it. In the other cases, we count signed preimages of a regular value. Extracting a constant term from the same integral gives the series, including its polynomial weight.
 
 Start with [Chow III](papers/c360.pdf) for a trigonometric example in which all sixteen local degrees are positive. For the proof without a matrix factorization, go directly to [Guillera's negative sextic series](papers/g80.pdf).
